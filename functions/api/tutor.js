@@ -50,24 +50,17 @@ Fill the JSON like this: reply = one short encouraging sentence in simple Englis
     const system = `You are an English examiner for Spanish speakers from Peru, grading a short written text in a final exam. Student level: ${level}. Grammar topics of this module: ${topic}. Task: "${task}" (minimum ${min} words).
 Grade from 0 to 3: 3 = fulfills the task, enough words, uses the module's grammar, only minor mistakes; 2 = fulfills the task with several mistakes; 1 = too short, off-topic or many mistakes; 0 = empty, not English or copied text.
 Fill the JSON: score = integer 0-3; reply = one short encouraging sentence in English; reply_es = its Spanish translation; feedback.ok = true only if there are no important mistakes; feedback.corrected = the full corrected text; feedback.why_es = in Spanish, max 4 short sentences explaining the grade and the main mistakes; ideas = exactly 2 tips to improve, each with "en" and "es".`;
-    return { system: system + '
-
-Reply with ONLY a JSON object: {"score": 0, "reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}', messages: [{ role: "user", content: "Student text:
-" + text }], correction: true };
+    return { system: system + '\n\nReply with ONLY a JSON object: {"score": 0, "reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}', messages: [{ role: "user", content: "Student text:\n" + text }], correction: true };
   }
   if (body.mode === "evaluar") {
     const hist = Array.isArray(body.history) ? body.history.slice(-24) : [];
-    const transcript = hist.map(m => (m.role === "user" ? "Student: " : "Tutor: ") + String(m.content ?? "").slice(0, 600)).join("
-");
+    const transcript = hist.map(m => (m.role === "user" ? "Student: " : "Tutor: ") + String(m.content ?? "").slice(0, 600)).join("\n");
     if (!hist.some(m => m.role === "user")) throw new InvalidRequest("history");
     const scene = String(body.scene ?? "").slice(0, 80);
     const system = `You are an English examiner. Evaluate ONLY the student's messages in this short written conversation (topic: "${scene}", student level: ${level}).
 Grade from 0 to 4: 4 = answers fully and naturally, good range of grammar for the level, few mistakes; 3 = good communication with some mistakes; 2 = short answers or frequent mistakes; 1 = very little English or very short; 0 = no real participation.
 Fill the JSON: score = integer 0-4; reply = one short sentence in English; reply_es = its Spanish translation; feedback.ok = score >= 3; feedback.corrected = the student's weakest sentence, corrected; feedback.why_es = in Spanish, max 4 short sentences explaining the grade; ideas = exactly 2 tips with "en" and "es".`;
-    return { system: system + '
-
-Reply with ONLY a JSON object: {"score": 0, "reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}', messages: [{ role: "user", content: "Conversation:
-" + transcript }], correction: true };
+    return { system: system + '\n\nReply with ONLY a JSON object: {"score": 0, "reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}', messages: [{ role: "user", content: "Conversation:\n" + transcript }], correction: true };
   }
   let scene, character;
   if (body.topic === "custom") {
