@@ -144,7 +144,7 @@ async function handler(req) {
 
   // Panel del administrador: necesita la variable ADMIN_KEY en Cloudflare.
   if (typeof action === "string" && action.startsWith("admin_")) {
-    const adminKey = ENV.ADMIN_KEY || "";
+    const adminKey = ENV.ADMIN_KEY || ENV.ADMIN_KEY1 || "";
     if (adminKey.length < 12) return json(503, { error: "admin_not_configured" });
     if (!safeEq(await sha256hex(adminKey), await sha256hex(String(b.adminKey || "")))) { await new Promise(r => setTimeout(r, 800)); return json(401, { error: "admin" }); }
 
