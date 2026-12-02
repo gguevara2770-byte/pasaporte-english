@@ -1,6 +1,6 @@
 // Service worker de Pasaporte English: guarda la app para que funcione sin conexión.
 // Cambia CACHE (por ejemplo a "pasaporte-v5") cada vez que publiques cambios.
-const CACHE = "pasaporte-v22";
+const CACHE = "pasaporte-v23";
 const ASSETS = [
   "./",
   "index.html",
@@ -11,7 +11,7 @@ const ASSETS = [
   "data/tutor.json",
   "data/karaoke.json",
   "data/viajes.json", "data/escenas.json",
-  "data/m1.json", "data/m2.json", "data/m3.json", "data/m4.json", "data/m5.json", "data/m6.json"
+  "data/m1.json", "data/m2.json", "data/m3.json", "data/m4.json", "data/m5.json", "data/m6.json", "data/m7.json", "data/m8.json", "data/m9.json"
 ];
 
 self.addEventListener("install", event => {

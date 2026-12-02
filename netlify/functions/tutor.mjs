@@ -42,6 +42,14 @@ const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? Str
 function buildPrompt(D, body) {
   if (!body || typeof body !== "object") throw new InvalidRequest("body");
   const level = Object.prototype.hasOwnProperty.call(D.levels, body.level) ? body.level : "A1";
+  if (body.mode === "corregir") {
+    const text = String(body.text ?? "").trim().slice(0, 300), task = String(body.task ?? "").slice(0, 200), topic = String(body.topic ?? "").slice(0, 80);
+    if (!text) throw new InvalidRequest("text");
+    const system = `You are a warm, precise English teacher for Spanish speakers from Peru. Student level: ${level}. The student is practicing the lesson "${topic}" and wrote ONE sentence for this task (in Spanish): "${task}".
+Check grammar, spelling, punctuation, word choice and whether the sentence fulfills the task. Be encouraging but honest; ignore tiny style preferences.
+Fill the JSON like this: reply = one short encouraging sentence in simple English; reply_es = its Spanish translation; feedback.ok = true only if the sentence is correct, natural and fulfills the task; feedback.corrected = the corrected sentence (identical to the student's if it is already correct); feedback.why_es = in Spanish, at most 3 short sentences explaining each mistake and the rule (or what they did well); ideas = exactly 2 other natural sentences for the same task, each with its Spanish translation.`;
+    return { system, messages: [{ role: "user", content: "Student sentence: " + text }], correction: true };
+  }
   let scene, character;
   if (body.topic === "custom") {
     const t = String(body.scene ?? "").trim().slice(0, 80);
@@ -190,7 +198,7 @@ export default async function handler(req) {
   const who = await userFromToken(s, body.token);
   if (!who) return reply(401, { error: "login" });
   const premium = false;   // todos tienen el mismo acceso
-  const isOpen = !Array.isArray(body.history) || body.history.length === 0;
+  const isOpen = body.mode !== "corregir" && (!Array.isArray(body.history) || body.history.length === 0);
   let qKey = null, q = null;
   if (!premium) {
     qKey = "q/" + who.key.slice(2) + "/" + new Date().toISOString().slice(0, 10);

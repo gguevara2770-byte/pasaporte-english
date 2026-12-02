@@ -132,6 +132,11 @@ section.block { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .types b { font-family: var(--f-mono); font-weight: 500; color: var(--brand); margin-right: .35rem; font-size: .8rem; }
 
 .program { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.stage { margin-bottom: 2.6rem; }
+.stage-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; flex-wrap: wrap; padding: 1rem 1.2rem; margin-bottom: 1rem; border-radius: 14px; background: var(--surface-2); border-left: 5px solid var(--accent); }
+.stage-1 .stage-h { border-left-color: #0ea5e9; } .stage-2 .stage-h { border-left-color: #a855f7; }
+.stage-h h3 { font-size: 1.6rem; margin: .1rem 0 .2rem; } .stage-h p { margin: 0; color: var(--muted); max-width: 60ch; }
+.stage-p { min-width: 190px; display: grid; gap: .3rem; } .stage-p b { font-size: 1.3rem; } .stage-p small { color: var(--muted); }
 @media (max-width: 900px) { .program { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .program { grid-template-columns: 1fr; } }
 .mcard {
@@ -258,6 +263,22 @@ footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; 
 .examples li { display: flex; gap: .7rem; align-items: flex-start; }
 .examples .en { font-weight: 700; }
 .examples .es::before { display: none; }
+.lesson .more { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; max-width: 70ch; }
+.lesson .errs { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.lesson .errs li { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .8rem; padding: .55rem .7rem; background: var(--surface-2); border-radius: 10px; }
+.lesson .errs .bad { color: #b91c1c; text-decoration: line-through; text-decoration-thickness: 1px; } .lesson .errs .good { color: #047857; font-weight: 700; }
+.lesson .errs small { grid-column: 1 / -1; color: var(--muted); }
+@media (max-width: 560px) { .lesson .errs li { grid-template-columns: 1fr; } }
+.lesson .tip { padding: .7rem .9rem; border-radius: 10px; background: #fef9c3; color: #713f12; max-width: 70ch; }
+.wr-sec { display: grid; gap: .8rem; padding-top: .6rem; border-top: 1.5px dashed var(--line); }
+.wr { display: grid; gap: .5rem; padding: .8rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
+.wr.done { border-color: var(--ok); }
+.wr textarea { width: 100%; font: inherit; font-size: 1rem; padding: .6rem .7rem; border: 1.5px solid var(--line); border-radius: 10px; resize: vertical; background: var(--bg, #fff); color: inherit; }
+.wr textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.wr-p { margin: 0; } .wr-fb:empty { display: none; } .wr-fb { display: grid; gap: .45rem; }
+.wr-issues { margin: 0; padding-left: 1.2rem; display: grid; gap: .25rem; }
+.wr-ai { display: grid; gap: .35rem; padding: .7rem; border-radius: 10px; background: var(--surface-2); }
+.wr-model { margin: 0; } .wr-model .es { color: var(--muted); }
 
 /* Vocabulario */
 .words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: 2rem; }
@@ -794,7 +815,7 @@ details.lesson:not([open]) { gap: 0; }
         <div class="stats">
           <div><b>6</b><span>módulos</span></div>
           <div><b>24</b><span>lecciones</span></div>
-          <div><b>438</b><span>ejercicios</span></div>
+          <div><b>1021</b><span>ejercicios</span></div>
           <div><b>45</b><span>frases de películas</span></div>
         </div>
       </div>
@@ -839,10 +860,10 @@ details.lesson:not([open]) { gap: 0; }
     <div class="inner">
       <div class="sec-head">
         <span class="eyebrow">El programa</span>
-        <h2>Seis módulos, un nivel por mes</h2>
-        <p>Cada módulo dura cuatro semanas y sube un escalón del Marco Común Europeo (MCER). Al final de cada uno hay un examen: con una nota mayor a 16 (de 20) desbloqueas el siguiente.</p>
+        <h2>Básico, Intermedio y Avanzado</h2>
+        <p>Tres niveles, como en un instituto: Básico, Intermedio y Avanzado, con tres módulos cada uno (de A1 a C1 en el Marco Común Europeo). Cada módulo dura cuatro semanas y termina con un examen: con una nota mayor a 16 (de 20) desbloqueas el siguiente.</p>
       </div>
-      <div class="program" id="program"></div>
+      <div id="program"></div>
     </div>
   </section>
 
@@ -855,7 +876,7 @@ details.lesson:not([open]) { gap: 0; }
       <div class="faq">
         <details><summary>¿Cuánto cuesta?</summary><p>Nada. Todo el curso, el tutor IA, las escenas, el inglés para viajar y el karaoke son gratis. Solo crea tu cuenta para guardar tu avance.</p></details>
         <details><summary>¿Necesito saber algo de inglés?</summary><p>No. El módulo 1 empieza desde el verbo to be. Si ya tienes base, haz el test de nivel y te diremos desde qué módulo empezar.</p></details>
-        <details><summary>¿Hasta qué nivel puedo llegar?</summary><p>Los seis módulos llevan de A1 a B1+. Con 45 minutos diarios y exposición extra al idioma (series, música, podcasts), B1 es una meta realista. El curso te da la estructura. La práctica fuera de él marca la diferencia.</p></details>
+        <details><summary>¿Hasta qué nivel puedo llegar?</summary><p>El curso tiene tres niveles: Básico (A1–A2), Intermedio (A2+–B1+) y Avanzado (B2–C1), con nueve módulos en total. Al terminar el Avanzado puedes mantener conversaciones fluidas, trabajar y estudiar en inglés. Para hablar con soltura, combina el curso con el tutor IA y mucha exposición al idioma (series, música, podcasts).</p></details>
         <details><summary>¿Cómo funciona la práctica de pronunciación?</summary><p>En Chrome (Android o computadora) puedes grabarte y la app compara lo que dijiste con la frase. En iPhone y otros navegadores, escucha el audio, repite en voz alta y marca la frase como practicada.</p></details>
         <details><summary>¿Cómo funciona el tutor IA?</summary><p>Es una inteligencia artificial que conversa contigo en inglés, traduce cada frase y corrige tus mensajes. Necesita conexión a internet; el resto del curso funciona también sin conexión.</p></details>
         <details><summary>¿Cómo instalo la app en el celular?</summary><p>En Android (Chrome), pulsa «Instalar app» arriba o abre el menú ⋮ y elige «Instalar aplicación». En iPhone (Safari), pulsa Compartir y luego «Añadir a pantalla de inicio».</p></details>
@@ -899,8 +920,19 @@ const MODS = [
   { level: "A2", title: "Ahora, planes y comparaciones", goal: "Distinguir lo habitual de lo que pasa ahora, hablar de planes y comparar.", cando: ["Describir lo que pasa ahora", "Hablar de planes", "Comparar opciones"], weeks: ["Present continuous", "Going to y will", "Comparativos y superlativos", "Much, many, some, any"] },
   { level: "A2+", title: "Experiencias y normas", goal: "Hablar de lo que has vivido, de condiciones reales y de obligaciones.", cando: ["Contar experiencias", "Dar consejos", "Explicar normas"], weeks: ["Present perfect", "For, since y past simple", "Primer condicional", "Must, have to, should"] },
   { level: "B1", title: "Narrar y describir", goal: "Contar historias con contexto, describir procesos e imaginar situaciones.", cando: ["Contar una anécdota", "Hablar de hipótesis", "Explicar cómo se hace algo"], weeks: ["Past continuous y used to", "Voz pasiva", "Segundo condicional", "Oraciones de relativo"] },
-  { level: "B1+", title: "Matices y fluidez", goal: "Reportar lo que otros dijeron, hablar de lo que pudo pasar y argumentar.", cando: ["Reportar conversaciones", "Expresar arrepentimiento", "Argumentar con conectores"], weeks: ["Present perfect continuous", "Estilo indirecto", "Tercer condicional y wish", "Conectores y phrasal verbs"] }
+  { level: "B1+", title: "Matices y fluidez", goal: "Reportar lo que otros dijeron, hablar de lo que pudo pasar y argumentar.", cando: ["Reportar conversaciones", "Expresar arrepentimiento", "Argumentar con conectores"], weeks: ["Present perfect continuous", "Estilo indirecto", "Tercer condicional y wish", "Conectores y phrasal verbs"] },
+  { level: "B2", title: "Opinar y debatir", goal: "Defender tu punto de vista, especular sobre el pasado y hablar del futuro con precisión.", cando: ["Debatir con argumentos", "Hacer deducciones", "Hablar de planes a largo plazo"], weeks: ["Condicionales mixtos", "Modales de deducción en pasado", "Gerundio o infinitivo", "Future continuous y future perfect"] },
+  { level: "B2+", title: "Inglés profesional", goal: "Desenvolverte en el trabajo: correos formales, reuniones, reportes y énfasis.", cando: ["Escribir correos formales", "Reportar con precisión", "Dar énfasis a una idea"], weeks: ["Causativo: have / get something done", "Verbos para reportar", "Oraciones de énfasis (cleft)", "Contraste y registro formal"] },
+  { level: "C1", title: "Fluidez y precisión", goal: "Hablar con naturalidad y matiz: deseos, estructuras avanzadas y expresiones nativas.", cando: ["Expresar deseos y críticas", "Usar estructuras avanzadas", "Sonar natural con expresiones"], weeks: ["Wish, if only, would rather", "Inversión negativa", "Oraciones de participio", "Expresiones, colocaciones y marcadores"] }
 ];
+const STAGES = [
+  { n: "Básico", r: "A1 – A2", d: "Las bases: presentarte, hablar de tu rutina, del pasado, de planes y comparar.", mods: [0, 1, 2] },
+  { n: "Intermedio", r: "A2+ – B1+", d: "Conversar con soltura: experiencias, historias, hipótesis, opiniones y estilo indirecto.", mods: [3, 4, 5] },
+  { n: "Avanzado", r: "B2 – C1", d: "Fluidez y precisión: debatir, trabajar en inglés y expresarte con matices como un nativo.", mods: [6, 7, 8] }
+];
+const LAST = MODS.length - 1;
+function stageOf(m) { return STAGES.findIndex(x => x.mods.includes(m)); }
+function MN(m) { const st = STAGES[stageOf(m)]; return st ? st.n + " " + (st.mods.indexOf(m) + 1) : "Módulo " + (m + 1); }
 const TABS = [
   ["leccion", "Lección", "La teoría de las cuatro semanas del módulo, con ejemplos traducidos y audio. Léela antes de practicar."],
   ["vocabulario", "Vocabulario", "Las 12 palabras clave del módulo. Estúdialas con su ejemplo y luego ponte a prueba."],
@@ -1007,22 +1039,22 @@ function updateProgress() {
   if (!DATA.length) return;
   const o = Math.round(overall() * 100);
   document.getElementById("navPct").textContent = `${o}% del curso`;
-  let next = MODS.findIndex((_, m) => !passed(m)); if (next < 0) next = 5;
+  let next = MODS.findIndex((_, m) => !passed(m)); if (next < 0) next = LAST;
   if (LV && LV.start > next) next = LV.start;
   const started = Object.keys(S.p).length > 0;
   if (!started && LV) next = LV.start;
   const nav = document.getElementById("navCta");
   nav.href = started || LV ? "#modulo-" + (next + 1) : "#nivel"; nav.textContent = started ? "Continuar" : "Empezar";
   const hc = document.getElementById("heroCta"), hz = document.getElementById("heroZero"), hl = document.getElementById("heroLevel");
-  if (started) { hc.href = "#modulo-" + (next + 1); hc.textContent = `Continuar en el módulo ${next + 1}`; hz.href = "#tutor"; hz.textContent = "Conversar con el tutor IA"; }
-  else if (LV) { hc.href = "#modulo-" + (next + 1); hc.textContent = `Empezar en el módulo ${next + 1}`; hz.href = "#tutor"; hz.textContent = "Conversar con el tutor IA"; }
+  if (started) { hc.href = "#modulo-" + (next + 1); hc.textContent = `Continuar en ${MN(next)}`; hz.href = "#tutor"; hz.textContent = "Conversar con el tutor IA"; }
+  else if (LV) { hc.href = "#modulo-" + (next + 1); hc.textContent = `Empezar en ${MN(next)}`; hz.href = "#tutor"; hz.textContent = "Conversar con el tutor IA"; }
   else { hc.href = "#nivel"; hc.textContent = "Hacer el test de nivel"; hz.href = "#modulo-1"; hz.textContent = "Empezar desde cero"; }
-  hl.innerHTML = LV ? `Tu nivel según el test: <strong>${esc(LV.level)}</strong>. Te recomendamos el módulo ${LV.start + 1}. ${S.plan ? '<a href="#plan">Ver mi plan de estudio</a>' : '<a href="#plan"><strong>Ahora arma tu plan de estudio →</strong></a>'}`
+  hl.innerHTML = LV ? `Tu nivel según el test: <strong>${esc(LV.level)}</strong>. Te recomendamos empezar en ${MN(LV.start)}. ${S.plan ? '<a href="#plan">Ver mi plan de estudio</a>' : '<a href="#plan"><strong>Ahora arma tu plan de estudio →</strong></a>'}`
     : "¿Ya tienes base? El test de nivel te dice en 10 minutos desde qué módulo empezar.";
   const hp = document.getElementById("heroProg");
   if (hp) {
     hp.hidden = !started;
-    if (started) hp.innerHTML = `<b>Tu avance: ${o}% del curso</b><div class="bar"><i style="width:${o}%"></i></div><small>Siguiente: módulo ${next + 1} · ${esc(MODS[next].title)}</small>`;
+    if (started) hp.innerHTML = `<b>Tu avance: ${o}% del curso</b><div class="bar"><i style="width:${o}%"></i></div><small>Siguiente: ${MN(next)} · ${esc(MODS[next].title)}</small>`;
   }
   renderProgram(); renderHomeHub(); renderToday(next);
   if (view.m != null) {
@@ -1035,21 +1067,27 @@ function updateProgress() {
 
 /* ---------- Portada ---------- */
 function renderProgram() {
-  document.getElementById("program").innerHTML = MODS.map((M, m) => {
+  const card = m => { const M = MODS[m];
     const p = DATA.length ? pct(m) : 0; const n = Math.round(p * 100);
     return `<article class="mcard ${p === 1 ? "complete" : ""}">
       ${p === 1 ? '<span class="mstamp">COMPLETADO</span>' : ""}
-      <div class="top"><span class="eyebrow">Módulo ${m + 1} · Semanas ${m * 4 + 1}–${m * 4 + 4}</span>${LV && LV.start === m ? '<span class="rec-tag">Recomendado para ti</span>' : ""}${!unlocked(m) ? '<span class="rec-tag lock-tag">🔒 Bloqueado</span>' : ""}</div>
+      <div class="top"><span class="eyebrow">${MN(m)} · Módulo ${m + 1} de ${MODS.length}</span>${LV && LV.start === m ? '<span class="rec-tag">Recomendado para ti</span>' : ""}${!unlocked(m) ? '<span class="rec-tag lock-tag">🔒 Bloqueado</span>' : ""}</div>
       <div class="top"><h3>${M.title}</h3><span class="lvl">${M.level}</span></div>
       <p class="goal">${M.goal}</p>
       <ol>${M.weeks.map(w => `<li>${w}</li>`).join("")}</ol>
       <div class="foot">
         <div class="bar"><i style="width:${n}%"></i></div>
         <div class="meta"><span>${n}% completado</span><span>${DATA.length ? keysFor(m).length : 73} ejercicios</span></div>
-        <span class="ex-line ${passed(m) ? "ok" : ""}">${exOf(m) ? `Examen final: ${exOf(m).best}/20${passed(m) ? " · aprobado ✓" : " · necesitas más de 16"}` : unlocked(m) ? "Examen final pendiente" : `Aprueba el examen del módulo ${m} para empezar`}</span>
+        <span class="ex-line ${passed(m) ? "ok" : ""}">${exOf(m) ? `Examen final: ${exOf(m).best}/20${passed(m) ? " · aprobado ✓" : " · necesitas más de 16"}` : unlocked(m) ? "Examen final pendiente" : `Aprueba el examen de ${MN(m - 1)} para empezar`}</span>
         <a class="btn ${unlocked(m) && n > 0 && n < 100 ? "primary" : ""}" href="#modulo-${m + 1}">${!unlocked(m) ? "Ver contenido" : n === 0 ? "Abrir módulo" : n === 100 ? "Repasar" : "Continuar"}</a>
       </div>
-    </article>`;
+    </article>`; };
+  document.getElementById("program").innerHTML = STAGES.map((st, i) => {
+    const ks = st.mods.flatMap(m => DATA.length ? keysFor(m) : []), n = ks.length ? Math.round(doneOf(ks) / ks.length * 100) : 0;
+    const open = st.mods.some(unlocked);
+    return `<div class="stage stage-${i}"><div class="stage-h"><div><span class="eyebrow">Nivel ${i + 1} de 3 · ${st.r}</span><h3>${st.n}</h3><p>${st.d}</p></div>
+      <div class="stage-p"><b>${n}%</b><div class="bar"><i style="width:${n}%"></i></div><small>${open ? `${st.mods.filter(passed).length} de ${st.mods.length} módulos aprobados` : "🔒 Se abre al aprobar el nivel anterior"}</small></div></div>
+      <div class="program">${st.mods.map(card).join("")}</div></div>`;
   }).join("");
 }
 
@@ -1103,7 +1141,99 @@ function lessonCard(m, j) {
     ${tbl}
     <span class="eyebrow">Ejemplos</span>
     <ul class="examples">${L.ex.map(e => `<li>${sayBtn(e[0])}<div><p class="en">${esc(e[0])}</p><p class="es">${esc(e[1])}</p></div></li>`).join("")}</ul>
+    ${L.more ? `<span class="eyebrow">Cómo se usa</span><ul class="more">${L.more.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${L.err ? `<span class="eyebrow">Errores típicos de hispanohablantes</span><ul class="errs">${L.err.map(x => `<li><span class="bad">✗ ${esc(x[0])}</span><span class="good">✓ ${esc(x[1])}</span><small>${esc(x[2])}</small></li>`).join("")}</ul>` : ""}
+    ${L.tip ? `<p class="tip">💡 ${esc(L.tip)}</p>` : ""}
+    ${L.w ? `<div class="wr-sec"><span class="eyebrow">✍️ Ahora escribe tú</span><p class="note">Crea tus propias oraciones. La app las revisa y te da feedback al instante.</p>${L.w.map((_, n) => wrBox(m, j, n)).join("")}</div>` : ""}
   </details>`;
+}
+/* ---------- Escritura libre con revisión ---------- */
+const WR = {};
+const ES_WORDS = new Set("el la los las que de del y en es un una unos por para con pero yo mi mis muy está estoy soy tengo fui ayer hoy porque también cuando donde mañana hermano hermana casa trabajo".split(" "));
+const COMMON_ERR = [
+  [/\bi\b(?!\.e)/, "«I» (yo) siempre va en mayúscula.", "I"],
+  [/\bi have \d+ years\b/i, "La edad se dice con to be: I am 25 (years old).", ""],
+  [/\b(he|she|it)\s+(don't|do not)\b/i, "Con he / she / it se usa doesn't.", "doesn't"],
+  [/\b(he|she|it)\s+have\b(?!\s+(been|to)\b)/i, "Con he / she / it el verbo have cambia a has.", "has"],
+  [/(?<!\b(did|does|do|can|could|will|would|should|must|might|may|to|didn't|doesn't|don't|let|make|help)\s)\b(he|she|it)\s+(like|want|need|work|live|go|play|study|watch|eat|speak|love|know|think)\b/i, "En presente simple con he / she / it el verbo lleva -s: she likes, he works.", ""],
+  [/\b(did|didn't|does|doesn't|do|don't)\s+(not\s+)?(?!(need|feed|bleed|breed|speed|proceed|succeed|exceed|shed|wed)\b)\w+ed\b/i, "Después de did / does / do el verbo va en forma base (sin -ed): I didn't work.", ""],
+  [/\b(did|didn't|does|doesn't)\s+(not\s+)?(went|saw|had|ate|came|bought|took|made|did|got|was|were|said|gave|wrote)\b/i, "Después de did el verbo va en forma base: didn't go, did you see…", ""],
+  [/\b(goed|buyed|eated|taked|maked|comed|seed|teached|thinked|catched|drinked|writed|speaked|leaved|runned|swimmed|gived|telled|felled|feeled)\b/i, "Ese verbo es irregular: no lleva -ed (went, bought, ate, took, made, came, saw…).", ""],
+  [/\bmore\s+\w+er\b(?!\s+than\s+\w+er)/i, "No combines more con -er: bigger o more interesting, pero no «more bigger».", ""],
+  [/\bpeople\s+is\b/i, "People es plural: people are.", "people are"],
+  [/\b(must|can|should|could|might|will|would)\s+to\b/i, "Después de un modal (can, must, should…) no va «to»: I must go.", ""],
+  [/\bexplain me\b/i, "Se dice explain to me / explain it to me.", ""],
+  [/\bdepends? of\b/i, "Se dice depend on, no «depend of».", "depend on"],
+  [/\bmarried with\b/i, "Se dice married to.", "married to"],
+  [/\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/i, "Con días de la semana se usa on: on Monday.", ""],
+  [/\bsince\s+(\d+|two|three|four|five|six|ten)\s+(years|months|days|weeks|hours)\b/i, "Con una duración se usa for: for three years. Since va con un punto de inicio: since 2020.", ""],
+  [/\bif\s+\w+\s+will\b/i, "Después de if no se usa will: If it rains, we will stay.", ""],
+  [/\bmake (a )?(party|photo|photos|homework|exercise|sport)\b/i, "Ese verbo no va con make: have a party, take a photo, do homework, do exercise.", ""],
+  [/\b(a)\s+(?!uni|use|usu|eu|one|once|u\b)[aeiou]\w*/i, "Delante de sonido vocal se usa an: an apple, an hour.", ""],
+  [/\bthe (people|life|nature|money|love) (is|are)\b/i, "Para hablar en general, en inglés no se usa the: Life is…, People are…", ""],
+  [/\b(is|are|am|was|were)\s+(go|eat|work|study|play|watch|read|live)\b(?!\s+to)/i, "Falta -ing: I am working / she was reading.", ""]
+];
+function wrTask(k) { const [m, j, n] = k.split(":").map(Number); return { m, j, n, W: DATA[m].lesson[j].w[n], L: DATA[m].lesson[j] }; }
+function wrCheck(text, W) {
+  const t = String(text || "").trim(), words = t.split(/\s+/).filter(Boolean), issues = [];
+  if (words.length < (W.min || 3)) return { ok: false, issues: [`Escribe una oración completa (mínimo ${W.min || 3} palabras).`] };
+  const es = words.filter(w => ES_WORDS.has(w.toLowerCase().replace(/[^a-záéíóúñ]/g, ""))).length;
+  if (es >= 2 && es / words.length > 0.25) return { ok: false, issues: ["Parece que escribiste en español. Escríbela en inglés 😉"] };
+  if (/^[a-z]/.test(t)) issues.push("Empieza la oración con mayúscula.");
+  for (const [re, msg] of COMMON_ERR) if (re.test(t)) issues.push(msg);
+  if (!/[.!?]$/.test(t)) issues.push("Termina con punto (.) o, si es pregunta, con signo de interrogación (?). En inglés solo se usa el signo al final.");
+  if (/^¿|¡/.test(t)) issues.push("En inglés no se usan ¿ ni ¡ al inicio.");
+  for (const [re, msg] of (W.need || [])) if (!new RegExp(re, "i").test(t)) issues.push(msg);
+  return { ok: issues.length === 0, issues };
+}
+function wrFbHtml(k) {
+  const f = WR[k]; if (!f) return "";
+  const { W } = wrTask(k);
+  let h = f.ok ? `<p class="verdict ok">✅ ¡Muy bien! Tu oración cumple la consigna y no tiene errores típicos.</p>`
+    : `<p class="verdict no">Revisa esto:</p><ul class="wr-issues">${f.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (f.ai === "loading") h += `<p class="note">⏳ La IA está revisando tu oración…</p>`;
+  else if (f.ai && f.ai.error) h += `<p class="note">${esc(f.ai.error)}</p>`;
+  else if (f.ai) {
+    const a = f.ai, fb = a.feedback || {};
+    h += `<div class="wr-ai"><span class="eyebrow">Revisión de la IA</span>
+      <p class="verdict ${fb.ok ? "ok" : "no"}">${fb.ok ? "✅ Correcta y natural." : "✏️ Versión corregida:"}</p>
+      ${fb.ok ? "" : `<p class="en">${sayBtn(fb.corrected || "")} <b>${esc(fb.corrected || "")}</b></p>`}
+      <p>${esc(fb.why_es || "")}</p>
+      ${(a.ideas || []).length ? `<span class="eyebrow">Otras formas de decirlo</span><ul class="examples">${a.ideas.map(i => `<li>${sayBtn(i.en)}<div><p class="en">${esc(i.en)}</p><p class="es">${esc(i.es)}</p></div></li>`).join("")}</ul>` : ""}</div>`;
+  }
+  if (f.ok || f.model || f.ai) h += `<p class="wr-model"><span class="eyebrow">Ejemplo de respuesta</span><br>${sayBtn(W.ex)} <b>${esc(W.ex)}</b> <span class="es">${esc(W.es || "")}</span></p>`;
+  if (!f.ai) h += ACC.token ? "" : `<p class="note">La revisión automática detecta los errores más comunes. <a href="#cuenta">Inicia sesión</a> para pedir una revisión detallada con IA.</p>`;
+  return h;
+}
+function wrBox(m, j, n) {
+  const k = `${m}:${j}:${n}`, W = DATA[m].lesson[j].w[n], v = (S.wr || {})[k] || "", ok = (S.wrOk || {})[k];
+  return `<div class="wr ${ok ? "done" : ""}" id="wr-${m}-${j}-${n}"><p class="wr-p"><b>${n + 1}.</b> ${esc(W.p)} ${ok ? '<span class="badge ok">Hecha</span>' : ""}</p>
+    <textarea rows="2" data-wr="${k}" placeholder="Escribe tu oración en inglés…" spellcheck="false" autocapitalize="sentences" maxlength="300">${esc(v)}</textarea>
+    <div class="row"><button class="btn small primary" data-act="wr-check" data-k="${k}">Revisar</button>${ACC.token ? `<button class="btn small" data-act="wr-ai" data-k="${k}">Revisión detallada con IA</button>` : ""}<button class="linkbtn" data-act="wr-model" data-k="${k}">Ver un ejemplo</button></div>
+    <div class="wr-fb" aria-live="polite">${wrFbHtml(k)}</div></div>`;
+}
+function wrPaint(k) { const [m, j, n] = k.split(":"); const el = document.querySelector(`#wr-${m}-${j}-${n} .wr-fb`); if (el) el.innerHTML = wrFbHtml(k); }
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.wr; if (!k) return; S.wr = S.wr || {}; S.wr[k] = e.target.value; clearTimeout(WR._t); WR._t = setTimeout(save, 800); });
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act^='wr-']"); if (!b) return;
+  const k = b.dataset.k, { m, W } = wrTask(k), text = ((S.wr || {})[k] || "").trim();
+  if (b.dataset.act === "wr-model") { WR[k] = Object.assign(WR[k] || { ok: false, issues: [] }, { model: true }); if (!text) WR[k].issues = []; wrPaint(k); return; }
+  WR[k] = Object.assign(wrCheck(text, W), { model: (WR[k] || {}).model });
+  if (WR[k].ok) { S.wrOk = S.wrOk || {}; if (!S.wrOk[k]) { S.wrOk[k] = 1; save(); const box = document.getElementById("wr-" + k.replace(/:/g, "-")); if (box) { box.classList.add("done"); const p = box.querySelector(".wr-p"); if (p && !p.querySelector(".badge")) p.insertAdjacentHTML("beforeend", ' <span class="badge ok">Hecha</span>'); } } }
+  if (b.dataset.act === "wr-ai" && text.split(/\s+/).length >= 2) {
+    WR[k].ai = "loading"; wrPaint(k);
+    try {
+      const r = await httpJSON("api/tutor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "corregir", token: ACC.token || "", level: MODS[m].level, task: W.p, topic: wrTask(k).L.t, text }) });
+      WR[k].ai = r;
+      if (r && r.feedback && r.feedback.ok) { S.wrOk = S.wrOk || {}; S.wrOk[k] = 1; save(); }
+    } catch (err) {
+      const kd = err && err.kind;
+      WR[k].ai = { error: kd === "limit" ? "Llegaste al límite diario de la IA. Vuelve mañana; mientras tanto usa la revisión automática." : kd === "auth" ? "Tu sesión venció. Vuelve a iniciar sesión para usar la IA." : "La IA no está disponible en este momento. Usa la revisión automática y el ejemplo de respuesta." };
+    }
+  }
+  wrPaint(k);
+});
+function _wrEnd() {
 }
 function grammarCard(m, k) {
   const q = DATA[m].grammar[k]; const key = `${m}:g:${k}`; const ans = S.p[key] != null;
@@ -1272,8 +1402,8 @@ function unlocked(m) { return m === 0 || passed(m - 1) || !!(LV && LV.start >= m
 function lockBanner(m) {
   return `<div class="card lock-banner"><span class="eyebrow">🔒 Módulo bloqueado</span>
     <h2>Desarrolla la prueba para pasar a este nivel</h2>
-    <p>Saca más de 16 (de 20) en el examen final del módulo ${m} para empezar el módulo ${m + 1}. Mientras tanto, puedes ver el contenido, pero no resolverlo.</p>
-    <div class="row"><a class="btn primary" href="#modulo-${m}" data-exam="${m - 1}">Ir a la prueba del módulo ${m}</a></div></div>`;
+    <p>Saca más de 16 (de 20) en el examen final de ${MN(m - 1)} para empezar ${MN(m)}. Mientras tanto, puedes ver el contenido, pero no resolverlo.</p>
+    <div class="row"><a class="btn primary" href="#modulo-${m}" data-exam="${m - 1}">Ir a la prueba de ${MN(m - 1)}</a></div></div>`;
 }
 const EX = { m: null, ans: {}, done: false, score: 0 };
 function examPanel(m) {
@@ -1283,10 +1413,10 @@ function examPanel(m) {
   if (EX.done) {
     const ok = EX.score > PASS_MARK;
     return `<div class="card ex-result ${ok ? "pass" : "fail"}">
-        <span class="eyebrow">Resultado del examen · Módulo ${m + 1}</span>
+        <span class="eyebrow">Resultado del examen · ${MN(m)}</span>
         <div class="ex-score">${EX.score}<small>/20</small></div>
-        <p class="verdict ${ok ? "ok" : "no"}">${ok ? (m < 5 ? `¡Aprobaste! Desbloqueaste el módulo ${m + 2}.` : "¡Aprobaste el último examen! Terminaste el curso.") : "Todavía no. Necesitas más de 16 (17 o más). Revisa las preguntas falladas y vuelve a intentarlo."}</p>
-        <div class="row">${ok && m < 5 ? `<a class="btn primary" href="#modulo-${m + 2}">Ir al módulo ${m + 2} →</a>` : ""}<button class="btn ${ok ? "" : "primary"}" data-act="ex-retry">Volver a dar el examen</button></div>
+        <p class="verdict ${ok ? "ok" : "no"}">${ok ? (m < LAST ? `¡Aprobaste! Desbloqueaste ${MN(m + 1)}.${stageOf(m + 1) !== stageOf(m) ? " ¡Subiste al nivel " + STAGES[stageOf(m + 1)].n + "!" : ""}` : "¡Aprobaste el último examen! Terminaste el nivel Avanzado.") : "Todavía no. Necesitas más de 16 (17 o más). Revisa las preguntas falladas y vuelve a intentarlo."}</p>
+        <div class="row">${ok && m < LAST ? `<a class="btn primary" href="#modulo-${m + 2}">Ir a ${MN(m + 1)} →</a>` : ""}<button class="btn ${ok ? "" : "primary"}" data-act="ex-retry">Volver a dar el examen</button></div>
       </div>
       <h3 class="sub-h" style="margin-top:2rem">Revisa tus respuestas</h3>
       <div class="grid one">${qs.map(exReview).join("")}</div>`;
@@ -1347,8 +1477,8 @@ function renderModule() {
   const m = view.m, M = MODS[m];
   modEl.innerHTML = `
     <div class="mhead"><div class="inner">
-      <nav class="crumbs"><a href="#programa">Programa</a> / Módulo ${m + 1}</nav>
-      <span class="eyebrow">Módulo ${m + 1} · Nivel ${M.level} · Semanas ${m * 4 + 1}–${m * 4 + 4}</span>
+      <nav class="crumbs"><a href="#programa">Programa</a> / ${STAGES[stageOf(m)].n} / ${MN(m)}</nav>
+      <span class="eyebrow">${MN(m)} · Nivel ${M.level} · Semanas ${m * 4 + 1}–${m * 4 + 4}</span>
       <h1>${M.title}</h1>
       <p class="goal">${M.goal}</p>
       <ul class="chips" aria-label="Al terminar podrás">${M.cando.map(c => `<li>${c}</li>`).join("")}</ul>
@@ -1386,7 +1516,7 @@ function renderPanel() {
     <h3 class="sub-h" style="margin-top:2.5rem">Responde en voz alta</h3><div class="grid">${d.speak.q.map((_, k) => speakQCard(m, k)).join("")}</div>
     <p class="note" style="margin-top:1.5rem">¿Quieres una conversación de verdad? <a href="#tutor">Habla con el tutor IA</a> sobre el tema que prefieras.</p>`;
   if (view.tab === "lectura") html += `<div class="grid one">
-    <article class="card reading"><span class="eyebrow">Lectura del módulo ${m + 1}</span><h3>${esc(d.read.t)}</h3>
+    <article class="card reading"><span class="eyebrow">Lectura de ${MN(m)}</span><h3>${esc(d.read.t)}</h3>
       <div class="row">${sayBtn(d.read.en, "Escuchar el texto")}<button class="btn small" data-act="tr">${T.tr ? "Ocultar traducción" : "Mostrar traducción"}</button></div>
       <p class="text">${esc(d.read.en)}</p>
       ${T.tr ? `<p class="text-es">${esc(d.read.es)}</p>` : ""}
@@ -1530,7 +1660,7 @@ document.addEventListener("change", e => {
 
 /* ---------- Tutor IA ---------- */
 let TOPIC_GROUPS = [], CHARS = {}, TD = null;
-const LEVEL_GUIDE = { "A1": 1, "A1+": 1, "A2": 1, "A2+": 1, "B1": 1, "B1+": 1 };
+const LEVEL_GUIDE = { "A1": 1, "A1+": 1, "A2": 1, "A2+": 1, "B1": 1, "B1+": 1, "B2": 1, "B2+": 1, "C1": 1 };
 function charOf(id) { return CHARS[id] || CHARS.custom || { n: "Alex", t: "", c: "#5B6582" }; }
 function avatar(id, size) {
   const c = charOf(id);
@@ -1550,7 +1680,7 @@ function findTopic(id) { return TOPIC_GROUPS.flatMap(g => g.topics).find(t => t.
 function currentLevel() {
   if (LV && (!DATA.length || overall() === 0)) return MODS[LV.start].level;
   if (!DATA.length) return "A1";
-  let next = MODS.findIndex((_, m) => pct(m) < 1); if (next < 0) next = 5;
+  let next = MODS.findIndex((_, m) => pct(m) < 1); if (next < 0) next = LAST;
   return MODS[next].level;
 }
 function topicGroupsHtml() {
@@ -2046,7 +2176,7 @@ document.addEventListener("click", e => {
 
 /* ---------- Test de nivel ---------- */
 const LV_STORE = "pasaporte-nivel";
-const LV_CODES = ["A1", "A1+", "A2", "A2+", "B1", "B1+"];
+const LV_CODES = ["A1", "A1+", "A2", "A2+", "B1", "B1+", "B2", "B2+", "C1"];
 const PLACEMENT = [
   { l: 0, q: "My brother ___ 25 years old.", o: ["is", "has", "have", "are"], a: 0, x: "La edad se dice con to be: he is 25 years old." },
   { l: 0, q: "___ you speak English?", o: ["Does", "Do", "Are", "Is"], a: 1, x: "Con you, las preguntas en presente usan do." },
@@ -2071,7 +2201,19 @@ const PLACEMENT = [
   { l: 5, q: "«I'm tired.» → She told me that she ___ tired.", o: ["was", "is", "will", "has"], a: 0, x: "En estilo indirecto el presente pasa a pasado: am → was." },
   { l: 5, q: "If I had known, I ___ you.", o: ["would help", "would have helped", "will help", "had helped"], a: 1, x: "Tercer condicional: would have + participio." },
   { l: 5, q: "___ the rain, we played football.", o: ["Although", "However", "Despite", "Because"], a: 2, x: "Despite va seguido de un sustantivo (the rain)." },
-  { l: 5, q: "I wish I ___ speak French.", o: ["can", "will", "would can", "could"], a: 3, x: "Wish + pasado para un deseo sobre el presente: could." }
+  { l: 5, q: "I wish I ___ speak French.", o: ["can", "will", "would can", "could"], a: 3, x: "Wish + pasado para un deseo sobre el presente: could." },
+  { l: 6, q: "If I had studied medicine, I ___ a doctor now.", o: ["would be", "would have been", "will be", "had been"], a: 0, x: "Condicional mixto: pasado irreal (had studied) con resultado en el presente (would be now)." },
+  { l: 6, q: "She didn't answer. She ___ been asleep.", o: ["must", "must have", "should", "can"], a: 1, x: "Deducción sobre el pasado: must have + participio." },
+  { l: 6, q: "I'll never forget ___ the ocean for the first time.", o: ["to see", "see", "seeing", "saw"], a: 2, x: "Forget + -ing = recordar algo que ya pasó." },
+  { l: 6, q: "By 2030, I ___ my degree.", o: ["will finish", "am finishing", "finish", "will have finished"], a: 3, x: "Future perfect: algo terminado antes de un momento futuro." },
+  { l: 7, q: "I need to ___ my car repaired before the trip.", o: ["get", "make", "do", "let"], a: 0, x: "Causativo: get/have + objeto + participio (otra persona lo hace)." },
+  { l: 7, q: "He ___ taking the money.", o: ["refused", "denied", "said", "told"], a: 1, x: "Deny + -ing: negar haber hecho algo." },
+  { l: 7, q: "___ I need is a long holiday.", o: ["That", "Which", "What", "It"], a: 2, x: "Oración de énfasis: What I need is…" },
+  { l: 7, q: "The report was late; ___, it was excellent.", o: ["although", "despite", "whereas", "nevertheless"], a: 3, x: "Nevertheless (sin embargo) une dos oraciones; es formal." },
+  { l: 8, q: "Never ___ such a beautiful view.", o: ["have I seen", "I have seen", "I saw", "did I saw"], a: 0, x: "Inversión negativa: Never + auxiliar + sujeto." },
+  { l: 8, q: "I'd rather you ___ smoke in here.", o: ["don't", "didn't", "won't", "not"], a: 1, x: "Would rather + otra persona + pasado: I'd rather you didn't." },
+  { l: 8, q: "___ finished the report, she went home.", o: ["Finishing", "To finish", "Having", "Had"], a: 2, x: "Oración de participio perfecto: Having + participio (después de terminar)." },
+  { l: 8, q: "Let's not beat around the ___ — tell me the truth.", o: ["tree", "house", "point", "bush"], a: 3, x: "Beat around the bush = andarse con rodeos." }
 ];
 let LV = null;
 try { LV = JSON.parse(localStorage.getItem(LV_STORE) || "null"); } catch (e) {}
@@ -2084,9 +2226,9 @@ function lvCompute(ans) {
   // Se aprueba un nivel con 3 de 4. Empieza en el primer nivel no aprobado.
   const fail = per.findIndex(c => c < 3);
   let level, start, msg;
-  if (fail === -1) { level = "B1+"; start = 5; msg = "¡Excelente! Dominas todo lo que cubre el curso. Repasa el módulo 6 y usa el tutor IA en nivel B1+ para ganar fluidez."; }
+  if (fail === -1) { level = "C1"; start = LAST; msg = "¡Excelente! Tienes un nivel avanzado. Repasa " + MN(LAST) + " y usa el tutor IA en nivel C1 para pulir tu fluidez."; }
   else if (fail === 0) { level = "Principiante"; start = 0; msg = "Todavía no dominas lo básico. Es el mejor momento para empezar desde cero con una buena base."; }
-  else { level = LV_CODES[fail - 1]; start = fail; msg = `Dominas el nivel ${LV_CODES[fail - 1]}. Empieza en el módulo ${fail + 1}; si quieres, repasa rápido los módulos anteriores.`; }
+  else { level = LV_CODES[fail - 1]; start = fail; msg = `Dominas el nivel ${LV_CODES[fail - 1]}. Empieza en ${MN(fail)} (nivel ${STAGES[stageOf(fail)].n}); si quieres, repasa rápido los módulos anteriores.`; }
   return { level, start, msg, per, ans: ans.slice(), date: new Date().toISOString().slice(0, 10) };
 }
 function renderLevel() {
@@ -2126,8 +2268,8 @@ function renderLevel() {
       <div class="lt-level">${esc(R.level)}</div>
       <p>${esc(R.msg)}</p>
       <p class="note">${S.plan ? "Tu plan de estudio está más abajo." : "<b>Paso 1 de 2 listo.</b> Más abajo arma tu plan de estudio según el tiempo que tienes."}</p>
-      <div class="lt-rec"><span class="eyebrow">Te recomendamos empezar en</span><h3>Módulo ${R.start + 1}: ${esc(M.title)}</h3><p class="note">${esc(M.goal)}</p>
-        <a class="btn primary" href="#modulo-${R.start + 1}">Empezar en el módulo ${R.start + 1}</a></div>
+      <div class="lt-rec"><span class="eyebrow">Te recomendamos empezar en</span><h3>${MN(R.start)}: ${esc(M.title)}</h3><p class="note">${esc(M.goal)}</p>
+        <a class="btn primary" href="#modulo-${R.start + 1}">Empezar en ${MN(R.start)}</a></div>
       <h3>Resultado por nivel</h3>
       <ul class="lt-bars">${LV_CODES.map((c, k) => `<li class="${R.per[k] >= 3 ? "pass" : ""}"><span class="lvl">${c}</span><div class="bar"><i style="width:${R.per[k] / 4 * 100}%"></i></div><span class="n">${R.per[k]}/4</span></li>`).join("")}</ul>
       <p class="note">Un nivel se considera dominado con 3 de 4 respuestas correctas. El tutor IA usará el nivel ${esc(M.level)} por defecto.</p>
@@ -2191,7 +2333,7 @@ const GOAL_TIPS = {
 };
 const WHEN_TIPS = { manana: "Estudia antes de revisar redes sociales: tu mente está más fresca.", mediodia: "Usa tu hora de almuerzo: con audífonos puedes hacer la parte de escucha.", tarde: "Fija una hora fija, por ejemplo al llegar a casa, y pon una alarma.", noche: "Evita estudiar muy cansado: haz primero lo más difícil (gramática) y deja la escucha para el final." };
 function planStats(p) {
-  const weekly = p.days * p.mins, mods = 6 - p.start, total = mods * HOURS_PER_MODULE * 60;
+  const weekly = p.days * p.mins, mods = MODS.length - p.start, total = mods * HOURS_PER_MODULE * 60;
   const weeks = Math.ceil(total / weekly), perMod = Math.ceil(HOURS_PER_MODULE * 60 / weekly);
   let need = null;
   if (p.deadline && weeks > p.deadline) need = Math.ceil(total / p.deadline / p.days / 5) * 5;
@@ -2205,7 +2347,7 @@ function surveyHtml() {
   return `<div class="card" id="planCard">
     <span class="eyebrow">Paso 2 de 2</span>
     <h2>Arma tu plan de estudio</h2>
-    <p class="note">Cuéntanos cuánto tiempo tienes y te armamos un plan semana a semana, desde el módulo ${LV.start + 1}, con el método de las academias: presentación, práctica guiada, producción y repaso.</p>
+    <p class="note">Cuéntanos cuánto tiempo tienes y te armamos un plan semana a semana, desde ${MN(LV.start)}, con el método de las academias: presentación, práctica guiada, producción y repaso.</p>
     ${PS_Q.map(q => `<div class="ps-q"><b>${q.q}</b><div class="ps-opts">${q.o.map(([v, l]) => `<button class="ps-opt ${PS.ans[q.k] === v ? "on" : ""}" data-act="ps-pick" data-k="${q.k}" data-v="${v}" aria-pressed="${PS.ans[q.k] === v}">${l}</button>`).join("")}</div></div>`).join("")}
     <div class="row"><button class="btn primary" data-act="ps-make" ${all ? "" : "disabled"}>Crear mi plan</button>${S.plan ? '<button class="linkbtn" data-act="ps-cancel">Cancelar</button>' : ""}</div>
   </div>`;
@@ -2218,7 +2360,7 @@ function planHtml(p) {
     : `<div class="plan-alert"><b>¡Tu ritmo es bueno!</b> Con ${fmtMin(st.weekly)} a la semana terminarías los ${st.mods} módulos en unas ${st.weeks} semanas, aproximadamente el ${addWeeks(base, st.weeks)}.</div>`;
   const low = st.weekly < 150 ? `<p class="note">Te recomendamos al menos 2 horas y media por semana. Con menos tiempo también se avanza, pero los resultados tardan más.</p>` : "";
   let w = 0;
-  const timeline = M.slice(p.start).map((Mo, i) => { const m = p.start + i, a = w + 1; w += st.perMod; return `<li><b>Módulo ${m + 1} · ${esc(Mo.level)} · ${esc(Mo.title)}</b>: semanas ${a}–${w}, hasta el ${addWeeks(base, w)} aprox.${passed(m) ? " ✓ Aprobado" : ""}</li>`; }).join("");
+  const timeline = M.slice(p.start).map((Mo, i) => { const m = p.start + i, a = w + 1; w += st.perMod; return `<li><b>${MN(m)} · ${esc(Mo.level)} · ${esc(Mo.title)}</b>: semanas ${a}–${w}, hasta el ${addWeeks(base, w)} aprox.${passed(m) ? " ✓ Aprobado" : ""}</li>`; }).join("");
   const week = DAY_NAMES.map((dn, i) => { const bl = blockFor(p, i); return bl
     ? `<li><span class="day">${dn}</span><span class="what"><b>${bl.map(b => b.t).join(" + ")}</b><span>${bl.map(b => b.d).join(" ")} (${fmtMin(p.mins)})</span></span></li>`
     : `<li class="rest"><span class="day">${dn}</span><span class="what"><b>Descanso</b><span>Si te animas, mira algo en inglés por gusto.</span></span></li>`; }).join("");
@@ -2226,7 +2368,7 @@ function planHtml(p) {
   const sess = parts.map(([t, d, f]) => `<li><span><b>${t}:</b> ${d}</span><em>${Math.max(2, Math.round(p.mins * f))} min</em></li>`).join("");
   return `<div class="card plan-card" id="planCard">
     <span class="eyebrow">Tu plan de estudio</span>
-    <h2>Inglés ${esc(goalName)}: desde el módulo ${p.start + 1}</h2>
+    <h2>Inglés ${esc(goalName)}: desde ${MN(p.start)}</h2>
     <div class="plan-kpis"><div><b>${p.days}</b><span>días por semana</span></div><div><b>${fmtMin(p.mins)}</b><span>por sesión</span></div><div><b>${st.perMod}</b><span>semanas por módulo</span></div></div>
     ${alert}${low}
     <h3>Tu semana</h3><ul class="plan-week">${week}</ul>
@@ -2237,7 +2379,7 @@ function planHtml(p) {
     <div class="row"><a class="btn primary" href="#modulo-${nextModule() + 1}" data-gotab="${todayTab(p)}" data-m="${nextModule()}">Empezar la sesión de hoy</a><button class="linkbtn" data-act="ps-edit">Cambiar mis respuestas</button></div>
   </div>`;
 }
-function nextModule() { let n = MODS.findIndex((_, m) => !passed(m)); if (n < 0) n = 5; if (LV && LV.start > n) n = LV.start; return n; }
+function nextModule() { let n = MODS.findIndex((_, m) => !passed(m)); if (n < 0) n = LAST; if (LV && LV.start > n) n = LV.start; return n; }
 function todayIdx() { return (new Date().getDay() + 6) % 7; }
 function todayTab(p) { const bl = blockFor(p, todayIdx()); const t = bl && bl.find(b => b.tab); return t ? t.tab : "leccion"; }
 function renderToday(next) {
@@ -2246,7 +2388,7 @@ function renderToday(next) {
   const bl = blockFor(p, todayIdx());
   if (!bl) { el.innerHTML = `<span>📅 <b>Hoy es tu día de descanso.</b> Si te animas, ordena una escena de película (5 min).</span><a class="btn small" href="#escenas">Ver escenas</a>`; return; }
   const first = bl[0];
-  el.innerHTML = `<span>📅 <b>Hoy te toca:</b> ${bl.map(b => esc(b.t)).join(" + ")} · ${fmtMin(p.mins)} · módulo ${next + 1}</span>` +
+  el.innerHTML = `<span>📅 <b>Hoy te toca:</b> ${bl.map(b => esc(b.t)).join(" + ")} · ${fmtMin(p.mins)} · ${MN(next)}</span>` +
     (first.href ? `<a class="btn small primary" href="${first.href}">Empezar</a>` : `<a class="btn small primary" href="#modulo-${next + 1}" data-gotab="${first.tab}" data-m="${next}">Empezar</a>`);
 }
 document.addEventListener("click", e => {
@@ -3126,7 +3268,7 @@ function showView(name) {
 }
 function route() {
   const h = location.hash;
-  const mm = /^#modulo-([1-6])$/.exec(h);
+  const mm = /^#modulo-([1-9])$/.exec(h);
   if (h !== "#tutor") stopTutor();
   if (mm) {
     showView("module");
@@ -3160,7 +3302,7 @@ updateProfileBtn();
 renderProgram();
 renderHomeHub();
 route();
-Promise.all([1, 2, 3, 4, 5, 6].map(n => fetch(`data/m${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+Promise.all(MODS.map((_, i) => i + 1).map(n => fetch(`data/m${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
   .then(d => { DATA = d; updateProgress(); if (/^#modulo-/.test(location.hash)) route(); })
   .catch(() => {
     document.getElementById("program").insertAdjacentHTML("beforebegin", '<p class="err" style="margin-bottom:1rem">No se pudieron cargar los ejercicios. Recarga la página para intentarlo de nuevo.</p>');
