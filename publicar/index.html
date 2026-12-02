@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pasaporte English</title>
-<meta name="description" content="Aprende inglés a tu ritmo: lecciones, ejercicios explicados, tutor IA y karaoke.">
+<meta name="description" content="Curso de inglés gratis para hispanohablantes: Básico, Intermedio y Avanzado (A1 a C1), con videos, ejercicios explicados, tutor IA, exámenes y escenas de películas.">
+<link rel="canonical" href="https://pasaporte-english.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pasaporte English">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://pasaporte-english.pages.dev/">
+<meta property="og:title" content="Pasaporte English · Empieza a hablar inglés y descubre el mundo">
+<meta property="og:description" content="Curso gratis de A1 a C1: 30 módulos con videos, ejercicios explicados, tutor IA, exámenes y escenas de películas. Aprende a tu ritmo desde el celular.">
+<meta property="og:image" content="https://pasaporte-english.pages.dev/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skyline de Nueva York con el texto: Empieza a hablar inglés y descubre el mundo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pasaporte English · Empieza a hablar inglés y descubre el mundo">
+<meta name="twitter:description" content="Curso gratis de A1 a C1 con videos, tutor IA y exámenes.">
+<meta name="twitter:image" content="https://pasaporte-english.pages.dev/img/og.jpg">
 <meta name="theme-color" content="#2F5BEA">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -280,6 +295,32 @@ footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; 
 .examples .en { font-weight: 700; }
 .examples .es::before { display: none; }
 html, body { overflow-x: clip; }
+.pill.streak { text-decoration: none; font-weight: 700; background: #fff7ed; color: #c2410c; } .pill.streak.cold { filter: grayscale(1); opacity: .7; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; transition: .35s; z-index: 90; background: #0f172a; color: #fff; padding: .8rem 1.1rem; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: calc(100vw - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.rv-kpis, .pg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .7rem; margin-bottom: 1rem; }
+.rv-kpis div, .pg-kpis div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem; display: grid; gap: .2rem; }
+.rv-kpis b, .pg-kpis b { font-size: 1.5rem; } .rv-kpis span, .pg-kpis span { color: var(--muted); font-size: .85rem; }
+.rv-start { display: grid; gap: .8rem; }
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; align-items: end; height: 150px; }
+.wk-c { display: grid; grid-template-rows: auto 1fr auto; height: 100%; text-align: center; font-size: .75rem; color: var(--muted); }
+.wk-c i { align-self: end; background: var(--accent, #2563eb); border-radius: 6px 6px 2px 2px; min-height: 3px; display: block; }
+.hmap { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; }
+.hm { aspect-ratio: 1; border-radius: 3px; background: var(--surface-2, #eef2f7); display: block; } .hm.l1 { background: #bbf7d0; } .hm.l2 { background: #4ade80; } .hm.l3 { background: #15803d; }
+.pg-stages { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; } .pg-stages li { display: grid; grid-template-columns: 90px 1fr 48px; gap: .2rem .6rem; align-items: center; } .pg-stages small { grid-column: 2 / -1; color: var(--muted); }
+.exbars { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; height: 130px; align-items: end; }
+.exb { display: grid; grid-template-rows: 1fr auto; height: 100%; font-size: .55rem; text-align: center; color: var(--muted); }
+.exb i { align-self: end; display: block; background: var(--line); border-radius: 3px 3px 0 0; min-height: 2px; } .exb.ok i { background: #22c55e; } .exb.no i { background: #ef4444; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .7rem; }
+.badge-c { display: grid; gap: .2rem; justify-items: center; text-align: center; padding: .9rem .6rem; border-radius: 14px; border: 1px dashed var(--line); filter: grayscale(1); opacity: .55; }
+.badge-c.on { filter: none; opacity: 1; border: 1px solid #fde68a; background: linear-gradient(180deg, #fffbeb, var(--surface)); }
+.badge-c .b-ico { font-size: 2rem; } .badge-c small { color: var(--muted); font-size: .75rem; } .badge-c em { font-size: .7rem; color: #92400e; font-style: normal; }
+.prog-link { display: flex; gap: 1rem; align-items: center; text-decoration: none; color: inherit; margin-bottom: 1.2rem; background: linear-gradient(90deg, #eff6ff, var(--surface)); }
+.prog-link > span { font-size: 2.2rem; } .prog-link h2 { margin: 0; } .prog-link p { margin: .2rem 0 0; color: var(--muted); } .prog-link b { margin-left: auto; color: var(--accent, #2563eb); white-space: nowrap; }
+.dict-pop { position: absolute; z-index: 95; background: #0f172a; color: #fff; border-radius: 12px; padding: .6rem .8rem; box-shadow: 0 10px 30px rgba(0,0,0,.3); min-width: 160px; max-width: 280px; }
+.dict-pop .dp-top { display: flex; gap: .5rem; align-items: center; } .dict-pop .dp-tr { margin: .3rem 0 0; } .dict-pop a { color: #93c5fd; }
+.reading .text, .examples .en, .phrase, .q-text { cursor: help; }
 .tm-start { margin-top: .9rem; }
 .pend { display: grid; gap: .4rem; padding: .7rem; border-radius: 10px; background: var(--surface-2); margin-top: .5rem; }
 .pend .said { margin: 0; font-weight: 600; }
@@ -847,6 +888,7 @@ details.lesson:not([open]) { gap: 0; }
     </nav>
     <div class="nav-right">
       <button class="btn small" id="installBtn" hidden>Instalar app</button>
+      <a class="pill streak" id="navStreak" href="#progreso" title="Tu racha">🔥 0</a>
       <span class="pill" id="navPct">0% del curso</span>
       <a class="btn small" href="#cuenta" id="profileBtn">Iniciar sesión</a>
       <a class="btn primary small" id="navCta" href="#modulo-1">Empezar</a>
@@ -969,6 +1011,8 @@ details.lesson:not([open]) { gap: 0; }
 <main id="admin" hidden></main>
 <main id="practicar" hidden></main>
 <main id="escenas" hidden></main>
+<main id="progreso" hidden></main>
+<main id="repaso" hidden></main>
 
 <footer>
   <div class="inner">
@@ -982,8 +1026,8 @@ details.lesson:not([open]) { gap: 0; }
 <nav class="tabbar" aria-label="Navegación principal">
   <a href="#inicio" data-v="landing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
   <a href="#programa" data-v="module"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Curso</a>
-  <a href="#practicar" data-v="practicar escenas tutor viajes karaoke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Practicar</a>
-  <a href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a>
+  <a href="#practicar" data-v="practicar escenas tutor viajes karaoke repaso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Practicar</a>
+  <a href="#perfil" data-v="perfil progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a>
 </nav>
 
 <button class="btn audio-stop" id="audioStop" hidden>Detener audio</button>
@@ -1044,7 +1088,7 @@ if (S.sv !== 2) {
   S.tab = {}; S.sv = 2;
   try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {}
 }
-function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} if (typeof scheduleSync === "function") scheduleSync(); }
+function save() { try { if (typeof trackActivity === "function" && DATA.length) trackActivity(); } catch (e) {} try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} if (typeof scheduleSync === "function") scheduleSync(); }
 const T = { demo: null, order: {}, rec: {}, live: {}, score: {}, err: {}, model: {}, tr: false, resetArm: false };
 let DATA = [];
 let view = { m: null, tab: "leccion" };
@@ -1265,7 +1309,7 @@ function tmBeep() {
   try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
 }
 function tmRing() {
-  const len = S.tmr.len; S.tmr = null; const d = tmDay(); d.goals = (d.goals || 0) + 1; save();
+  const len = S.tmr.len; S.tmr = null; const d = tmDay(); d.goals = (d.goals || 0) + 1; S.goalsTot = (S.goalsTot || 0) + 1; markActive(); save();
   const a = document.getElementById("tmAlarm");
   a.innerHTML = `<div class="card"><div class="tm-ring">⏰</div><h3>¡Terminaste tus ${len} minutos de práctica!</h3><p>Excelente trabajo. Hoy llevas ${tmMin(d.s)} estudiando.</p>
     <div class="row"><button class="btn primary" data-tm="ack">Detener alarma</button><button class="btn" data-tm="more">5 minutos más</button></div></div>`;
@@ -1290,7 +1334,7 @@ document.addEventListener("click", e => {
 function tmBeepPrime() { try { const c = TM.ctx || (TM.ctx = new (window.AudioContext || window.webkitAudioContext)()); if (c.state === "suspended") c.resume(); } catch (e) {} try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {} }
 let tmTick = 0;
 setInterval(() => {
-  if (document.visibilityState === "visible") { const d = tmDay(); d.s++; S.stTot = (S.stTot || 0) + 1; if (++tmTick % 20 === 0) save(); }
+  if (document.visibilityState === "visible") { const d = tmDay(); d.s++; S.dayS = S.dayS || {}; S.dayS[d.d] = (S.dayS[d.d] || 0) + 1; S.stTot = (S.stTot || 0) + 1; if (++tmTick % 20 === 0) save(); }
   if (S.tmr && S.tmr.end && S.tmr.paused == null && Date.now() >= S.tmr.end) tmRing();
   tmRender();
 }, 1000);
@@ -1837,6 +1881,214 @@ document.addEventListener("click", async e => {
   if (a === "ex-retry") { EX.m = null; renderPanel(); document.getElementById("tabs").scrollIntoView({ behavior: "smooth", block: "start" }); }
 });
 
+/* ---------- Racha, insignias, Mis errores, Mi progreso y diccionario ---------- */
+const DAY_MS = 864e5;
+function dayStr(t) { return new Date(t).toLocaleDateString("en-CA"); }
+function markActive() { S.days = S.days || {}; const d = tmToday(); if (!S.days[d]) { S.days[d] = 1; save(); } }
+function streak() {
+  const days = S.days || {}; let n = 0, t = Date.now();
+  if (!days[dayStr(t)]) t -= DAY_MS;
+  while (days[dayStr(t)]) { n++; t -= DAY_MS; }
+  return n;
+}
+const TRK = { n: null };
+function trackActivity() {
+  const n = Object.keys(S.p || {}).length;
+  if (TRK.n != null && n > TRK.n) { S.days = S.days || {}; S.days[tmToday()] = 1; }
+  TRK.n = n;
+  checkBadges();
+}
+/* Insignias */
+function correctCount() { let c = 0; for (const k in S.p) { const it = rvItem(k); if (it && S.p[k] === it.a) c++; } return c; }
+const BADGES = [
+  { id: "first", ico: "👣", t: "Primer paso", d: "Resuelve tu primer ejercicio.", ok: () => Object.keys(S.p).length >= 1 },
+  { id: "ex50", ico: "📘", t: "Aprendiz", d: "Resuelve 50 ejercicios.", ok: () => Object.keys(S.p).length >= 50 },
+  { id: "ex250", ico: "📚", t: "Estudiante dedicado", d: "Resuelve 250 ejercicios.", ok: () => Object.keys(S.p).length >= 250 },
+  { id: "ex1000", ico: "🏛️", t: "Maestro del inglés", d: "Resuelve 1000 ejercicios.", ok: () => Object.keys(S.p).length >= 1000 },
+  { id: "st3", ico: "🔥", t: "Racha de 3 días", d: "Estudia 3 días seguidos.", ok: () => streak() >= 3 },
+  { id: "st7", ico: "⚡", t: "Una semana sin parar", d: "Estudia 7 días seguidos.", ok: () => streak() >= 7 },
+  { id: "st30", ico: "🌟", t: "Un mes imparable", d: "Estudia 30 días seguidos.", ok: () => streak() >= 30 },
+  { id: "h1", ico: "⏱️", t: "Primera hora", d: "Acumula 1 hora de estudio.", ok: () => (S.stTot || 0) >= 3600 },
+  { id: "h10", ico: "🕙", t: "10 horas de inglés", d: "Acumula 10 horas de estudio.", ok: () => (S.stTot || 0) >= 36000 },
+  { id: "timer5", ico: "⏰", t: "Disciplina", d: "Completa 5 sesiones con el cronómetro.", ok: () => (S.goalsTot || 0) >= 5 },
+  { id: "exam1", ico: "🎓", t: "Primer examen aprobado", d: "Aprueba un examen final.", ok: () => Object.keys(S.ex || {}).some(m => passed(+m)) },
+  { id: "perfect", ico: "💯", t: "Nota perfecta", d: "Saca 20/20 en un examen final.", ok: () => Object.values(S.ex || {}).some(e => e && e.best >= 20) },
+  { id: "basico", ico: "🗽", t: "Nivel Básico completo", d: "Aprueba Básico 12.", ok: () => passed(11) },
+  { id: "inter", ico: "🌉", t: "Nivel Intermedio completo", d: "Aprueba Intermedio 12.", ok: () => passed(23) },
+  { id: "avanz", ico: "🏙️", t: "Nivel Avanzado completo", d: "Aprueba Avanzado 6.", ok: () => passed(29) },
+  { id: "writer", ico: "✍️", t: "Escritor", d: "Escribe 20 oraciones correctas.", ok: () => Object.keys(S.wrOk || {}).length >= 20 },
+  { id: "talk", ico: "💬", t: "Conversador", d: "Ten 5 conversaciones con el tutor IA.", ok: () => (S.tuN || 0) >= 5 },
+  { id: "review", ico: "🧠", t: "Memoria de acero", d: "Acierta 25 preguntas en «Mis errores».", ok: () => (S.rvOk || 0) >= 25 }
+];
+function checkBadges() {
+  if (!DATA.length) return;
+  S.badges = S.badges || {}; const fresh = [];
+  for (const b of BADGES) { try { if (!S.badges[b.id] && b.ok()) { S.badges[b.id] = Date.now(); fresh.push(b); } } catch (e) {} }
+  if (fresh.length) { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} fresh.forEach((b, i) => setTimeout(() => toast(`${b.ico} ¡Nueva insignia! <b>${esc(b.t)}</b>`), i * 2600)); }
+  paintStreak();
+}
+function toast(html) {
+  const t = document.createElement("div"); t.className = "toast"; t.innerHTML = html; t.setAttribute("role", "status");
+  document.body.appendChild(t); setTimeout(() => t.classList.add("on"), 20); setTimeout(() => { t.classList.remove("on"); setTimeout(() => t.remove(), 400); }, 3800);
+}
+function paintStreak() {
+  const n = streak(), el = document.getElementById("navStreak");
+  if (el) { el.textContent = "🔥 " + n; el.title = n ? `Racha: ${n} ${n === 1 ? "día" : "días"} seguidos estudiando` : "Estudia hoy para empezar tu racha"; el.classList.toggle("cold", !(S.days || {})[tmToday()]); }
+}
+/* Mis errores: repaso espaciado (cajas de Leitner) */
+const RV_GAP = [1, 3, 7, 14, 30];
+function rvItem(key) {
+  const p = String(key).split(":"); if (p.length !== 3) return null;
+  const m = +p[0], t = p[1], k = +p[2], d = DATA[m]; if (!d) return null;
+  if (t === "g") { const q = d.grammar[k]; if (!q) return null; return { m, kind: "Gramática", top: `<p class="q-text">${q.q.includes("___") ? sentence(q.q, null) : esc(q.q)}</p><p class="es">${esc(q.es)}</p>`, opts: q.o, a: q.a, rule: q.r, full: q.q.includes("___") ? fillQ(q.q, q.o[q.a][0]) : "" }; }
+  if (t === "li") { const L = d.listen[k]; if (!L) return null; return { m, kind: "Escucha", top: `<div class="listen-box"><button class="btn primary play" data-act="say" data-say="${esc(L.s)}">${ICON.speaker} Reproducir</button><button class="btn" data-act="say" data-slow="1" data-say="${esc(L.s)}">${ICON.slow} Lento</button><p>Elige lo que escuchaste.</p></div>`, opts: L.o, a: L.a, full: L.s }; }
+  if (t === "rd") { const q = d.read.qs[k]; if (!q) return null; return { m, kind: "Lectura · " + d.read.t, top: `<p class="q-text">${esc(q.q)}</p><p class="es">${esc(q.es)}</p>`, opts: q.o, a: q.a }; }
+  if (/^x\d+$/.test(t)) { const R = (d.readx || [])[+t.slice(1)]; const q = R && R.qs[k]; if (!q) return null; return { m, kind: "Lectura · " + R.t, top: `<p class="q-text">${esc(q.q)}</p><p class="es">${esc(q.es)}</p>`, opts: q.o, a: q.a }; }
+  if (t === "v") { const w = d.vocab.w, W = w[k]; if (!W) return null; const { idx, a } = vocabQ(m, k); return { m, kind: "Vocabulario", top: `<div class="big-word">${esc(W[0])} ${sayBtn(W[0])}</div><p class="note">¿Qué significa en español?</p>`, opts: idx.map(i => [w[i][1], i === k ? `«${W[0]}» significa «${W[1]}».` : `«${w[i][1]}» es la traducción de «${w[i][0]}».`]), a, full: W[2] }; }
+  return null;
+}
+function errTrack(key, ch) {
+  const it = rvItem(key); if (!it) return;
+  S.err = S.err || {};
+  if (ch !== it.a) S.err[key] = { box: 0, due: Date.now() + DAY_MS / 2, n: ((S.err[key] || {}).n || 0) + 1 };
+}
+function errInit() {
+  if (S.errInit || !DATA.length) return;
+  S.err = S.err || {};
+  for (const k in S.p) { const it = rvItem(k); if (it && S.p[k] !== it.a && !S.err[k]) S.err[k] = { box: 0, due: Date.now(), n: 1 }; }
+  S.errInit = 1; save();
+}
+function rvDue() { const now = Date.now(); return Object.entries(S.err || {}).filter(([k, v]) => v.due <= now && rvItem(k)).map(([k]) => k); }
+const RV = { q: [], i: 0, ch: null, ok: 0, done: false };
+const rvEl = document.getElementById("repaso");
+function renderRepaso() {
+  errInit();
+  const due = rvDue(), all = Object.keys(S.err || {}).filter(k => rvItem(k));
+  let body;
+  if (!RV.q.length || RV.done) {
+    const next = Object.values(S.err || {}).filter(v => v.due > Date.now()).sort((a, b) => a.due - b.due)[0];
+    body = `<div class="card rv-start">
+      ${RV.done ? `<p class="verdict ok">¡Repaso terminado! Acertaste ${RV.ok} de ${RV.q.length}.</p>` : ""}
+      <div class="rv-kpis"><div><b>${due.length}</b><span>para repasar hoy</span></div><div><b>${all.length}</b><span>en tu lista de errores</span></div><div><b>${S.rvOk || 0}</b><span>aciertos en repasos</span></div></div>
+      ${due.length ? `<button class="btn primary" data-act="rv-go">Repasar ${Math.min(due.length, 15)} preguntas</button>` : `<p>${all.length ? `No tienes repasos pendientes. El próximo es el ${new Date(next.due).toLocaleDateString("es-PE", { day: "numeric", month: "long" })}.` : "Todavía no tienes errores guardados. Cuando falles una pregunta del curso, aparecerá aquí para que la repases en unos días."}</p>`}
+      <p class="note">Cómo funciona: cada pregunta que fallas vuelve a aparecer mañana. Si la aciertas, vuelve en 3, 7, 14 y 30 días; después de 5 aciertos seguidos sale de tu lista. Si la fallas, empieza de nuevo. Así lo que te cuesta se queda en tu memoria.</p></div>`;
+  } else {
+    const k = RV.q[RV.i], it = rvItem(k), ans = RV.ch != null, ok = RV.ch === it.a;
+    body = `<div class="card q rv-card"><div class="card-top"><span class="eyebrow">${esc(MN(it.m))} · ${esc(it.kind)}</span><span class="eyebrow">${RV.i + 1} / ${RV.q.length}</span></div>
+      ${it.top}
+      <div class="opts stack">${it.opts.map((o, j) => `<button class="opt ${ans ? (j === it.a ? "right" : j === RV.ch ? "wrong" : "faded") : ""}" data-act="rv-pick" data-o="${j}" ${ans ? "disabled" : ""}><span class="key">${KEYS[j]}</span><span>${esc(o[0])}</span></button>`).join("")}</div>
+      ${ans ? `<p class="verdict ${ok ? "ok" : "no"}">${ok ? "¡Correcto! Esta pregunta volverá más adelante." : "Todavía no. La repasarás mañana otra vez."}</p>
+        <ul class="expl">${it.opts.map((o, j) => j === it.a || j === RV.ch ? `<li class="${j === it.a ? "is-ok" : ""}"><span class="tag">${j === it.a ? "Correcta" : "Tu respuesta"}</span><span><strong>${esc(o[0])}</strong>: ${esc(o[1])}</span></li>` : "").join("")}</ul>
+        ${it.rule ? `<p class="rule"><strong>Regla:</strong> ${esc(it.rule)}</p>` : ""}
+        <button class="btn primary" data-act="rv-next">${RV.i + 1 < RV.q.length ? "Siguiente →" : "Terminar repaso"}</button>` : ""}</div>`;
+  }
+  rvEl.innerHTML = `<div class="mhead"><div class="inner"><nav class="crumbs"><a href="#practicar">Practicar</a> / Mis errores</nav><h1>🧠 Mis errores</h1><p class="goal">Repasa las preguntas que fallaste, justo antes de olvidarlas.</p></div></div><div class="inner tutor-body">${body}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act^='rv-']"); if (!b) return;
+  const a = b.dataset.act;
+  if (a === "rv-go") { const due = rvDue().sort(() => Math.random() - .5).slice(0, 15); Object.assign(RV, { q: due, i: 0, ch: null, ok: 0, done: false }); }
+  if (a === "rv-pick" && RV.ch == null) {
+    const k = RV.q[RV.i], it = rvItem(k), e2 = S.err[k] || { box: 0, n: 1 }; RV.ch = +b.dataset.o;
+    if (RV.ch === it.a) { RV.ok++; S.rvOk = (S.rvOk || 0) + 1; e2.box++; if (e2.box >= RV_GAP.length) delete S.err[k]; else { e2.due = Date.now() + RV_GAP[e2.box] * DAY_MS; S.err[k] = e2; } }
+    else { e2.box = 0; e2.due = Date.now() + DAY_MS; e2.n = (e2.n || 0) + 1; S.err[k] = e2; }
+    markActive(); save();
+  }
+  if (a === "rv-next") { if (RV.i + 1 < RV.q.length) { RV.i++; RV.ch = null; } else RV.done = true; }
+  renderRepaso(); if (a !== "rv-pick") window.scrollTo(0, 0);
+});
+/* Mi progreso */
+const prgEl = document.getElementById("progreso");
+function renderProgreso() {
+  errInit();
+  const keys = Object.keys(S.p || {}), cc = correctCount(), mcTot = keys.filter(k => rvItem(k)).length;
+  const acc = mcTot ? Math.round(cc / mcTot * 100) : 0;
+  const words = keys.filter(k => /:v:/.test(k) && rvItem(k) && S.p[k] === rvItem(k).a).length;
+  const passedN = MODS.filter((_, m) => passed(m)).length, act = Object.keys(S.days || {}).length;
+  const h = Math.floor((S.stTot || 0) / 3600), mi = Math.floor((S.stTot || 0) % 3600 / 60);
+  // últimos 7 días (minutos)
+  const ds = S.dayS || {}, week = Array.from({ length: 7 }, (_, i) => { const t = Date.now() - (6 - i) * DAY_MS; return [new Date(t).toLocaleDateString("es-PE", { weekday: "short" }), Math.round((ds[dayStr(t)] || 0) / 60)]; });
+  const wMax = Math.max(10, ...week.map(x => x[1]));
+  // calendario de 12 semanas
+  const cells = Array.from({ length: 84 }, (_, i) => { const t = Date.now() - (83 - i) * DAY_MS, k = dayStr(t), mins = Math.round((ds[k] || 0) / 60), on = (S.days || {})[k]; return `<i class="hm ${mins >= 30 ? "l3" : mins >= 15 ? "l2" : on || mins >= 3 ? "l1" : ""}" title="${new Date(t).toLocaleDateString("es-PE", { day: "numeric", month: "short" })}: ${mins} min"></i>`; }).join("");
+  const stageBars = STAGES.map((st, i) => { const ks = st.mods.flatMap(m => keysFor(m)), n = ks.length ? Math.round(doneOf(ks) / ks.length * 100) : 0; return `<li><span>${st.n}</span><div class="bar"><i style="width:${n}%"></i></div><b>${n}%</b><small>${st.mods.filter(passed).length}/${st.mods.length} aprobados</small></li>`; }).join("");
+  const exBars = MODS.map((M, m) => { const e = exOf(m); return `<div class="exb ${e ? (passed(m) ? "ok" : "no") : ""}" title="${MN(m)}: ${e ? e.best + "/20" : "sin examen"}"><i style="height:${e ? e.best / 20 * 100 : 0}%"></i><span>${m + 1}</span></div>`; }).join("");
+  const got = S.badges || {};
+  prgEl.innerHTML = `<div class="mhead"><div class="inner"><nav class="crumbs"><a href="#perfil">Perfil</a> / Mi progreso</nav><h1>📈 Mi progreso</h1><p class="goal">Todo lo que has avanzado, en un solo lugar.</p></div></div>
+  <div class="inner tutor-body">
+    <div class="pg-kpis">
+      <div><b>🔥 ${streak()}</b><span>días de racha</span></div>
+      <div><b>${h} h ${mi} min</b><span>de estudio en total</span></div>
+      <div><b>${keys.length}</b><span>ejercicios resueltos</span></div>
+      <div><b>${acc}%</b><span>de aciertos</span></div>
+      <div><b>${words}</b><span>palabras aprendidas</span></div>
+      <div><b>${passedN} / ${MODS.length}</b><span>exámenes aprobados</span></div>
+    </div>
+    <div class="pg-grid">
+      <div class="card"><h2>Esta semana</h2><div class="wk">${week.map(([d, v]) => `<div class="wk-c"><span class="wk-v">${v}</span><i style="height:${v / wMax * 100}%"></i><span>${esc(d)}</span></div>`).join("")}</div><p class="note">Minutos con la app abierta cada día.</p></div>
+      <div class="card"><h2>Tus días de estudio</h2><div class="hmap">${cells}</div><p class="note">Últimas 12 semanas · ${act} ${act === 1 ? "día activo" : "días activos"} en total.</p></div>
+      <div class="card"><h2>Avance por nivel</h2><ul class="pg-stages">${stageBars}</ul></div>
+      <div class="card"><h2>Notas de los exámenes</h2><div class="exbars">${exBars}</div><p class="note">Verde: aprobado (más de 16). Rojo: por mejorar. Pasa el cursor o toca una barra para ver la nota.</p></div>
+    </div>
+    <div class="card" style="margin-top:1.2rem"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🧠 Mis errores</h2><a class="btn primary small" href="#repaso">Repasar (${rvDue().length} hoy)</a></div><p class="note">${Object.keys(S.err || {}).length} preguntas en tu lista de repaso.</p></div>
+    <h2 class="sub-h" style="margin-top:2rem">Insignias <small>(${Object.keys(got).length} de ${BADGES.length})</small></h2>
+    <div class="badges">${BADGES.map(b => `<div class="badge-c ${got[b.id] ? "on" : ""}"><span class="b-ico">${b.ico}</span><b>${esc(b.t)}</b><small>${esc(b.d)}</small>${got[b.id] ? `<em>${new Date(got[b.id]).toLocaleDateString("es-PE", { day: "numeric", month: "short", year: "numeric" })}</em>` : ""}</div>`).join("")}</div>
+  </div>`;
+}
+/* Diccionario al toque */
+let GLOSS = null;
+function gloss() {
+  if (GLOSS) return GLOSS; GLOSS = {};
+  DATA.forEach(d => d.vocab.w.forEach(w => { const k = w[0].toLowerCase().replace(/^to /, ""); if (!GLOSS[k]) GLOSS[k] = w[1]; }));
+  return GLOSS;
+}
+const DCACHE = {};
+async function translateWord(w) {
+  const g = gloss(), base = w.toLowerCase();
+  const tries = [base, base.replace(/'s$/, ""), base.replace(/ies$/, "y"), base.replace(/es$/, ""), base.replace(/s$/, ""), base.replace(/ied$/, "y"), base.replace(/ed$/, ""), base.replace(/d$/, ""), base.replace(/ing$/, ""), base.replace(/ing$/, "e")];
+  for (const t of tries) if (g[t]) return g[t];
+  if (DCACHE[base] !== undefined) return DCACHE[base];
+  const cands = [...new Set(tries.filter(t => t.length > 2))];
+  for (const q of cands.slice(0, 3)) {
+    try {
+      const r = await fetch("https://api.mymemory.translated.net/get?langpair=en|es&q=" + encodeURIComponent(q), { signal: AbortSignal.timeout(6000) });
+      const j = await r.json(); let tx = j && j.responseData && j.responseData.translatedText;
+      tx = tx && tx.trim().replace(/[.;:]+$/, "");
+      if (tx && tx.toLowerCase() !== q && tx.length <= 40 && !/\d|MYMEMORY|QUERY LENGTH|[<>{}]/i.test(tx) && Number(j.responseData.match || 0) >= 0.5) return (DCACHE[base] = (q !== base ? `${tx.toLowerCase()} (de «${q}»)` : tx.toLowerCase()));
+    } catch (e) {}
+  }
+  return (DCACHE[base] = null);
+}
+function wordAt(x, y) {
+  let node, off;
+  if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (!p) return null; node = p.offsetNode; off = p.offset; }
+  else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (!r) return null; node = r.startContainer; off = r.startOffset; }
+  if (!node || node.nodeType !== 3) return null;
+  const s = node.textContent; let a = off, b = off;
+  const isW = c => /[A-Za-z'’-]/.test(c);
+  while (a > 0 && isW(s[a - 1])) a--; while (b < s.length && isW(s[b])) b++;
+  const w = s.slice(a, b).replace(/^['’-]+|['’-]+$/g, "");
+  return /^[A-Za-z][A-Za-z'’-]{0,30}$/.test(w) ? w : null;
+}
+const DICT_SEL = ".reading .text, .text, .examples .en, .phrase, .rv-card .q-text, .q-text, .reveal .en, .big-word";
+document.addEventListener("click", async e => {
+  const pop = document.getElementById("dictPop");
+  if (pop && !e.target.closest("#dictPop")) pop.hidden = true;
+  const host = e.target.closest(DICT_SEL);
+  if (!host || e.target.closest("button, a, textarea, input") || (view.tab === "examen" && host.closest("#panel"))) return;
+  if (String(window.getSelection && window.getSelection()).trim().length > 0 && !e.detail) return;
+  const w = wordAt(e.clientX, e.clientY); if (!w) return;
+  const p = pop || Object.assign(document.body.appendChild(document.createElement("div")), { id: "dictPop", className: "dict-pop", role: "dialog" });
+  p.innerHTML = `<div class="dp-top"><b>${esc(w)}</b>${sayBtn(w)}</div><p class="dp-tr">Buscando…</p>`;
+  p.hidden = false;
+  const r = p.getBoundingClientRect(), left = Math.min(window.innerWidth - r.width - 8, Math.max(8, e.clientX - r.width / 2));
+  p.style.left = left + "px"; p.style.top = (e.clientY + window.scrollY + 18) + "px";
+  const tr = await translateWord(w);
+  if (p.querySelector("b") && p.querySelector("b").textContent === w) p.querySelector(".dp-tr").innerHTML = tr ? esc(tr) : `Sin traducción a la mano. <a href="https://translate.google.com/?sl=en&tl=es&text=${encodeURIComponent(w)}" target="_blank" rel="noopener">Ver en Google Translate</a>`;
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = document.getElementById("dictPop"); if (p) p.hidden = true; } });
+setInterval(() => { const d = tmToday(); if (((S.dayS || {})[d] || 0) >= 180 && !(S.days || {})[d]) markActive(); checkBadges(); }, 60000);
+
 /* ---------- Vista de módulo ---------- */
 const modEl = document.getElementById("module");
 function renderModule() {
@@ -1965,7 +2217,7 @@ document.addEventListener("click", e => {
     case "say": say(b.dataset.say, b.dataset.slow === "1", b.dataset.g); break;
     case "opt":
       if (getChosen(key) != null) return;
-      if (key === "demo") T.demo = +b.dataset.o; else { S.p[key] = +b.dataset.o; save(); }
+      if (key === "demo") T.demo = +b.dataset.o; else { errTrack(key, +b.dataset.o); S.p[key] = +b.dataset.o; save(); }
       refresh(key); break;
     case "tu-topic": TU.topic = findTopic(b.dataset.topic); TU.scen = null; if (location.hash !== "#tutor") location.hash = "#tutor"; else { renderTutor(); window.scrollTo(0, 0); } break;
     case "tu-scen": startScenario(TU.topic.scen[+b.dataset.i]); break;
@@ -2414,6 +2666,7 @@ function renderProfile() {
       <p class="goal">${ACC.token ? "Tu progreso se guarda en tu cuenta: continúa donde te quedaste desde cualquier dispositivo." : "Inicia sesión para guardar tu progreso en la nube y continuar desde cualquier dispositivo."}</p>
     </div></div>
     <div class="inner tutor-body">
+      <a class="card prog-link" href="#progreso"><span>📈</span><div><h2>Mi progreso</h2><p>🔥 Racha de ${streak()} ${streak() === 1 ? "día" : "días"} · ${Object.keys(S.badges || {}).length} de ${BADGES.length} insignias · estadísticas, calendario y notas</p></div><b>Ver →</b></a>
       <div class="card" style="margin-bottom:1.2rem"><h2>Mi plan de estudio</h2>${S.plan ? `<p>${S.plan.days} días por semana · ${fmtMin(S.plan.mins)} por sesión · desde el módulo ${S.plan.start + 1}.</p><div class="row"><a class="btn primary" href="#plan">Ver mi plan</a></div>` : LV ? `<p class="note">Ya tienes tu nivel. Responde 5 preguntas y te armamos un plan.</p><div class="row"><a class="btn primary" href="#plan">Armar mi plan</a></div>` : `<p class="note">Primero haz el test de nivel. Después te armamos un plan según tu tiempo.</p><div class="row"><a class="btn primary" href="#nivel">Hacer el test de nivel</a></div>`}</div>
       <div class="prof-grid">
       ${accountCardHtml()}
@@ -2807,7 +3060,7 @@ let ACC = {};
 try { ACC = JSON.parse(localStorage.getItem(ACC_STORE) || "{}") || {}; } catch (e) {}
 let syncTimer = null, syncMsg = "";
 function saveAcc() { try { localStorage.setItem(ACC_STORE, JSON.stringify(ACC)); } catch (e) {} }
-function cloudData() { return { v: 1, sv: 2, wr: S.wr || {}, wrOk: S.wrOk || {}, p: S.p, tab: S.tab, voice: S.voice, nivel: LV, perfil: PROFILE, esc: S.esc || {}, vi: S.vi || {}, ka: S.ka || {}, tuN: S.tuN || 0, ex: S.ex || {}, plan: S.plan || null }; }
+function cloudData() { return { v: 1, sv: 2, days: S.days || {}, dayS: S.dayS || {}, err: S.err || {}, badges: S.badges || {}, rvOk: S.rvOk || 0, goalsTot: S.goalsTot || 0, stTot: S.stTot || 0, wr: S.wr || {}, wrOk: S.wrOk || {}, p: S.p, tab: S.tab, voice: S.voice, nivel: LV, perfil: PROFILE, esc: S.esc || {}, vi: S.vi || {}, ka: S.ka || {}, tuN: S.tuN || 0, ex: S.ex || {}, plan: S.plan || null }; }
 function mergeCloud(d) {
   if (!d || typeof d !== "object") return;
   if (d.sv !== 2) {
@@ -2817,6 +3070,9 @@ function mergeCloud(d) {
     d.tab = {};
   }
   if (d.wr && typeof d.wr === "object") S.wr = Object.assign({}, d.wr, S.wr || {});
+  ["days", "badges", "err"].forEach(k => { if (d[k] && typeof d[k] === "object") S[k] = Object.assign({}, d[k], S[k] || {}); });
+  if (d.dayS && typeof d.dayS === "object") { S.dayS = S.dayS || {}; for (const k in d.dayS) S.dayS[k] = Math.max(S.dayS[k] || 0, +d.dayS[k] || 0); }
+  ["rvOk", "goalsTot", "stTot"].forEach(k => { if (typeof d[k] === "number") S[k] = Math.max(S[k] || 0, d[k]); });
   if (d.wrOk && typeof d.wrOk === "object") S.wrOk = Object.assign({}, d.wrOk, S.wrOk || {});
   if (d.p && typeof d.p === "object") for (const k in d.p) if (S.p[k] == null) S.p[k] = d.p[k];
   if (d.tab && typeof d.tab === "object") S.tab = Object.assign({}, d.tab, S.tab);
@@ -3469,6 +3725,7 @@ function hubItems() {
   const viT = VIAJES ? VIAJES.categorias.reduce((n, c) => n + c.frases.length, 0) : 28;
   const kaT = KSONGS ? KSONGS.groups.reduce((n, g) => n + g.songs.length, 0) : 20;
   return [
+    { href: "#repaso", ico: "🧠", t: "Mis errores", d: "Repasa las preguntas que fallaste, justo antes de olvidarlas.", done: Math.max(0, Object.keys(S.err || {}).length - rvDue().length), total: Object.keys(S.err || {}).length || 1, unit: `pendientes hoy: ${rvDue().length}`, cls: "hub-new" },
     { href: "#escenas", ico: "🎬", t: "Escenas de películas y caricaturas", d: "Lee la escena y ordena lo que dijo el personaje en inglés.", done: escDone(), total: escTotal(), unit: "escenas", cls: "hub-new" },
     { href: "#tutor", ico: "💬", t: "Conversa con el tutor IA", d: "Fútbol, música, viajes o tu trabajo. Te corrige y te traduce.", done: Math.min(tu, 20), total: 20, unit: "conversaciones (meta: 20)" },
     { href: "#viajes", ico: "✈️", t: "Inglés para viajar", d: "Escucha las frases del aeropuerto, el hotel y el restaurante.", done: Math.min(Object.keys(S.vi || {}).length, viT), total: viT, unit: "frases escuchadas" },
@@ -3658,7 +3915,7 @@ document.addEventListener("click", e => {
 const landEl = document.getElementById("landing");
 const profEl = document.getElementById("perfil");
 const viEl = document.getElementById("viajes");
-const VIEWS = { landing: landEl, module: modEl, tutor: tutorEl, karaoke: kaEl, perfil: profEl, nivel: lvEl, viajes: viEl, admin: adEl, practicar: pcEl, escenas: scEl };
+const VIEWS = { progreso: prgEl, repaso: rvEl, landing: landEl, module: modEl, tutor: tutorEl, karaoke: kaEl, perfil: profEl, nivel: lvEl, viajes: viEl, admin: adEl, practicar: pcEl, escenas: scEl };
 function showView(name) {
   Object.entries(VIEWS).forEach(([k, el]) => { el.hidden = k !== name; });
   document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.v.split(" ").includes(name)));
@@ -3681,6 +3938,8 @@ function route() {
   else if (h === "#practicar" || h === "#premium") { view.m = null; showView("practicar"); renderPracticar(); window.scrollTo(0, 0); }
   else if (h === "#escenas") { view.m = null; showView("escenas"); renderEscenas(); window.scrollTo(0, 0); }
   else if (h === "#admin") { view.m = null; showView("admin"); if (AD.key && !AD.users) adminLoad(); else renderAdmin(); window.scrollTo(0, 0); }
+  else if (h === "#progreso") { view.m = null; showView("progreso"); renderProgreso(); window.scrollTo(0, 0); }
+  else if (h === "#repaso") { view.m = null; showView("repaso"); renderRepaso(); window.scrollTo(0, 0); }
   else if (h === "#nivel") { view.m = null; showView("nivel"); renderLevel(); window.scrollTo(0, 0); }
   else if (h === "#plan") { view.m = null; showView("nivel"); if (LV) LT.step = PLACEMENT.length; renderLevel(); const c = document.getElementById("planCard"); if (c) setTimeout(() => c.scrollIntoView({ block: "start" }), 50); else window.scrollTo(0, 0); }
   else {
@@ -3700,7 +3959,7 @@ renderProgram();
 renderHomeHub();
 route();
 Promise.all(MODS.map((_, i) => i + 1).map(n => fetch(`data/m${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
-  .then(d => { DATA = d; updateProgress(); if (/^#modulo-/.test(location.hash)) route(); })
+  .then(d => { DATA = d; updateProgress(); errInit(); checkBadges(); if (/^#modulo-/.test(location.hash)) route(); })
   .catch(() => {
     document.getElementById("program").insertAdjacentHTML("beforebegin", '<p class="err" style="margin-bottom:1rem">No se pudieron cargar los ejercicios. Recarga la página para intentarlo de nuevo.</p>');
     if (/^#modulo-/.test(location.hash)) modEl.innerHTML = '<div class="inner loading">No se pudieron cargar los ejercicios. Recarga la página.</div>';
