@@ -263,6 +263,24 @@ footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; 
 .examples li { display: flex; gap: .7rem; align-items: flex-start; }
 .examples .en { font-weight: 700; }
 .examples .es::before { display: none; }
+.tm-fab { position: fixed; right: 16px; bottom: 20px; z-index: 60; border: 0; border-radius: 999px; padding: .6rem 1rem; font: inherit; font-weight: 700; font-size: .9rem; background: var(--ink, #0f172a); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; }
+.tm-fab.running { background: var(--accent, #2563eb); animation: tmPulse 2s infinite; }
+@keyframes tmPulse { 50% { box-shadow: 0 0 0 8px rgba(37,99,235,.15); } }
+.tm-panel { position: fixed; right: 16px; bottom: 72px; z-index: 61; width: min(360px, calc(100vw - 32px)); display: grid; gap: .8rem; max-height: 75vh; overflow: auto; }
+.tm-head { display: flex; justify-content: space-between; align-items: center; }
+.tm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; text-align: center; }
+.tm-stats div { background: var(--surface-2); border-radius: 10px; padding: .5rem .3rem; display: grid; }
+.tm-stats span { font-size: .72rem; color: var(--muted); }
+.tm-big { font-size: 3rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.tm-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tm-chips .chip { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: .35rem .8rem; font: inherit; cursor: pointer; }
+.tm-chips .chip.on { background: var(--accent, #2563eb); color: #fff; border-color: transparent; }
+.tm-alarm { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(15,23,42,.55); padding: 16px; }
+.tm-alarm[hidden] { display: none; }
+.tm-alarm .card { max-width: 380px; text-align: center; display: grid; gap: .6rem; justify-items: center; }
+.tm-ring { font-size: 3.2rem; animation: tmShake .5s infinite; }
+@keyframes tmShake { 25% { transform: rotate(-15deg); } 75% { transform: rotate(15deg); } }
+@media (max-width: 760px) { .tm-fab { bottom: 84px; } .tm-panel { bottom: 136px; } }
 .lesson .more { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; max-width: 70ch; }
 .lesson .errs { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .lesson .errs li { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .8rem; padding: .55rem .7rem; background: var(--surface-2); border-radius: 10px; }
@@ -803,7 +821,7 @@ details.lesson:not([open]) { gap: 0; }
       <div>
         <span class="eyebrow">Instituto de inglés online para hispanohablantes · A1 → B1+</span>
         <h1>Habla inglés con <span class="hl">confianza</span>.</h1>
-        <p class="lede">Seis módulos con lecciones claras y ejercicios que explican cada respuesta, más un tutor IA para conversar sobre los temas que te interesan. Cada frase viene con su traducción al español.</p>
+        <p class="lede">Tres niveles —Básico, Intermedio y Avanzado— con lecciones claras y ejercicios que explican cada respuesta, más un tutor IA para conversar sobre los temas que te interesan. Cada frase viene con su traducción al español.</p>
         <div class="cta">
           <a class="btn primary" href="#nivel" id="heroCta">Hacer el test de nivel</a>
           <a class="btn" href="#modulo-1" id="heroZero">Empezar desde cero</a>
@@ -861,7 +879,7 @@ details.lesson:not([open]) { gap: 0; }
       <div class="sec-head">
         <span class="eyebrow">El programa</span>
         <h2>Básico, Intermedio y Avanzado</h2>
-        <p>Tres niveles, como en un instituto: Básico, Intermedio y Avanzado, con tres módulos cada uno (de A1 a C1 en el Marco Común Europeo). Cada módulo dura cuatro semanas y termina con un examen: con una nota mayor a 16 (de 20) desbloqueas el siguiente.</p>
+        <p>Tres niveles, como en un instituto: Básico, Intermedio y Avanzado, con tres módulos cada uno (de A1 a C1 en el Marco Común Europeo). Avanzas a tu propio ritmo: cada módulo termina con un examen y, con una nota mayor a 16 (de 20), desbloqueas el siguiente.</p>
       </div>
       <div id="program"></div>
     </div>
@@ -912,6 +930,9 @@ details.lesson:not([open]) { gap: 0; }
 </nav>
 
 <button class="btn audio-stop" id="audioStop" hidden>Detener audio</button>
+<button class="tm-fab" id="tmFab" aria-haspopup="dialog" aria-controls="tmPanel" title="Cronómetro de estudio">⏱ <span id="tmFabT">0 min hoy</span></button>
+<div class="tm-panel card" id="tmPanel" role="dialog" aria-label="Cronómetro de estudio" hidden></div>
+<div class="tm-alarm" id="tmAlarm" role="alertdialog" aria-live="assertive" hidden></div>
 
 <script>
 const MODS = [
@@ -934,7 +955,7 @@ const LAST = MODS.length - 1;
 function stageOf(m) { return STAGES.findIndex(x => x.mods.includes(m)); }
 function MN(m) { const st = STAGES[stageOf(m)]; return st ? st.n + " " + (st.mods.indexOf(m) + 1) : "Módulo " + (m + 1); }
 const TABS = [
-  ["leccion", "Lección", "La teoría de las cuatro semanas del módulo, con ejemplos traducidos y audio. Léela antes de practicar."],
+  ["leccion", "Lección", "La teoría del módulo, con ejemplos traducidos, audio y ejercicios para escribir tus propias oraciones. Léela antes de practicar."],
   ["vocabulario", "Vocabulario", "Las 12 palabras clave del módulo. Estúdialas con su ejemplo y luego ponte a prueba."],
   ["practica", "Práctica", "Elige la opción correcta y verás por qué cada opción es correcta o incorrecta. Después, ordena frases en inglés."],
   ["voz", "Escucha y habla", "Escucha frases y elige lo que oíste, repítelas en voz alta y responde preguntas reales."],
@@ -1135,7 +1156,7 @@ function lessonCard(m, j) {
   const L = DATA[m].lesson[j]; const key = `${m}:l:${j}`; const done = !!S.p[key];
   const tbl = L.tbl ? `<div class="tbl"><table><thead><tr>${L.tbl[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${L.tbl.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   return `<details class="card lesson" id="${cid(key)}" data-key="${key}">
-    <summary><div class="card-top"><span class="eyebrow">Semana ${m * 4 + j + 1} · Lección ${j + 1} de 4</span><span class="badge ok" ${done ? "" : "hidden"}>Estudiada</span></div>
+    <summary><div class="card-top"><span class="eyebrow">Tema ${j + 1} de ${DATA[m].lesson.length}</span><span class="badge ok" ${done ? "" : "hidden"}>Estudiada</span></div>
     <h3>${esc(L.t)}</h3></summary>
     <p class="body">${esc(L.p)}</p>
     ${tbl}
@@ -1147,6 +1168,67 @@ function lessonCard(m, j) {
     ${L.w ? `<div class="wr-sec"><span class="eyebrow">✍️ Ahora escribe tú</span><p class="note">Crea tus propias oraciones. La app las revisa y te da feedback al instante.</p>${L.w.map((_, n) => wrBox(m, j, n)).join("")}</div>` : ""}
   </details>`;
 }
+/* ---------- Cronómetro de estudio ---------- */
+const TM = { open: false, pick: 30, ctx: null, beepT: null };
+function tmToday() { return new Date().toLocaleDateString("en-CA"); }
+function tmDay() { S.st = S.st || {}; if (S.st.d !== tmToday()) { S.st.d = tmToday(); S.st.s = 0; S.st.goals = 0; } return S.st; }
+function tmFmt(sec) { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), s2 = sec % 60; return m + ":" + String(s2).padStart(2, "0"); }
+function tmMin(sec) { const m = Math.floor(sec / 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
+function tmLeft() { return S.tmr && S.tmr.end ? (S.tmr.paused != null ? S.tmr.paused : (S.tmr.end - Date.now()) / 1000) : 0; }
+function tmRender() {
+  const d = tmDay(), run = !!(S.tmr && S.tmr.end), left = tmLeft();
+  document.getElementById("tmFabT").textContent = run ? tmFmt(left) + (S.tmr.paused != null ? " ⏸" : "") : tmMin(d.s) + " hoy";
+  document.getElementById("tmFab").classList.toggle("running", run && S.tmr.paused == null);
+  const p = document.getElementById("tmPanel"); p.hidden = !TM.open; if (!TM.open) return;
+  const tot = S.stTot || 0;
+  p.innerHTML = `<div class="tm-head"><b>⏱ Cronómetro de estudio</b><button class="linkbtn" data-tm="close" aria-label="Cerrar">✕</button></div>
+    <div class="tm-stats"><div><b>${tmMin(d.s)}</b><span>conectado hoy</span></div><div><b>${d.goals || 0}</b><span>sesiones completas hoy</span></div><div><b>${tmMin(tot)}</b><span>en total</span></div></div>
+    ${run ? `<div class="tm-big">${tmFmt(left)}</div><div class="bar"><i style="width:${Math.min(100, 100 - left / (S.tmr.len * 60) * 100)}%"></i></div>
+      <div class="row">${S.tmr.paused != null ? '<button class="btn primary" data-tm="resume">▶ Continuar</button>' : '<button class="btn" data-tm="pause">⏸ Pausar</button>'}<button class="btn" data-tm="stop">Terminar</button></div>
+      <p class="note">Sigue practicando: te avisaremos con una alarma cuando termines tus ${S.tmr.len} minutos.</p>`
+    : `<p>Elige cuánto quieres practicar y empieza. Al terminar sonará una alarma.</p>
+      <div class="chips tm-chips">${[10, 15, 30, 45, 60].map(n => `<button class="chip ${TM.pick === n ? "on" : ""}" data-tm="pick" data-n="${n}">${n} min</button>`).join("")}</div>
+      <div class="row"><button class="btn primary" data-tm="start">Empezar ${TM.pick} minutos de ejercicios</button></div>
+      <p class="note">El contador de «conectado hoy» suma el tiempo que tienes la app abierta en pantalla.</p>`}`;
+}
+function tmBeep() {
+  try {
+    const c = TM.ctx || (TM.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    if (c.state === "suspended") c.resume();
+    [0, .25, .5].forEach(t => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = 880; g.gain.setValueAtTime(.0001, c.currentTime + t); g.gain.exponentialRampToValueAtTime(.35, c.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + t + .2); o.connect(g).connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + .22); });
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
+}
+function tmRing() {
+  const len = S.tmr.len; S.tmr = null; const d = tmDay(); d.goals = (d.goals || 0) + 1; save();
+  const a = document.getElementById("tmAlarm");
+  a.innerHTML = `<div class="card"><div class="tm-ring">⏰</div><h3>¡Terminaste tus ${len} minutos de práctica!</h3><p>Excelente trabajo. Hoy llevas ${tmMin(d.s)} estudiando.</p>
+    <div class="row"><button class="btn primary" data-tm="ack">Detener alarma</button><button class="btn" data-tm="more">5 minutos más</button></div></div>`;
+  a.hidden = false; tmBeep(); let n = 0; clearInterval(TM.beepT); TM.beepT = setInterval(() => { if (++n > 9) clearInterval(TM.beepT); else tmBeep(); }, 2000);
+  try { if (document.hidden && "Notification" in window && Notification.permission === "granted") new Notification("Pasaporte English", { body: `¡Terminaste tus ${len} minutos de práctica!` }); } catch (e) {}
+  tmRender();
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#tmFab")) { TM.open = !TM.open; tmRender(); return; }
+  const b = e.target.closest("[data-tm]"); if (!b) return;
+  const a = b.dataset.tm;
+  if (a === "close") TM.open = false;
+  if (a === "pick") TM.pick = +b.dataset.n;
+  if (a === "start" || a === "more") { const len = a === "more" ? 5 : TM.pick; S.tmr = { len, end: Date.now() + len * 60000 }; save(); tmBeepPrime(); }
+  if (a === "pause" && S.tmr) { S.tmr.paused = tmLeft(); save(); }
+  if (a === "resume" && S.tmr) { S.tmr.end = Date.now() + S.tmr.paused * 1000; delete S.tmr.paused; save(); }
+  if (a === "stop") { S.tmr = null; save(); }
+  if (a === "ack" || a === "more") { clearInterval(TM.beepT); document.getElementById("tmAlarm").hidden = true; }
+  tmRender();
+});
+function tmBeepPrime() { try { const c = TM.ctx || (TM.ctx = new (window.AudioContext || window.webkitAudioContext)()); if (c.state === "suspended") c.resume(); } catch (e) {} try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {} }
+let tmTick = 0;
+setInterval(() => {
+  if (document.visibilityState === "visible") { const d = tmDay(); d.s++; S.stTot = (S.stTot || 0) + 1; if (++tmTick % 20 === 0) save(); }
+  if (S.tmr && S.tmr.end && S.tmr.paused == null && Date.now() >= S.tmr.end) tmRing();
+  tmRender();
+}, 1000);
+window.addEventListener("pagehide", () => save());
 /* ---------- Escritura libre con revisión ---------- */
 const WR = {};
 const ES_WORDS = new Set("el la los las que de del y en es un una unos por para con pero yo mi mis muy está estoy soy tengo fui ayer hoy porque también cuando donde mañana hermano hermana casa trabajo".split(" "));
@@ -1478,7 +1560,7 @@ function renderModule() {
   modEl.innerHTML = `
     <div class="mhead"><div class="inner">
       <nav class="crumbs"><a href="#programa">Programa</a> / ${STAGES[stageOf(m)].n} / ${MN(m)}</nav>
-      <span class="eyebrow">${MN(m)} · Nivel ${M.level} · Semanas ${m * 4 + 1}–${m * 4 + 4}</span>
+      <span class="eyebrow">${MN(m)} · Nivel ${M.level} · A tu ritmo</span>
       <h1>${M.title}</h1>
       <p class="goal">${M.goal}</p>
       <ul class="chips" aria-label="Al terminar podrás">${M.cando.map(c => `<li>${c}</li>`).join("")}</ul>
@@ -2347,7 +2429,7 @@ function surveyHtml() {
   return `<div class="card" id="planCard">
     <span class="eyebrow">Paso 2 de 2</span>
     <h2>Arma tu plan de estudio</h2>
-    <p class="note">Cuéntanos cuánto tiempo tienes y te armamos un plan semana a semana, desde ${MN(LV.start)}, con el método de las academias: presentación, práctica guiada, producción y repaso.</p>
+    <p class="note">Cuéntanos cuánto tiempo tienes y te armamos un plan a tu medida, desde ${MN(LV.start)}, con el método de las academias: presentación, práctica guiada, producción y repaso.</p>
     ${PS_Q.map(q => `<div class="ps-q"><b>${q.q}</b><div class="ps-opts">${q.o.map(([v, l]) => `<button class="ps-opt ${PS.ans[q.k] === v ? "on" : ""}" data-act="ps-pick" data-k="${q.k}" data-v="${v}" aria-pressed="${PS.ans[q.k] === v}">${l}</button>`).join("")}</div></div>`).join("")}
     <div class="row"><button class="btn primary" data-act="ps-make" ${all ? "" : "disabled"}>Crear mi plan</button>${S.plan ? '<button class="linkbtn" data-act="ps-cancel">Cancelar</button>' : ""}</div>
   </div>`;
@@ -2356,11 +2438,11 @@ function planHtml(p) {
   const st = planStats(p), base = p.created || Date.now(), M = MODS;
   const goalName = PS_Q[0].o.find(o => o[0] === p.goal)[1].toLowerCase();
   const alert = st.need
-    ? `<div class="plan-alert warn"><b>Con este ritmo terminarías en unas ${st.weeks} semanas</b> (más de lo que quieres). Para llegar a tiempo necesitarías unos <b>${st.need} minutos</b> al día, ${p.days} días a la semana${st.need > 120 ? ", o sumar más días" : ""}. También puedes quedarte con tu ritmo: lo importante es no parar.</div>`
-    : `<div class="plan-alert"><b>¡Tu ritmo es bueno!</b> Con ${fmtMin(st.weekly)} a la semana terminarías los ${st.mods} módulos en unas ${st.weeks} semanas, aproximadamente el ${addWeeks(base, st.weeks)}.</div>`;
+    ? `<div class="plan-alert warn"><b>Con este ritmo terminarías aproximadamente el ${addWeeks(base, st.weeks)}</b> (después de lo que quieres). Para llegar a tiempo necesitarías unos <b>${st.need} minutos</b> al día, ${p.days} días a la semana${st.need > 120 ? ", o sumar más días" : ""}. También puedes quedarte con tu ritmo: lo importante es no parar.</div>`
+    : `<div class="plan-alert"><b>¡Tu ritmo es bueno!</b> Con ${fmtMin(st.weekly)} a la semana terminarías los ${st.mods} módulos aproximadamente el ${addWeeks(base, st.weeks)}. Es solo una referencia: avanza a tu ritmo.</div>`;
   const low = st.weekly < 150 ? `<p class="note">Te recomendamos al menos 2 horas y media por semana. Con menos tiempo también se avanza, pero los resultados tardan más.</p>` : "";
   let w = 0;
-  const timeline = M.slice(p.start).map((Mo, i) => { const m = p.start + i, a = w + 1; w += st.perMod; return `<li><b>${MN(m)} · ${esc(Mo.level)} · ${esc(Mo.title)}</b>: semanas ${a}–${w}, hasta el ${addWeeks(base, w)} aprox.${passed(m) ? " ✓ Aprobado" : ""}</li>`; }).join("");
+  const timeline = M.slice(p.start).map((Mo, i) => { const m = p.start + i, a = w + 1; w += st.perMod; return `<li><b>${MN(m)} · ${esc(Mo.level)} · ${esc(Mo.title)}</b>: meta aproximada, ${addWeeks(base, w)}.${passed(m) ? " ✓ Aprobado" : ""}</li>`; }).join("");
   const week = DAY_NAMES.map((dn, i) => { const bl = blockFor(p, i); return bl
     ? `<li><span class="day">${dn}</span><span class="what"><b>${bl.map(b => b.t).join(" + ")}</b><span>${bl.map(b => b.d).join(" ")} (${fmtMin(p.mins)})</span></span></li>`
     : `<li class="rest"><span class="day">${dn}</span><span class="what"><b>Descanso</b><span>Si te animas, mira algo en inglés por gusto.</span></span></li>`; }).join("");
@@ -2369,7 +2451,7 @@ function planHtml(p) {
   return `<div class="card plan-card" id="planCard">
     <span class="eyebrow">Tu plan de estudio</span>
     <h2>Inglés ${esc(goalName)}: desde ${MN(p.start)}</h2>
-    <div class="plan-kpis"><div><b>${p.days}</b><span>días por semana</span></div><div><b>${fmtMin(p.mins)}</b><span>por sesión</span></div><div><b>${st.perMod}</b><span>semanas por módulo</span></div></div>
+    <div class="plan-kpis"><div><b>${p.days}</b><span>días por semana</span></div><div><b>${fmtMin(p.mins)}</b><span>por sesión</span></div><div><b>${HOURS_PER_MODULE} h</b><span>aprox. por módulo</span></div></div>
     ${alert}${low}
     <h3>Tu semana</h3><ul class="plan-week">${week}</ul>
     <h3>Así es cada sesión (método de academia)</h3><ul class="plan-sess">${sess}</ul>
