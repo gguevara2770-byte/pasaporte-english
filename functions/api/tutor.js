@@ -44,6 +44,31 @@ Check grammar, spelling, punctuation, word choice and whether the sentence fulfi
 Fill the JSON like this: reply = one short encouraging sentence in simple English; reply_es = its Spanish translation; feedback.ok = true only if the sentence is correct, natural and fulfills the task; feedback.corrected = the corrected sentence (identical to the student's if it is already correct); feedback.why_es = in Spanish, at most 3 short sentences explaining each mistake and the rule (or what they did well); ideas = exactly 2 other natural sentences for the same task, each with its Spanish translation.`;
     return { system, messages: [{ role: "user", content: "Student sentence: " + text }], correction: true };
   }
+  if (body.mode === "redaccion") {
+    const text = String(body.text ?? "").trim().slice(0, 1500), task = String(body.task ?? "").slice(0, 300), topic = String(body.topic ?? "").slice(0, 160), min = Number(body.min) || 40;
+    if (!text) throw new InvalidRequest("text");
+    const system = `You are an English examiner for Spanish speakers from Peru, grading a short written text in a final exam. Student level: ${level}. Grammar topics of this module: ${topic}. Task: "${task}" (minimum ${min} words).
+Grade from 0 to 3: 3 = fulfills the task, enough words, uses the module's grammar, only minor mistakes; 2 = fulfills the task with several mistakes; 1 = too short, off-topic or many mistakes; 0 = empty, not English or copied text.
+Fill the JSON: score = integer 0-3; reply = one short encouraging sentence in English; reply_es = its Spanish translation; feedback.ok = true only if there are no important mistakes; feedback.corrected = the full corrected text; feedback.why_es = in Spanish, max 4 short sentences explaining the grade and the main mistakes; ideas = exactly 2 tips to improve, each with "en" and "es".`;
+    return { system: system + '
+
+Reply with ONLY a JSON object: {"score": 0, "reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}', messages: [{ role: "user", content: "Student text:
+" + text }], correction: true };
+  }
+  if (body.mode === "evaluar") {
+    const hist = Array.isArray(body.history) ? body.history.slice(-24) : [];
+    const transcript = hist.map(m => (m.role === "user" ? "Student: " : "Tutor: ") + String(m.content ?? "").slice(0, 600)).join("
+");
+    if (!hist.some(m => m.role === "user")) throw new InvalidRequest("history");
+    const scene = String(body.scene ?? "").slice(0, 80);
+    const system = `You are an English examiner. Evaluate ONLY the student's messages in this short written conversation (topic: "${scene}", student level: ${level}).
+Grade from 0 to 4: 4 = answers fully and naturally, good range of grammar for the level, few mistakes; 3 = good communication with some mistakes; 2 = short answers or frequent mistakes; 1 = very little English or very short; 0 = no real participation.
+Fill the JSON: score = integer 0-4; reply = one short sentence in English; reply_es = its Spanish translation; feedback.ok = score >= 3; feedback.corrected = the student's weakest sentence, corrected; feedback.why_es = in Spanish, max 4 short sentences explaining the grade; ideas = exactly 2 tips with "en" and "es".`;
+    return { system: system + '
+
+Reply with ONLY a JSON object: {"score": 0, "reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}', messages: [{ role: "user", content: "Conversation:
+" + transcript }], correction: true };
+  }
   let scene, character;
   if (body.topic === "custom") {
     const t = String(body.scene ?? "").trim().slice(0, 80);
@@ -98,7 +123,7 @@ async function askGemini(system, messages) {
     const last = contents[contents.length - 1];
     if (last && last.role === role) last.parts[0].text += "\n" + m.content; else contents.push({ role, parts: [{ text: m.content }] });
   }
-  const body = JSON.stringify({ systemInstruction: { parts: [{ text: system + JSON_HINT }] }, contents, generationConfig: { responseMimeType: "application/json" } });
+  const body = JSON.stringify({ systemInstruction: { parts: [{ text: system.includes("Reply with ONLY a JSON object") ? system : system + JSON_HINT }] }, contents, generationConfig: { responseMimeType: "application/json" } });
   let lastStatus = 502;
   const deadline = Date.now() + 25000;
   for (const model of models) {
@@ -169,7 +194,7 @@ async function handler(req) {
   const who = await userFromToken(s, body.token);
   if (!who) return reply(401, { error: "login" });
   const premium = false;   // todos tienen el mismo acceso
-  const isOpen = body.mode !== "corregir" && (!Array.isArray(body.history) || body.history.length === 0);
+  const isOpen = !["corregir", "redaccion", "evaluar"].includes(body.mode) && (!Array.isArray(body.history) || body.history.length === 0);
   let qKey = null, q = null;
   if (!premium) {
     qKey = "q/" + who.key.slice(2) + "/" + new Date().toISOString().slice(0, 10);

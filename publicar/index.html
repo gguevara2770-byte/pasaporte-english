@@ -138,6 +138,19 @@ section.block { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .mcard .topics { font-size: .9rem; color: var(--muted); margin: 0; }
 .stage-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; flex-wrap: wrap; padding: 1rem 1.2rem; margin-bottom: 1rem; border-radius: 14px; background: var(--surface-2); border-left: 5px solid var(--accent); }
 .stage-1 .stage-h { border-left-color: #0ea5e9; } .stage-2 .stage-h { border-left-color: #a855f7; }
+.stage-h { position: relative; overflow: hidden; color: #fff; border-left: 0 !important; min-height: 150px; background: #0f172a center / cover no-repeat; }
+.stage-h::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,23,42,.88) 0%, rgba(15,23,42,.55) 60%, rgba(15,23,42,.25) 100%); }
+.stage-h > * { position: relative; } .stage-h p, .stage-h .eyebrow, .stage-p small { color: rgba(255,255,255,.85) !important; } .stage-h h3 { color: #fff; }
+.stage-0 .stage-h { background-image: url("img/usa-liberty.jpg"); } .stage-1 .stage-h { background-image: url("img/usa-golden.jpg"); } .stage-2 .stage-h { background-image: url("img/usa-nyc.jpg"); }
+.stage-tog { color: #fde68a; }
+.usa-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 30%); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; }
+@media (max-width: 640px) { .usa-row { grid-auto-columns: 82%; } }
+.usa-card { margin: 0; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: 0 4px 18px rgba(15,23,42,.10); display: grid; }
+.usa-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.usa-card figcaption { display: grid; gap: .3rem; padding: .7rem .8rem .9rem; }
+.usa-place { font-weight: 800; } .usa-es { font-size: .85rem; color: var(--muted); }
+.usa-say { text-align: left; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent, #2563eb); cursor: pointer; }
+.foot-credits { flex-basis: 100%; font-size: .75rem; color: var(--muted); } .foot-credits a { color: inherit; }
 .stage-h h3 { font-size: 1.6rem; margin: .1rem 0 .2rem; } .stage-h p { margin: 0; color: var(--muted); max-width: 60ch; }
 .stage-p { min-width: 190px; display: grid; gap: .3rem; } .stage-p b { font-size: 1.3rem; } .stage-p small { color: var(--muted); }
 @media (max-width: 900px) { .program { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -266,7 +279,21 @@ footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; 
 .examples li { display: flex; gap: .7rem; align-items: flex-start; }
 .examples .en { font-weight: 700; }
 .examples .es::before { display: none; }
+html, body { overflow-x: clip; }
 .tm-start { margin-top: .9rem; }
+.pend { display: grid; gap: .4rem; padding: .7rem; border-radius: 10px; background: var(--surface-2); margin-top: .5rem; }
+.pend .said { margin: 0; font-weight: 600; }
+.ex-intro { display: grid; gap: .6rem; } .sub-h small { font-weight: 500; color: var(--muted); font-size: .8em; }
+.ws-wrap { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: flex-start; }
+.ws-grid { display: grid; gap: 2px; width: min(100%, 420px); }
+.ws-c { aspect-ratio: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; font: 700 clamp(.7rem, 2.6vw, 1rem) var(--f-mono, monospace); cursor: pointer; padding: 0; color: inherit; }
+.ws-c.sel { background: #fde68a; } .ws-c.f { background: #bbf7d0; color: #065f46; }
+.ws-list { flex: 1; min-width: 200px; } .ws-list ol { padding-left: 1.2rem; display: grid; gap: .3rem; } .ws-list li.ok { color: #047857; }
+.ex-wr textarea, .cv-in textarea, .cv-q textarea { width: 100%; font: inherit; padding: .6rem; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg, #fff); color: inherit; }
+.cv-log { max-height: 320px; overflow: auto; display: grid; gap: .4rem; padding: .6rem; background: var(--surface-2); border-radius: 10px; margin: .5rem 0; }
+.cv-log p { margin: 0; } .cv-me { text-align: right; } .cv-in { display: flex; gap: .5rem; align-items: flex-end; margin-bottom: .5rem; }
+.cv-q { display: grid; gap: .3rem; margin-bottom: .7rem; } .cv-timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+.ex-break { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .3rem; } .ex-break li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: .25rem 0; } .pend-ta { width: 100%; font: inherit; padding: .5rem; border-radius: 8px; border: 1.5px solid var(--line); }
 .tm-fab { position: fixed; right: 16px; bottom: 20px; z-index: 60; border: 0; border-radius: 999px; padding: .6rem 1rem; font: inherit; font-weight: 700; font-size: .9rem; background: var(--ink, #0f172a); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; }
 .tm-fab.running { background: var(--accent, #2563eb); animation: tmPulse 2s infinite; }
 @keyframes tmPulse { 50% { box-shadow: 0 0 0 8px rgba(37,99,235,.15); } }
@@ -831,8 +858,8 @@ details.lesson:not([open]) { gap: 0; }
   <section class="hero">
     <div class="inner">
       <div>
-        <span class="eyebrow">Instituto de inglés online para hispanohablantes · A1 → B1+</span>
-        <h1>Habla inglés con <span class="hl">confianza</span>.</h1>
+        <span class="eyebrow">Instituto de inglés online para hispanohablantes · A1 → C1</span>
+        <h1>Empieza a hablar inglés y <span class="hl">descubre el mundo</span>.</h1>
         <p class="lede">Tres niveles —Básico, Intermedio y Avanzado— con lecciones claras y ejercicios que explican cada respuesta, más un tutor IA para conversar sobre los temas que te interesan. Cada frase viene con su traducción al español.</p>
         <div class="cta">
           <a class="btn primary" href="#nivel" id="heroCta">Hacer el test de nivel</a>
@@ -857,6 +884,23 @@ details.lesson:not([open]) { gap: 0; }
     </div>
   </section>
 
+
+  <section class="block usa" id="destinos">
+    <div class="inner">
+      <div class="sec-head"><span class="eyebrow">Tu inglés te lleva lejos</span><h2>Imagina decir esto… allá</h2>
+        <p>Cada módulo te acerca a pedir un café en Nueva York, cruzar el Golden Gate o ver un atardecer en el Gran Cañón. Toca una foto para escuchar la frase.</p></div>
+      <div class="usa-row">
+        <figure class="usa-card"><img src="img/usa-nyc.jpg" alt="Nueva York" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 Nueva York</span><button class="usa-say" data-act="say" data-say="Welcome to the city that never sleeps.">🔊 Welcome to the city that never sleeps.</button><span class="usa-es">Bienvenido a la ciudad que nunca duerme.</span></figcaption></figure>
+        <figure class="usa-card"><img src="img/usa-times.jpg" alt="Times Square" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 Times Square</span><button class="usa-say" data-act="say" data-say="Let&#x27;s meet in Times Square at eight!">🔊 Let&#x27;s meet in Times Square at eight!</button><span class="usa-es">¡Nos vemos en Times Square a las ocho!</span></figcaption></figure>
+        <figure class="usa-card"><img src="img/usa-golden.jpg" alt="San Francisco" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 San Francisco</span><button class="usa-say" data-act="say" data-say="I&#x27;d love to cross the Golden Gate Bridge.">🔊 I&#x27;d love to cross the Golden Gate Bridge.</button><span class="usa-es">Me encantaría cruzar el Golden Gate.</span></figcaption></figure>
+        <figure class="usa-card"><img src="img/usa-hollywood.jpg" alt="Los Ángeles" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 Los Ángeles</span><button class="usa-say" data-act="say" data-say="One day I&#x27;ll see the Hollywood Sign.">🔊 One day I&#x27;ll see the Hollywood Sign.</button><span class="usa-es">Algún día veré el letrero de Hollywood.</span></figcaption></figure>
+        <figure class="usa-card"><img src="img/usa-miami.jpg" alt="Miami" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 Miami</span><button class="usa-say" data-act="say" data-say="Can we go to the beach this afternoon?">🔊 Can we go to the beach this afternoon?</button><span class="usa-es">¿Podemos ir a la playa esta tarde?</span></figcaption></figure>
+        <figure class="usa-card"><img src="img/usa-canyon.jpg" alt="Gran Cañón" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 Gran Cañón</span><button class="usa-say" data-act="say" data-say="It&#x27;s the most amazing view I&#x27;ve ever seen.">🔊 It&#x27;s the most amazing view I&#x27;ve ever seen.</button><span class="usa-es">Es la vista más increíble que he visto.</span></figcaption></figure>
+        <figure class="usa-card"><img src="img/usa-chicago.jpg" alt="Chicago" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 Chicago</span><button class="usa-say" data-act="say" data-say="The city lights are beautiful at night.">🔊 The city lights are beautiful at night.</button><span class="usa-es">Las luces de la ciudad son hermosas de noche.</span></figcaption></figure>
+        <figure class="usa-card"><img src="img/usa-yosemite.jpg" alt="Yosemite" loading="lazy" decoding="async"><figcaption><span class="usa-place">📍 Yosemite</span><button class="usa-say" data-act="say" data-say="We&#x27;re going hiking in Yosemite next summer.">🔊 We&#x27;re going hiking in Yosemite next summer.</button><span class="usa-es">El próximo verano iremos de caminata a Yosemite.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
   <section class="block needs" id="necesidades">
     <div class="inner">
       <div class="sec-head">
@@ -930,6 +974,7 @@ details.lesson:not([open]) { gap: 0; }
   <div class="inner">
     <span><strong>Pasaporte English</strong> · Curso de inglés para hispanohablantes</span>
     <span>Niveles según el Marco Común Europeo de Referencia (MCER) · <a href="#admin" class="foot-admin">Administración</a></span>
+    <details class="foot-credits"><summary>Créditos de las fotos (Wikimedia Commons)</summary><p><a href="https://commons.wikimedia.org/wiki/File:2024-11-17-Lower_Manhattan-0593.jpg" target="_blank" rel="noopener">Nyc: Superbass (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_Purple_sunset.jpg" target="_blank" rel="noopener">Golden: Umer Sayyam (CC0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park,_Sunrise_February_10,_2013_1389_-_Flickr_-_Grand_Canyon_NPS.jpg" target="_blank" rel="noopener">Canyon: Grand Canyon National Park (Public domain)</a> · <a href="https://commons.wikimedia.org/wiki/File:1_times_square_night_2013.jpg" target="_blank" rel="noopener">Times: chensiyuan (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Liberty,_NY.jpg" target="_blank" rel="noopener">Liberty: William Warby (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Hollywood_Sign_(Zuschnitt).jpg" target="_blank" rel="noopener">Hollywood: Thomas Wolf, www.foto-tw.de (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Lifeguard_stand,_Miami_Beach.jpg" target="_blank" rel="noopener">Miami: Radomianin (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Chicago_Skyline_@_Night_(4768676199).jpg" target="_blank" rel="noopener">Chicago: Rhys A. (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg" target="_blank" rel="noopener">Yosemite: Diliff (CC BY-SA 3.0)</a></p></details>
   </div>
 </footer>
 
@@ -962,7 +1007,7 @@ const TABS = [
   ["practica", "Práctica", "Elige la opción correcta y verás por qué cada opción es correcta o incorrecta. Después, ordena frases en inglés."],
   ["voz", "Escucha y habla", "Escucha frases y elige lo que oíste, repítelas en voz alta y responde preguntas reales."],
   ["lectura", "Lectura", "Un texto del nivel del módulo, con audio, traducción y preguntas de comprensión."],
-  ["examen", "Examen final", "20 preguntas: el tema del módulo y repaso de los módulos anteriores, como en un instituto. Con una nota mayor a 16 (de 20) desbloqueas el siguiente."]
+  ["examen", "Examen final", "Un examen por partes, como en un instituto: gramática, lectura, pupiletras, redacción y, desde el nivel Intermedio, una conversación con el tutor IA. Con más de 16 (de 20) desbloqueas el siguiente módulo."]
 ];
 const DEMO = { q: "It's raining and I don't have one. I need ___ umbrella.", es: "Está lloviendo y no tengo uno. Necesito un paraguas.", o: [
   ["a", "A va delante de sonido consonante (a book). Umbrella empieza con sonido vocal."],
@@ -1410,6 +1455,26 @@ function recControls(key) {
   const on = recKey === key;
   return `<button class="btn rec ${on ? "on" : ""}" data-act="rec" data-key="${key}">${ICON.mic}${on ? "Detener" : "Grabar mi voz"}</button>`;
 }
+function pendHtml(key) {
+  const v = T.pend && T.pend[key]; if (v == null) return "";
+  const ed = T.edit && T.edit[key];
+  return `<div class="pend"><span class="eyebrow">Tu grabación</span>
+    ${ed ? `<textarea class="pend-ta" data-pend="${key}" rows="2">${esc(v)}</textarea><p class="note">Corrige las palabras que el micrófono entendió mal y pulsa Enviar.</p>` : `<p class="said">«${esc(v)}»</p>`}
+    <div class="row"><button class="btn small primary" data-act="sp-send" data-key="${key}">✅ Enviar</button>${ed ? "" : `<button class="btn small" data-act="sp-edit" data-key="${key}">✏️ Corregir</button>`}<button class="btn small" data-act="sp-reset" data-key="${key}">🔄 Reiniciar</button></div></div>`;
+}
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.pend; if (k) T.pend[k] = e.target.value; });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act^='sp-']"); if (!b) return;
+  const key = b.dataset.key, a = b.dataset.act; T.pend = T.pend || {}; T.edit = T.edit || {};
+  if (a === "sp-edit") { T.edit[key] = true; refresh(key); return; }
+  if (a === "sp-reset") { delete T.pend[key]; delete T.edit[key]; delete T.score[key]; T.rec[key] = ""; refresh(key); rec(key); return; }
+  if (a === "sp-send") {
+    const said = String(T.pend[key] || "").trim(); delete T.pend[key]; delete T.edit[key]; T.rec[key] = said;
+    if (key.includes(":sp:")) { const [ms, , ks] = key.split(":"); const P = DATA[+ms].speak.p[+ks]; if (said) { T.score[key] = compare(P[0], said); if (T.score[key].pct >= 0.7) { S.p[key] = 1; save(); } } }
+    else if (said) { S.p[key] = 1; T.model[key] = true; save(); }
+    refresh(key);
+  }
+});
 function speakCard(m, k) {
   const P = DATA[m].speak.p[k]; const key = `${m}:sp:${k}`; const done = S.p[key] != null; const on = recKey === key;
   const sc = T.score[key];
@@ -1421,6 +1486,8 @@ function speakCard(m, k) {
       <p class="verdict ${p >= 70 ? "ok" : "no"}">${p >= 70 ? `¡Muy bien! Se entendió el ${p}% de la frase.` : `Se entendió el ${p}%. Escucha otra vez y repite las palabras en rojo.`}</p>
       <p class="note">Escuché: «${esc(T.rec[key] || "")}»</p>`;
   }
+  if (T.pend && T.pend[key] != null && !on) result = pendHtml(key);
+  else if (sc && !on) result += `<div class="row"><button class="btn small" data-act="sp-reset" data-key="${key}">🔄 Reiniciar y grabar otra vez</button></div>`;
   if (T.err[key]) result += `<p class="err">${esc(T.err[key])}</p>`;
   return `<article class="card" id="${cid(key)}">
     <div class="card-top"><span class="eyebrow">Frase ${k + 1} de ${DATA[m].speak.p.length}</span>${done ? '<span class="badge ok">Practicada</span>' : ""}</div>
@@ -1441,6 +1508,7 @@ function speakQCard(m, k) {
     <p class="es">${esc(Q.es)}</p>
     <p class="note">Responde en voz alta durante 30 a 60 segundos. Usa la gramática del módulo. Después compara con la respuesta modelo.</p>
     <div class="row">${recControls(key)}<button class="btn small" data-act="model" data-key="${key}">${shown ? "Respuesta modelo" : "Ver respuesta modelo"}</button></div>
+    ${on ? "" : pendHtml(key)}
     ${on ? `<p class="live" aria-live="polite">${esc((said + " " + (T.live[key] || "")).trim()) || "Escuchando… responde en inglés."}</p>` : said ? `<p class="note">Lo que dijiste: «${esc(said)}»</p>` : ""}
     ${T.err[key] ? `<p class="err">${esc(T.err[key])}</p>` : ""}
     ${shown ? `<div class="reveal"><span class="eyebrow">Respuesta modelo</span><span class="en">${esc(Q.m)} ${sayBtn(Q.m)}</span><span class="es">${esc(Q.mes)}</span></div>` : ""}
@@ -1520,69 +1588,253 @@ function examQs(m) {
   pool = pool.map(q => [rnd(), q]).sort((a, b) => a[0] - b[0]).map(x => x[1]).filter(q => !(q.q.startsWith("Read:")));
   return (EXQ[m] = own.concat(pool.slice(0, need)));
 }
-function examPanel(m) {
-  const qs = examQs(m);
-  if (EX.m !== m) Object.assign(EX, { m, ans: {}, done: false, score: 0 });
-  const e = exOf(m);
-  if (EX.done) {
-    const ok = EX.score > PASS_MARK;
-    return `<div class="card ex-result ${ok ? "pass" : "fail"}">
-        <span class="eyebrow">Resultado del examen · ${MN(m)}</span>
-        <div class="ex-score">${EX.score}<small>/20</small></div>
-        <p class="verdict ${ok ? "ok" : "no"}">${ok ? (m < LAST ? `¡Aprobaste! Desbloqueaste ${MN(m + 1)}.${stageOf(m + 1) !== stageOf(m) ? " ¡Subiste al nivel " + STAGES[stageOf(m + 1)].n + "!" : ""}` : "¡Aprobaste el último examen! Terminaste el nivel Avanzado.") : "Todavía no. Necesitas más de 16 (17 o más). Revisa las preguntas falladas y vuelve a intentarlo."}</p>
-        <div class="row">${ok && m < LAST ? `<a class="btn primary" href="#modulo-${m + 2}">Ir a ${MN(m + 1)} →</a>` : ""}<button class="btn ${ok ? "" : "primary"}" data-act="ex-retry">Volver a dar el examen</button></div>
-      </div>
-      <h3 class="sub-h" style="margin-top:2rem">Revisa tus respuestas</h3>
-      <div class="grid one">${qs.map(exReview).join("")}</div>`;
+/* ---------- Examen final por partes ---------- */
+// Básico: gramática 10 + lectura 4 + pupiletras 3 + redacción 3 = 20.
+// Intermedio y Avanzado: gramática 8 + lectura 3 + pupiletras 2 + redacción 3 + conversación con el tutor 4 = 20.
+function exPlan(m) {
+  const adv = stageOf(m) > 0;
+  return adv ? { mc: 8, rd: 3, ws: 4, wsPts: 2, wr: 3, cv: 4 } : { mc: 10, rd: 4, ws: 6, wsPts: 3, wr: 3, cv: 0 };
+}
+function exRnd(seed) { let x = seed % 2147483647 || 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
+function exParts(m) {
+  if (EX.m === m && EX.parts) return EX.parts;
+  const pl = exPlan(m), d = DATA[m], all = examQs(m), own = all.filter(q => q.rep == null), rev = all.filter(q => q.rep != null);
+  const mc = own.slice(0, pl.mc - 2).concat(rev.slice(0, 2)); while (mc.length < pl.mc && own[mc.length]) mc.push(own[mc.length]);
+  const rq = d.read.qs, step = Math.max(1, Math.floor(rq.length / pl.rd));
+  const rd = Array.from({ length: Math.min(pl.rd, rq.length) }, (_, i) => rq[(i * step + 1) % rq.length]);
+  return { mc, rd, ws: wsMake(m, pl.ws), pl };
+}
+/* Pupiletras */
+function wsMake(m, n) {
+  const pool = k => DATA[k].vocab.w.map(w => [w[0].replace(/^to /i, "").toUpperCase(), w[1]]).filter(w => /^[A-Z]{3,10}$/.test(w[0]));
+  let words = pool(m); for (let k = m - 1; k >= 0 && words.length < n + 2; k--) words = words.concat(pool(k));
+  const rnd = exRnd(m * 131 + 7), pick = [];
+  for (const w of words.map(w => [rnd(), w]).sort((a, b) => a[0] - b[0]).map(x => x[1])) if (pick.length < n && !pick.some(p => p[0] === w[0])) pick.push(w);
+  const N = Math.max(9, ...pick.map(p => p[0].length + 1)), g = Array.from({ length: N }, () => Array(N).fill(""));
+  const dirs = stageOf(m) > 0 ? [[0, 1], [1, 0], [1, 1], [-1, 1]] : [[0, 1], [1, 0]];
+  const placed = [];
+  for (const [w, es] of pick) {
+    let ok = false;
+    for (let t = 0; t < 300 && !ok; t++) {
+      const [dr, dc] = dirs[Math.floor(rnd() * dirs.length)], r0 = Math.floor(rnd() * N), c0 = Math.floor(rnd() * N);
+      const r1 = r0 + dr * (w.length - 1), c1 = c0 + dc * (w.length - 1);
+      if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
+      let fits = true; for (let i = 0; i < w.length; i++) { const ch = g[r0 + dr * i][c0 + dc * i]; if (ch && ch !== w[i]) { fits = false; break; } }
+      if (!fits) continue;
+      for (let i = 0; i < w.length; i++) g[r0 + dr * i][c0 + dc * i] = w[i];
+      placed.push({ w, es, r0, c0, r1, c1 }); ok = true;
+    }
   }
-  const n = Object.keys(EX.ans).length;
-  return `${e ? `<p class="ex-status ${passed(m) ? "ok" : ""}">Tu mejor nota: ${e.best}/20 ${passed(m) ? "· Aprobado ✓" : "· Necesitas más de 16 para avanzar"}</p>` : ""}
-    <div class="card"><b>Instrucciones</b><ul class="lt-rules">
-      <li>Son 20 preguntas y cada una vale 1 punto.</li>
-      <li>Para pasar al módulo siguiente necesitas <b>más de 16</b> (17 o más).</li>
-      <li>Las respuestas y sus explicaciones aparecen al entregar.</li>
-      <li>Puedes repetirlo cuantas veces quieras. Se guarda tu mejor nota.</li></ul></div>
-    <div class="grid one" style="margin-top:1rem">${qs.map(exQ).join("")}</div>
-    <div class="card ex-submit"><span id="exCount">Respondidas: ${n} de ${qs.length}</span><button class="btn primary" data-act="ex-submit" ${n < qs.length ? "disabled" : ""}>Entregar examen</button></div>`;
+  const abc = "ABCDEFGHIJKLMNOPRSTUVWY";
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!g[r][c]) g[r][c] = abc[Math.floor(rnd() * abc.length)];
+  return { N, g, words: placed };
+}
+function wsHtml(P) {
+  const ws = P.ws, f = EX.found || [];
+  const cells = ws.g.map((row, r) => row.map((ch, c) => {
+    const inW = ws.words.some((w, i) => f.includes(i) && onLine(w, r, c)), sel = EX.wsSel && EX.wsSel[0] === r && EX.wsSel[1] === c;
+    return `<button class="ws-c ${inW ? "f" : ""} ${sel ? "sel" : ""}" data-act="ex-ws" data-r="${r}" data-c="${c}" ${EX.done ? "disabled" : ""}>${ch}</button>`;
+  }).join("")).join("");
+  return `<div class="ws-wrap"><div class="ws-grid" style="grid-template-columns:repeat(${ws.N},1fr)">${cells}</div>
+    <div class="ws-list"><p class="note">Toca la <b>primera</b> y la <b>última</b> letra de cada palabra.${stageOf(view.m) > 0 ? " Las palabras pueden ir en horizontal, vertical o diagonal." : " Las palabras van en horizontal o vertical."}</p>
+    <ol>${ws.words.map((w, i) => `<li class="${f.includes(i) ? "ok" : ""}">${esc(w.es)} → <b>${f.includes(i) ? w.w : `(${w.w.length} letras)`}</b></li>`).join("")}</ol>
+    <p class="note">Encontradas: ${f.length} de ${ws.words.length}</p></div></div>`;
+}
+function onLine(w, r, c) {
+  const n = w.w.length - 1, dr = Math.sign(w.r1 - w.r0), dc = Math.sign(w.c1 - w.c0);
+  for (let i = 0; i <= n; i++) if (w.r0 + dr * i === r && w.c0 + dc * i === c) return true;
+  return false;
+}
+/* Redacción */
+function exWr(m) { return DATA[m].exw || { t: "About me", p: "Escribe un texto corto sobre ti usando lo que aprendiste en este módulo.", min: 40, need: [] }; }
+function wrHeuristic(m, text) {
+  const W = exWr(m), words = text.trim().split(/\s+/).filter(Boolean).length, notes = [];
+  let pts = 0;
+  if (words >= W.min) pts++; else notes.push(`Escribe al menos ${W.min} palabras (llevas ${words}).`);
+  const miss = (W.need || []).filter(([re]) => !new RegExp(re, "i").test(text));
+  if (!miss.length) pts++; else miss.forEach(x => notes.push(x[1]));
+  const errs = COMMON_ERR.filter(([re]) => re.test(text)).map(x => x[1]);
+  if (errs.length <= 1 && words >= Math.min(15, W.min)) pts++; else notes.push(...errs.slice(0, 3));
+  return { score: pts, why: notes.length ? notes.join(" ") : "Buen texto: cumple la extensión, usa lo pedido y no tiene errores típicos.", ai: false };
+}
+/* Conversación */
+function exCv(m) { return DATA[m].exc || { t: "Talk about your life and your plans", es: "Habla de tu vida y tus planes.", q: ["Tell me about yourself.", "What do you do every day?", "What did you do last weekend?", "What are your plans for next year?"] }; }
+function cvLeft() { return EX.cv && EX.cv.end ? Math.max(0, Math.round((EX.cv.end - Date.now()) / 1000)) : 300; }
+function cvHtml(m) {
+  const C = exCv(m), cv = EX.cv || {};
+  if (cv.score != null) return `<p class="verdict ok">Conversación evaluada: <b>${cv.score}/4</b></p><p>${esc(cv.why || "")}</p>`;
+  if (!ACC.token && !cv.manual) return `<p>Tema: <b>${esc(C.t)}</b> (${esc(C.es)})</p>
+    <p class="note">La conversación con el tutor IA necesita una cuenta gratuita. <a href="#cuenta">Inicia sesión</a> y vuelve a esta parte, o responde por escrito.</p>
+    <button class="btn small" data-act="ex-cv-manual">Responder por escrito</button>`;
+  if (cv.manual) return `<p>Tema: <b>${esc(C.t)}</b> (${esc(C.es)}). Responde cada pregunta en inglés con al menos 8 palabras.</p>
+    ${C.q.map((q, i) => `<label class="cv-q"><b>${i + 1}. ${esc(q)}</b><textarea rows="2" data-cvq="${i}">${esc((cv.ans || [])[i] || "")}</textarea></label>`).join("")}
+    <button class="btn small primary" data-act="ex-cv-grade">Terminar esta parte</button>`;
+  if (!cv.start) return `<p>Tema: <b>${esc(C.t)}</b> (${esc(C.es)})</p><p class="note">Conversarás por escrito con el tutor durante <b>5 minutos como máximo</b>. Responde con oraciones completas y usa la gramática del módulo. Al terminar, la IA te pone una nota de 0 a 4.</p>
+    <button class="btn primary" data-act="ex-cv-start">Empezar conversación</button>`;
+  const left = cvLeft();
+  return `<p>Tema: <b>${esc(C.t)}</b> · <span class="cv-timer" id="cvTimer">⏱ ${tmFmt(left)}</span></p>
+    <div class="cv-log" id="cvLog">${(cv.hist || []).map(t => `<p class="cv-${t.role === "user" ? "me" : "ai"}"><b>${t.role === "user" ? "Tú" : "Tutor"}:</b> ${esc(t.content)}</p>`).join("")}${cv.busy ? '<p class="note">El tutor está escribiendo…</p>' : ""}</div>
+    ${cv.err ? `<p class="err">${esc(cv.err)}</p>` : ""}
+    ${left > 0 ? `<div class="cv-in"><textarea id="cvInput" rows="2" placeholder="Escribe tu respuesta en inglés…" ${cv.busy ? "disabled" : ""}></textarea><button class="btn small primary" data-act="ex-cv-send" ${cv.busy ? "disabled" : ""}>Enviar</button></div>` : '<p class="note">Se acabó el tiempo.</p>'}
+    <button class="btn small" data-act="ex-cv-end" ${cv.busy ? "disabled" : ""}>Terminar y evaluar la conversación</button>`;
+}
+async function cvCall(m, extra) {
+  const body = Object.assign({ token: ACC.token || "", level: MODS[m].level, topic: "custom", scene: exCv(m).t.slice(0, 80), history: (EX.cv.hist || []).map(t => ({ role: t.role, content: t.content })) }, extra || {});
+  return httpJSON("api/tutor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+}
+function cvHeuristic(answers) {
+  const good = answers.filter(a => a.trim().split(/\s+/).length >= 8 && !COMMON_ERR.slice(0, 8).some(([re]) => re.test(a))).length;
+  const some = answers.filter(a => a.trim().split(/\s+/).length >= 4).length;
+  return Math.min(4, good + (some > good ? 1 : 0));
+}
+function cvPaint() { const el = document.getElementById("exCv"); if (el && view.m != null) el.innerHTML = cvHtml(view.m); const lg = document.getElementById("cvLog"); if (lg) lg.scrollTop = lg.scrollHeight; }
+setInterval(() => { const t = document.getElementById("cvTimer"); if (t && EX.cv && EX.cv.end) { const l = cvLeft(); t.textContent = "⏱ " + tmFmt(l); if (l === 0 && !EX.cv.timeUp) { EX.cv.timeUp = true; cvPaint(); } } }, 1000);
+
+function examPanel(m) {
+  if (EX.m !== m) Object.assign(EX, { m, ans: {}, rans: {}, found: [], wsSel: null, wr: { text: "" }, cv: {}, done: false, score: 0, started: false, parts: null });
+  const P = EX.parts = exParts(m), pl = P.pl, e = exOf(m), W = exWr(m);
+  const head = e ? `<p class="ex-status ${passed(m) ? "ok" : ""}">Tu mejor nota: ${e.best}/20 ${passed(m) ? "· Aprobado ✓" : "· Necesitas más de 16 para avanzar"}</p>` : "";
+  if (!EX.started && !EX.done) return head + `<div class="card ex-intro"><span class="eyebrow">Examen final · ${MN(m)}</span><h3>Antes de empezar</h3>
+    <ul class="lt-rules">
+      <li><b>Parte 1 · Gramática y vocabulario:</b> ${pl.mc} preguntas (${pl.mc} pts).</li>
+      <li><b>Parte 2 · Lectura:</b> un texto y ${pl.rd} preguntas (${pl.rd} pts).</li>
+      <li><b>Parte 3 · Pupiletras:</b> encuentra ${pl.ws} palabras del vocabulario (${pl.wsPts} pts).</li>
+      <li><b>Parte 4 · Redacción:</b> «${esc(W.t)}», mínimo ${W.min} palabras (3 pts).</li>
+      ${pl.cv ? `<li><b>Parte 5 · Conversación con el tutor IA:</b> 5 minutos sobre «${esc(exCv(m).t)}» (4 pts).</li>` : ""}
+      <li>Necesitas <b>más de 16 de 20</b> para desbloquear el siguiente módulo. Puedes repetirlo y se guarda tu mejor nota.</li></ul>
+    <button class="btn primary" data-act="ex-start">Empezar examen</button></div>`;
+  if (EX.done) return head + exResultHtml(m);
+  const nMc = P.mc.filter((_, i) => EX.ans[i] != null).length, nRd = P.rd.filter((_, i) => EX.rans[i] != null).length;
+  return head + `
+    <h3 class="sub-h">Parte 1 · Gramática y vocabulario <small>(${pl.mc} pts)</small></h3>
+    <div class="grid one">${P.mc.map((q, i) => exQ(q, i)).join("")}</div>
+    <h3 class="sub-h" style="margin-top:2rem">Parte 2 · Lectura <small>(${pl.rd} pts)</small></h3>
+    <details class="card reading" open><summary><b>${esc(DATA[m].read.t)}</b></summary><p class="text">${esc(DATA[m].read.en)}</p></details>
+    <div class="grid one">${P.rd.map((q, i) => exRQ(q, i)).join("")}</div>
+    <h3 class="sub-h" style="margin-top:2rem">Parte 3 · Pupiletras <small>(${pl.wsPts} pts)</small></h3>
+    <div class="card" id="exWs">${wsHtml(P)}</div>
+    <h3 class="sub-h" style="margin-top:2rem">Parte 4 · Redacción <small>(3 pts)</small></h3>
+    <div class="card ex-wr"><b>${esc(W.t)}</b><p>${esc(W.p)}</p><p class="note">Mínimo ${W.min} palabras. ${ACC.token ? "La IA corregirá tu texto." : "Se revisa automáticamente (inicia sesión para que lo corrija la IA)."}</p>
+      <textarea id="exWrText" rows="7" maxlength="2000" placeholder="Write your text here…">${esc(EX.wr.text || "")}</textarea><p class="note" id="exWrCount">${(EX.wr.text || "").trim().split(/\s+/).filter(Boolean).length} palabras</p></div>
+    ${pl.cv ? `<h3 class="sub-h" style="margin-top:2rem">Parte 5 · Conversación con el tutor IA <small>(4 pts)</small></h3><div class="card" id="exCv">${cvHtml(m)}</div>` : ""}
+    <div class="card ex-submit"><span id="exCount">Gramática ${nMc}/${pl.mc} · Lectura ${nRd}/${pl.rd}</span><button class="btn primary" data-act="ex-submit">${EX.grading ? "Corrigiendo…" : "Entregar examen"}</button></div>`;
 }
 function exQ(q, i) {
   const ch = EX.ans[i];
-  return `<article class="card q" id="exq-${i}"><div class="card-top"><span class="eyebrow">Pregunta ${i + 1} de 20</span></div>
+  return `<article class="card q" id="exq-${i}"><div class="card-top"><span class="eyebrow">Pregunta ${i + 1}</span></div>
     <p class="q-text">${q.q.includes("___") ? sentence(q.q, null) : esc(q.q)}</p>
     <div class="opts stack">${q.o.map((o, j) => `<button class="opt ${ch === j ? "picked" : ""}" data-act="ex-pick" data-i="${i}" data-o="${j}" aria-pressed="${ch === j}"><span class="key">${KEYS[j]}</span><span>${esc(o[0])}</span></button>`).join("")}</div></article>`;
 }
-function exReview(q, i) {
-  const ch = EX.ans[i], ok = ch === q.a;
+function exRQ(q, i) {
+  const ch = EX.rans[i];
+  return `<article class="card q" id="exr-${i}"><div class="card-top"><span class="eyebrow">Lectura · pregunta ${i + 1}</span></div>
+    <p class="q-text">${esc(q.q)}</p>
+    <div class="opts stack">${q.o.map((o, j) => `<button class="opt ${ch === j ? "picked" : ""}" data-act="ex-rpick" data-i="${i}" data-o="${j}" aria-pressed="${ch === j}"><span class="key">${KEYS[j]}</span><span>${esc(o[0])}</span></button>`).join("")}</div></article>`;
+}
+function exReview(q, i, ch) {
+  const ok = ch === q.a;
   return `<article class="card q"><div class="card-top"><span class="eyebrow">Pregunta ${i + 1}</span><span class="badge ${ok ? "ok" : "no"}">${ok ? "Correcta" : "Incorrecta"}</span></div>
     <p class="q-text">${q.q.includes("___") ? sentence(q.q, q.o[q.a][0]) : esc(q.q)}</p><p class="es">${esc(q.es)}</p>
     <ul class="expl">${q.o.map((o, j) => j === q.a || j === ch ? `<li class="${j === q.a ? "is-ok" : ""} ${j === ch ? "mine" : ""}"><span class="tag">${j === q.a ? "Correcta" : "Tu respuesta"}</span><span><strong>${esc(o[0])}</strong>: ${esc(o[1])}</span></li>` : "").join("")}</ul>
     ${q.r ? `<p class="rule"><strong>Regla:</strong> ${esc(q.r)}</p>` : ""}</article>`;
 }
-document.addEventListener("click", e => {
+function exResultHtml(m) {
+  const R = EX.res, ok = EX.score > PASS_MARK, P = EX.parts;
+  const row = (t, a, b) => `<li><span>${t}</span><b>${a} / ${b}</b></li>`;
+  return `<div class="card ex-result ${ok ? "pass" : "fail"}">
+      <span class="eyebrow">Resultado del examen · ${MN(m)}</span>
+      <div class="ex-score">${EX.score}<small>/20</small></div>
+      <ul class="ex-break">${row("Gramática y vocabulario", R.mc, P.pl.mc)}${row("Lectura", R.rd, P.pl.rd)}${row("Pupiletras", R.ws, P.pl.wsPts)}${row("Redacción", R.wr, 3)}${P.pl.cv ? row("Conversación", R.cv, 4) : ""}</ul>
+      <p class="verdict ${ok ? "ok" : "no"}">${ok ? (m < LAST ? `¡Aprobaste! Desbloqueaste ${MN(m + 1)}.${stageOf(m + 1) !== stageOf(m) ? " ¡Subiste al nivel " + STAGES[stageOf(m + 1)].n + "!" : ""}` : "¡Aprobaste el último examen! Terminaste el nivel Avanzado.") : "Todavía no. Necesitas más de 16 (17 o más). Revisa tus errores y vuelve a intentarlo."}</p>
+      <div class="row">${ok && m < LAST ? `<a class="btn primary" href="#modulo-${m + 2}">Ir a ${MN(m + 1)} →</a>` : ""}<button class="btn ${ok ? "" : "primary"}" data-act="ex-retry">Volver a dar el examen</button></div>
+    </div>
+    <h3 class="sub-h" style="margin-top:2rem">Tu redacción</h3>
+    <div class="card"><p class="text">${esc(EX.wr.text || "")}</p><p class="verdict ${R.wr >= 2 ? "ok" : "no"}">${R.wr}/3 ${EX.wr.ai ? "· corregida por la IA" : "· revisión automática"}</p><p>${esc(EX.wr.why || "")}</p>${EX.wr.corrected ? `<span class="eyebrow">Versión corregida</span><p class="text">${esc(EX.wr.corrected)}</p>` : ""}</div>
+    ${P.pl.cv ? `<h3 class="sub-h" style="margin-top:2rem">Tu conversación</h3><div class="card"><p class="verdict ${R.cv >= 3 ? "ok" : "no"}">${R.cv}/4</p><p>${esc(EX.cv.why || "")}</p></div>` : ""}
+    <h3 class="sub-h" style="margin-top:2rem">Revisa la gramática</h3>
+    <div class="grid one">${P.mc.map((q, i) => exReview(q, i, EX.ans[i])).join("")}</div>
+    <h3 class="sub-h" style="margin-top:2rem">Revisa la lectura</h3>
+    <div class="grid one">${P.rd.map((q, i) => exReview(q, i, EX.rans[i])).join("")}</div>`;
+}
+async function exGradeWriting(m) {
+  const text = (EX.wr.text || "").trim(), W = exWr(m), h = wrHeuristic(m, text);
+  Object.assign(EX.wr, { score: h.score, why: h.why, ai: false, corrected: "" });
+  if (!ACC.token || text.split(/\s+/).length < 5) return;
+  try {
+    const r = await httpJSON("api/tutor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "redaccion", token: ACC.token, level: MODS[m].level, task: W.t + ": " + W.p, topic: MODS[m].weeks.join(", "), text: text.slice(0, 1500), min: W.min }) });
+    const sc = Math.round(Number(r.score));
+    if (sc >= 0 && sc <= 3) Object.assign(EX.wr, { score: sc, why: (r.feedback && r.feedback.why_es) || r.reply_es || h.why, corrected: r.feedback && !r.feedback.ok ? r.feedback.corrected || "" : "", ai: true });
+  } catch (e) {}
+}
+document.addEventListener("input", e => {
+  if (e.target.id === "exWrText") { EX.wr.text = e.target.value; const c = document.getElementById("exWrCount"); if (c) c.textContent = e.target.value.trim().split(/\s+/).filter(Boolean).length + " palabras"; }
+  const q = e.target.dataset && e.target.dataset.cvq; if (q != null) { EX.cv.ans = EX.cv.ans || []; EX.cv.ans[+q] = e.target.value; }
+});
+document.addEventListener("click", async e => {
   const ex = e.target.closest("a[data-exam]");
   if (ex) { const m = +ex.dataset.exam; S.tab[m] = "examen"; save(); if (view.m === m) { view.tab = "examen"; renderTabs(); renderPanel(); } return; }
   const b = e.target.closest("[data-act]"); if (!b || view.m == null || !b.dataset.act.startsWith("ex-")) return;
-  const m = view.m, qs = examQs(m);
+  const m = view.m, a = b.dataset.act;
   if (!unlocked(m)) return;
-  if (b.dataset.act === "ex-pick") {
-    EX.ans[+b.dataset.i] = +b.dataset.o;
-    const card = document.getElementById("exq-" + b.dataset.i);
-    if (card) { const t = document.createElement("div"); t.innerHTML = exQ(qs[+b.dataset.i], +b.dataset.i); card.replaceWith(t.firstElementChild); }
-    const n = Object.keys(EX.ans).length, c = document.getElementById("exCount"), s = document.querySelector('[data-act="ex-submit"]');
-    if (c) c.textContent = `Respondidas: ${n} de ${qs.length}`;
-    if (s) s.disabled = n < qs.length;
-  } else if (b.dataset.act === "ex-submit") {
-    if (Object.keys(EX.ans).length < qs.length) return;
-    const score = qs.reduce((t, q, i) => t + (EX.ans[i] === q.a ? 1 : 0), 0);
+  const P = EX.parts;
+  const updCount = () => { const c = document.getElementById("exCount"); if (c) c.textContent = `Gramática ${P.mc.filter((_, i) => EX.ans[i] != null).length}/${P.pl.mc} · Lectura ${P.rd.filter((_, i) => EX.rans[i] != null).length}/${P.pl.rd}`; };
+  if (a === "ex-start") { EX.started = true; renderPanel(); document.getElementById("tabs").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (a === "ex-pick" || a === "ex-rpick") {
+    const i = +b.dataset.i, store = a === "ex-pick" ? EX.ans : EX.rans; store[i] = +b.dataset.o;
+    const card = document.getElementById((a === "ex-pick" ? "exq-" : "exr-") + i);
+    if (card) { const t = document.createElement("div"); t.innerHTML = a === "ex-pick" ? exQ(P.mc[i], i) : exRQ(P.rd[i], i); card.replaceWith(t.firstElementChild); }
+    updCount(); return;
+  }
+  if (a === "ex-ws") {
+    const r = +b.dataset.r, c = +b.dataset.c;
+    if (!EX.wsSel) EX.wsSel = [r, c];
+    else {
+      const [r0, c0] = EX.wsSel; EX.wsSel = null;
+      P.ws.words.forEach((w, i) => { if (EX.found.includes(i)) return; if ((w.r0 === r0 && w.c0 === c0 && w.r1 === r && w.c1 === c) || (w.r1 === r0 && w.c1 === c0 && w.r0 === r && w.c0 === c)) EX.found.push(i); });
+    }
+    document.getElementById("exWs").innerHTML = wsHtml(P); return;
+  }
+  if (a === "ex-cv-manual") { EX.cv.manual = true; cvPaint(); return; }
+  if (a === "ex-cv-grade") { const ans = EX.cv.ans || []; EX.cv.score = cvHeuristic(exCv(m).q.map((_, i) => ans[i] || "")); EX.cv.why = "Respuestas escritas revisadas automáticamente: se valora que cada respuesta tenga al menos 8 palabras y no tenga errores típicos."; cvPaint(); return; }
+  if (a === "ex-cv-start") {
+    EX.cv = { start: Date.now(), end: Date.now() + 300000, hist: [], busy: true }; cvPaint();
+    try { const r = await cvCall(m); EX.cv.hist.push({ role: "assistant", content: r.reply }); }
+    catch (err) { EX.cv.err = "El tutor no responde ahora. Puedes responder por escrito."; EX.cv.manual = true; EX.cv.start = 0; }
+    EX.cv.busy = false; cvPaint(); return;
+  }
+  if (a === "ex-cv-send") {
+    const ta = document.getElementById("cvInput"), txt = (ta && ta.value || "").trim(); if (!txt || cvLeft() === 0) return;
+    EX.cv.hist.push({ role: "user", content: txt.slice(0, 500) }); EX.cv.busy = true; EX.cv.err = ""; cvPaint();
+    try { const r = await cvCall(m); EX.cv.hist.push({ role: "assistant", content: r.reply }); }
+    catch (err) { EX.cv.err = err && err.kind === "limit" ? "Llegaste al límite diario de la IA. Termina y evalúa la conversación." : "El tutor no respondió. Vuelve a enviar o termina la conversación."; }
+    EX.cv.busy = false; cvPaint(); const ni = document.getElementById("cvInput"); if (ni) ni.focus(); return;
+  }
+  if (a === "ex-cv-end") {
+    const mine = (EX.cv.hist || []).filter(t => t.role === "user").map(t => t.content);
+    EX.cv.busy = true; cvPaint();
+    let sc = null, why = "";
+    try { const r = await cvCall(m, { mode: "evaluar" }); const v = Math.round(Number(r.score)); if (v >= 0 && v <= 4) { sc = v; why = (r.feedback && r.feedback.why_es) || r.reply_es || ""; } } catch (err) {}
+    if (sc == null) { sc = cvHeuristic(mine); why = "Evaluación automática: se valoró cuántas respuestas completas (8 palabras o más) diste en inglés."; }
+    Object.assign(EX.cv, { score: sc, why, busy: false }); cvPaint(); return;
+  }
+  if (a === "ex-submit") {
+    const missing = P.mc.length - P.mc.filter((_, i) => EX.ans[i] != null).length + P.rd.length - P.rd.filter((_, i) => EX.rans[i] != null).length;
+    if (missing && !confirm(`Te faltan ${missing} preguntas por responder. ¿Entregar de todas formas?`)) return;
+    if (P.pl.cv && EX.cv.score == null && !confirm("Todavía no terminas la conversación (vale 4 puntos). ¿Entregar de todas formas?")) return;
+    EX.grading = true; b.textContent = "Corrigiendo…"; b.disabled = true;
+    await exGradeWriting(m);
+    const mc = P.mc.reduce((t, q, i) => t + (EX.ans[i] === q.a ? 1 : 0), 0), rd = P.rd.reduce((t, q, i) => t + (EX.rans[i] === q.a ? 1 : 0), 0);
+    const ws = P.ws.words.length ? Math.round(EX.found.length / P.ws.words.length * P.pl.wsPts * 2) / 2 : P.pl.wsPts;
+    const cv = P.pl.cv ? (EX.cv.score || 0) : 0, wr = EX.wr.score || 0;
+    const score = Math.round(mc + rd + ws + wr + cv);
+    EX.res = { mc, rd, ws, wr, cv }; EX.score = score; EX.done = true; EX.grading = false;
     S.ex = S.ex || {}; const prev = S.ex[m];
     S.ex[m] = { best: Math.max(prev ? prev.best : 0, score), last: score, date: Date.now(), tries: (prev && prev.tries || 0) + 1 };
-    save(); EX.done = true; EX.score = score;
-    renderTabs(); renderPanel(); renderProgram();
+    save(); renderTabs(); renderPanel(); renderProgram();
     document.getElementById("tabs").scrollIntoView({ behavior: "smooth", block: "start" });
-  } else if (b.dataset.act === "ex-retry") {
-    Object.assign(EX, { ans: {}, done: false, score: 0 }); renderPanel();
-    document.getElementById("tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
   }
+  if (a === "ex-retry") { EX.m = null; renderPanel(); document.getElementById("tabs").scrollIntoView({ behavior: "smooth", block: "start" }); }
 });
 
 /* ---------- Vista de módulo ---------- */
@@ -1699,12 +1951,9 @@ function finishRec(key) {
     if (ta && !TU.discard) { ta.value = [TU.base, (T.rec.tutor || "").trim()].filter(Boolean).join(" "); ta.focus(); }
     TU.discard = false; refresh("tutor"); return;
   }
-  if (key.includes(":sp:")) {
-    const [ms, , ks] = key.split(":"); const P = DATA[+ms].speak.p[+ks];
-    const said = (T.rec[key] || "").trim();
-    if (said) { T.score[key] = compare(P[0], said); if (T.score[key].pct >= 0.7) { S.p[key] = 1; save(); } }
-    else if (!T.err[key]) T.err[key] = "No se oyó nada. Acércate al micrófono e inténtalo otra vez.";
-  } else if ((T.rec[key] || "").trim()) { S.p[key] = 1; save(); }
+  const said = (T.rec[key] || "").trim();
+  if (said) { T.pend = T.pend || {}; T.pend[key] = said; }
+  else if (!T.err[key]) T.err[key] = "No se oyó nada. Acércate al micrófono e inténtalo otra vez.";
   refresh(key);
 }
 
@@ -2307,6 +2556,7 @@ document.addEventListener("click", e => {
 const LV_STORE = "pasaporte-nivel";
 const LV_CODES = ["A1", "A1+", "A2", "A2+", "B1", "B1+", "B2", "B2+", "C1"];
 const LSTART = [0, 4, 8, 12, 16, 20, 24, 26, 28];   // primer módulo de cada nivel del MCER
+function lvStartOf(level) { const i = LV_CODES.indexOf(level); return i < 0 ? 0 : Math.min(24, LSTART[i]); }
 const PLACEMENT = [
   { l: 0, q: "My brother ___ 25 years old.", o: ["is", "has", "have", "are"], a: 0, x: "La edad se dice con to be: he is 25 years old." },
   { l: 0, q: "___ you speak English?", o: ["Does", "Do", "Are", "Is"], a: 1, x: "Con you, las preguntas en presente usan do." },
@@ -2347,7 +2597,7 @@ const PLACEMENT = [
 ];
 let LV = null;
 try { LV = JSON.parse(localStorage.getItem(LV_STORE) || "null"); } catch (e) {}
-if (LV && LV.sv !== 2) { LV.start = oldStart(LV.start); LV.sv = 2; try { localStorage.setItem(LV_STORE, JSON.stringify(LV)); } catch (e) {} }
+if (LV && LV.sv !== 3) { LV.start = lvStartOf(LV.level); LV.sv = 3; try { localStorage.setItem(LV_STORE, JSON.stringify(LV)); } catch (e) {} if (S.plan) { S.plan.start = LV.start; try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} } }
 const LT = { step: -1, ans: [] };
 const lvEl = document.getElementById("nivel");
 
@@ -2357,17 +2607,17 @@ function lvCompute(ans) {
   // Se aprueba un nivel con 3 de 4. Empieza en el primer nivel no aprobado.
   const fail = per.findIndex(c => c < 3);
   let level, start, msg;
-  if (fail === -1) { level = "C1"; start = LSTART[8]; msg = "¡Excelente! Tienes un nivel avanzado. Repasa " + MN(LAST) + " y usa el tutor IA en nivel C1 para pulir tu fluidez."; }
+  if (fail === -1) { level = "C1"; start = lvStartOf("C1"); msg = "¡Excelente! Tienes un nivel avanzado. Repasa " + MN(LAST) + " y usa el tutor IA en nivel C1 para pulir tu fluidez."; }
   else if (fail === 0) { level = "Principiante"; start = 0; msg = "Todavía no dominas lo básico. Es el mejor momento para empezar desde cero con una buena base."; }
-  else { level = LV_CODES[fail - 1]; start = LSTART[fail]; msg = `Dominas el nivel ${LV_CODES[fail - 1]}. Empieza en ${MN(fail)} (nivel ${STAGES[stageOf(fail)].n}); si quieres, repasa rápido los módulos anteriores.`; }
-  return { level, start, msg, per, ans: ans.slice(), date: new Date().toISOString().slice(0, 10) };
+  else { level = LV_CODES[fail - 1]; start = lvStartOf(level); msg = `Dominas el nivel ${LV_CODES[fail - 1]}. Empieza en ${MN(fail)} (nivel ${STAGES[stageOf(fail)].n}); si quieres, repasa rápido los módulos anteriores.`; }
+  return { level, start, msg, per, ans: ans.slice(), date: new Date().toISOString().slice(0, 10), sv: 3 };
 }
 // El mensaje se arma siempre desde el módulo recomendado, para que nunca se contradiga con la tarjeta.
 function lvMsg(R) {
   const st = Math.max(0, Math.min(LAST, +R.start || 0)), where = `${MN(st)} (nivel ${STAGES[stageOf(st)].n})`;
   if (R.level === "Principiante") return "Todavía no dominas lo básico. Es el mejor momento para empezar desde cero, en " + where + ", con una buena base.";
   if (R.level === "C1") return `¡Excelente! Tienes un nivel avanzado. Empieza en ${where} y usa el tutor IA en nivel C1 para pulir tu fluidez.`;
-  return `Dominas el nivel ${R.level}. Empieza en ${where}; si quieres, repasa rápido los módulos anteriores.`;
+  return `Dominas el nivel ${R.level}. Te recomendamos empezar en ${where} para repasar y consolidar ese nivel antes de avanzar. Si lo dominas, aprueba su examen y sigue al siguiente.`;
 }
 function renderLevel() {
   const N = PLACEMENT.length;
@@ -2522,6 +2772,7 @@ function todayIdx() { return (new Date().getDay() + 6) % 7; }
 function todayTab(p) { const bl = blockFor(p, todayIdx()); const t = bl && bl.find(b => b.tab); return t ? t.tab : "leccion"; }
 function renderToday(next) {
   const el = document.getElementById("heroToday"); if (!el) return;
+  el.hidden = true; return;   // cada persona abre su módulo; no se sugiere qué estudiar hoy
   const p = S.plan; el.hidden = !p; if (!p) return;
   const bl = blockFor(p, todayIdx());
   if (!bl) { el.innerHTML = `<span>📅 <b>Hoy es tu día de descanso.</b> Si te animas, ordena una escena de película (5 min).</span><a class="btn small" href="#escenas">Ver escenas</a>`; return; }
@@ -2562,7 +2813,7 @@ function mergeCloud(d) {
   if (d.sv !== 2) {
     d = Object.assign({}, d, migrateData(d));
     if (d.plan) d.plan = Object.assign({}, d.plan, { start: oldStart(d.plan.start) });
-    if (d.nivel) d.nivel = Object.assign({}, d.nivel, { start: oldStart(d.nivel.start), sv: 2 });
+    if (d.nivel) d.nivel = Object.assign({}, d.nivel, { start: lvStartOf(d.nivel.level), sv: 3 });
     d.tab = {};
   }
   if (d.wr && typeof d.wr === "object") S.wr = Object.assign({}, d.wr, S.wr || {});
