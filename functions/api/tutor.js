@@ -1,16 +1,10 @@
-// Tutor IA incluido de Pasaporte English (función de Netlify).
-// Usa TU clave, guardada como variable de entorno en Netlify (nunca en el código ni en el navegador):
-//   GEMINI_API_KEY     → usa Gemini (Google) como motor principal.
-//   ANTHROPIC_API_KEY  → usa Claude (Anthropic) solo como respaldo opcional si falla Gemini.
-// Opcionales: GEMINI_MODEL (por defecto gemini-2.5-flash) y CLAUDE_MODEL (por defecto claude-opus-5-5).
-// Plan gratuito: hace falta una cuenta y hay un límite diario de mensajes (MENSAJES_GRATIS, por defecto 5).
-import Anthropic from "@anthropic-ai/sdk";
-import { getStore } from "@netlify/blobs";
+// Tutor IA de Pasaporte English (Cloudflare Pages Functions).
+// Usa Gemini con TU clave gratuita de Google AI Studio, guardada en Cloudflare como GEMINI_API_KEY (nunca en el código).
+// Opcional: GEMINI_MODEL y MENSAJES_DIA (tope diario por persona, por defecto 150).
+import { ENV, setEnv, kvStore } from "../_lib.js";
 
-export const config = { path: "/api/tutor" };
-
-// La app es gratuita. Solo hay un tope diario por persona para proteger el costo de la IA (configurable en Netlify).
-const FREE_MSGS = () => Number(process.env.MENSAJES_DIA || 150);
+// La app es gratuita. Solo hay un tope diario por persona para proteger el costo de la IA (configurable en Cloudflare con MENSAJES_DIA).
+const FREE_MSGS = () => Number(ENV.MENSAJES_DIA || 150);
 const FREE_OPENS = 60;   // conversaciones nuevas por día y persona
 async function userFromToken(s, token) {
   if (!/^[0-9a-f]{48}$/.test(String(token || ""))) return null;
@@ -24,7 +18,7 @@ async function userFromToken(s, token) {
 const JSON_HINT = '\n\nReply with ONLY a JSON object, no other text, with exactly this shape: {"reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let PROVIDER_USED = "";
-const PROVIDER = () => PROVIDER_USED || (process.env.GEMINI_API_KEY ? "gemini" : "claude");
+const PROVIDER = () => "gemini";
 const reply = (status, body) => Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Tutor-Provider": PROVIDER() } });
 
 let DATA = null;
@@ -96,8 +90,8 @@ class UpstreamError extends Error { constructor(status, why) { super("upstream "
 let lastWhy = "";
 
 async function askGemini(system, messages) {
-  const key = process.env.GEMINI_API_KEY;
-  const models = [...new Set([process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean))];
+  const key = ENV.GEMINI_API_KEY;
+  const models = [...new Set([ENV.GEMINI_MODEL, "gemini-2.5-flash", "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean))];
   const contents = [];
   for (const m of messages) {
     const role = m.role === "assistant" ? "model" : "user";
@@ -106,7 +100,7 @@ async function askGemini(system, messages) {
   }
   const body = JSON.stringify({ systemInstruction: { parts: [{ text: system + JSON_HINT }] }, contents, generationConfig: { responseMimeType: "application/json" } });
   let lastStatus = 502;
-  const deadline = Date.now() + (process.env.ANTHROPIC_API_KEY ? 14000 : 21000);   // responder antes de que Netlify corte la función
+  const deadline = Date.now() + 25000;
   for (const model of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const left = deadline - Date.now();
@@ -144,40 +138,17 @@ async function askGemini(system, messages) {
   throw new UpstreamError(lastStatus === 429 ? 429 : 502, lastWhy);
 }
 
-async function askClaude(system, messages, D, budgetMs) {
-  const model = process.env.CLAUDE_MODEL || "claude-opus-5-5";
-  const deadline = Date.now() + budgetMs;
-  let last = new UpstreamError(502, "claude: sin respuesta");
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const left = deadline - Date.now();
-    if (left < 4000) break;
-    const sys = attempt === 0 ? system : system + "\n\nImportant: reply and reply_es must contain your line; never leave them empty.";
-    const params = {
-      model, max_tokens: 8000, system: sys, messages,
-      output_config: { effort: "low", format: { type: "json_schema", schema: D.schema } }
-    };
-    if (/^claude-(opus|sonnet|fable)-/.test(model)) { params.betas = ["server-side-fallback-2026-07-01"]; params.fallbacks = "default"; }
-    let msg;
-    try {
-      msg = await new Anthropic({ timeout: Math.min(left, 12000), maxRetries: 0 }).beta.messages.create(params);
-    } catch (err) {
-      if (err instanceof Anthropic.RateLimitError) throw new UpstreamError(429, "claude: límite de uso");
-      if (err instanceof Anthropic.AuthenticationError) { console.error("ANTHROPIC_API_KEY no es válida."); throw new UpstreamError(503, "claude: clave no válida"); }
-      if (err instanceof Anthropic.APIError) { console.error(`Claude ${err.status}:`, err.message); last = new UpstreamError(502, `claude: ${err.constructor.name} ${err.status ?? ""}`.trim()); continue; }
-      throw err;
-    }
-    if (msg.stop_reason === "refusal") { last = new UpstreamError(422, "claude: refusal"); continue; }
-    const data = parseReply(msg.content.filter(b => b.type === "text").map(b => b.text).join(""));
-    if (data && typeof data.reply === "string" && data.reply.trim()) return data;
-    last = new UpstreamError(502, `claude ${model}: respuesta vacía (${msg.stop_reason})`);
-  }
-  throw last;
+let DB_ = null;
+export async function onRequest(ctx) {
+  setEnv(ctx.env || {});
+  DB_ = ctx.env && ctx.env.DB;
+  if (!DB_) return Response.json({ error: "no_db" }, { status: 503 });
+  return handler(ctx.request);
 }
-
-export default async function handler(req) {
+async function handler(req) {
   if (req.method !== "POST") return reply(405, { error: "method_not_allowed" });
-  if (!process.env.GEMINI_API_KEY && !process.env.ANTHROPIC_API_KEY) {
-    console.error("Falta la variable GEMINI_API_KEY (o ANTHROPIC_API_KEY) en Netlify.");
+  if (!ENV.GEMINI_API_KEY) {
+    console.error("Falta la variable GEMINI_API_KEY en Cloudflare.");
     return reply(503, { error: "no_api_key" });
   }
   let body;
@@ -194,7 +165,7 @@ export default async function handler(req) {
   }
 
   // Cuenta y límite del plan gratuito
-  const s = getStore({ name: "pasaporte-cuentas", consistency: "strong" });
+  const s = kvStore(DB_);
   const who = await userFromToken(s, body.token);
   if (!who) return reply(401, { error: "login" });
   const premium = false;   // todos tienen el mismo acceso
@@ -207,22 +178,7 @@ export default async function handler(req) {
   }
 
   try {
-    let data;
-    PROVIDER_USED = "";
-    if (process.env.GEMINI_API_KEY) {
-      try {
-        PROVIDER_USED = "gemini";
-        data = await askGemini(prompt.system, prompt.messages);
-      } catch (err) {
-        if (!(err instanceof UpstreamError) || !process.env.ANTHROPIC_API_KEY) throw err;
-        console.error("Gemini falló (" + err.why + "); se prueba con Claude.");
-        PROVIDER_USED = "claude";
-        data = await askClaude(prompt.system, prompt.messages, D, 8000);
-      }
-    } else {
-      PROVIDER_USED = "claude";
-      data = await askClaude(prompt.system, prompt.messages, D, 22000);
-    }
+    const data = await askGemini(prompt.system, prompt.messages);
     if (!data || typeof data.reply !== "string" || !data.reply.trim()) return reply(502, { error: "bad_output", detail: "respuesta sin texto" });
     if (!premium) {
       if (isOpen) q.opens++; else q.msgs++;

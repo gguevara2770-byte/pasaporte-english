@@ -284,6 +284,14 @@ footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; 
 .tm-ring { font-size: 3.2rem; animation: tmShake .5s infinite; }
 @keyframes tmShake { 25% { transform: rotate(-15deg); } 75% { transform: rotate(15deg); } }
 @media (max-width: 760px) { .tm-fab { bottom: 84px; } .tm-panel { bottom: 136px; } }
+.intro-vid { display: grid; gap: .5rem; margin-bottom: 1.2rem; }
+.iv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.iv-frame iframe, .iv-thumb { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.iv-thumb { padding: 0; cursor: pointer; background: #000; }
+.iv-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.iv-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; background: #e11d48; color: #fff; font-size: 1.9rem; display: grid; place-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.iv-thumb:hover .iv-play { transform: translate(-50%, -50%) scale(1.08); }
+.iv-cap { margin: 0; font-size: .85rem; color: var(--muted); }
 .lesson .more { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; max-width: 70ch; }
 .lesson .errs { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .lesson .errs li { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .8rem; padding: .55rem .7rem; background: var(--surface-2); border-radius: 10px; }
@@ -948,7 +956,7 @@ const LAST = MODS.length - 1;
 function stageOf(m) { return STAGES.findIndex(x => x.mods.includes(m)); }
 function MN(m) { const st = STAGES[stageOf(m)]; return st ? st.n + " " + (st.mods.indexOf(m) + 1) : "Módulo " + (m + 1); }
 const TABS = [
-  ["leccion", "Lección", "La teoría del módulo, con ejemplos traducidos, audio y ejercicios para escribir tus propias oraciones. Léela antes de practicar."],
+  ["leccion", "Lección", "Empieza con el video introductorio y luego lee la teoría del módulo, con ejemplos traducidos, audio y ejercicios para escribir tus propias oraciones."],
   ["vocabulario", "Vocabulario", "Las palabras clave del módulo. Estúdialas con su ejemplo y luego ponte a prueba."],
   ["practica", "Práctica", "Elige la opción correcta y verás por qué cada opción es correcta o incorrecta. Después, ordena frases en inglés."],
   ["voz", "Escucha y habla", "Escucha frases y elige lo que oíste, repítelas en voz alta y responde preguntas reales."],
@@ -1604,10 +1612,24 @@ function renderTabs() {
     return `<button class="tab ${d === ks.length ? "full" : ""}" role="tab" aria-selected="${view.tab === id}" data-act="tab" data-tab="${id}">${name}<span class="n">${d}/${ks.length}</span></button>`;
   }).join("");
 }
+function introHtml(m) {
+  const v = DATA[m].intro; if (!v) return "";
+  return `<article class="card intro-vid"><span class="eyebrow">🎬 Paso 1 · Video introductorio</span>
+    <h3>Antes de empezar, mira este video corto</h3>
+    <p class="note">Te explica en español el tema de ${esc(MN(m))}. Después lee la lección y practica.</p>
+    <div class="iv-frame" id="ivFrame">${S.iv && S.iv[m] === "play" ? ivIframe(v.id) : `<button class="iv-thumb" data-act="iv-play" data-m="${m}" aria-label="Reproducir el video: ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="iv-play">▶</span></button>`}</div>
+    <p class="iv-cap"><b>${esc(v.t)}</b> · ${esc(v.ch)} (YouTube)</p></article>`;
+}
+function ivIframe(id) { return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&hl=es" title="Video introductorio" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`; }
+document.addEventListener("click", e => {
+  const b = e.target.closest('[data-act="iv-play"]'); if (!b) return;
+  const m = +b.dataset.m, v = DATA[m].intro; S.ivSeen = S.ivSeen || {}; S.ivSeen[m] = 1; save();
+  b.parentElement.innerHTML = ivIframe(v.id);
+});
 function renderPanel() {
   const m = view.m, d = DATA[m], tab = TABS.find(t => t[0] === view.tab);
   let html = `<div class="panel-intro"><h2>${tab[1]}</h2><p>${tab[2]}</p></div>`;
-  if (view.tab === "leccion") html += `<div class="grid one">${d.lesson.map((_, j) => lessonCard(m, j)).join("")}</div>`;
+  if (view.tab === "leccion") html += `${introHtml(m)}<div class="grid one">${d.lesson.map((_, j) => lessonCard(m, j)).join("")}</div>`;
   if (view.tab === "practica") html += `<h3 class="sub-h">Gramática</h3><div class="grid">${d.grammar.map((_, k) => grammarCard(m, k)).join("")}</div>
     <h3 class="sub-h" style="margin-top:2.5rem">Ordena la frase</h3><div class="grid">${d.order.map((_, k) => orderCard(m, k)).join("")}</div>`;
   if (view.tab === "vocabulario") html += `<h3 class="sub-h">Tema: ${esc(d.vocab.theme)}</h3>
@@ -2788,7 +2810,7 @@ async function adminLoad() {
     try { sessionStorage.setItem("pasaporte-admin", AD.key); } catch (e) {}
   } else {
     AD.users = null;
-    AD.err = { 401: "Clave de administrador incorrecta.", 503: "Falta configurar la variable ADMIN_KEY en Netlify (mínimo 12 caracteres).", 0: "No hay conexión a internet." }[r.status] || "No se pudo cargar la información. Inténtalo de nuevo.";
+    AD.err = { 401: "Clave de administrador incorrecta.", 503: "Falta configurar la variable ADMIN_KEY en Cloudflare (mínimo 12 caracteres).", 0: "No hay conexión a internet." }[r.status] || "No se pudo cargar la información. Inténtalo de nuevo.";
     try { sessionStorage.removeItem("pasaporte-admin"); } catch (e) {}
   }
   renderAdmin();
@@ -2894,7 +2916,7 @@ function renderAdmin() {
   if (!AD.users) {
     body = `<form class="card" id="adForm" novalidate style="max-width:520px">
         <h2>Acceso de administrador</h2>
-        <p class="note">Escribe la clave que guardaste en Netlify como ADMIN_KEY.</p>
+        <p class="note">Escribe la clave que guardaste en Cloudflare como ADMIN_KEY.</p>
         <div class="field"><label for="adKey">Clave de administrador</label><input id="adKey" type="password" autocomplete="off" spellcheck="false"></div>
         ${AD.err ? `<p class="err">${esc(AD.err)}</p>` : ""}
         <div class="row"><button class="btn primary" type="submit" ${AD.loading ? "disabled" : ""}>${AD.loading ? "Cargando…" : "Entrar"}</button></div>
