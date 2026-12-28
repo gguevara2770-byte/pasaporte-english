@@ -392,6 +392,44 @@ html, body { overflow-x: clip; }
 .bgm-fab { position: fixed; left: 16px; bottom: 20px; z-index: 60; border: 0; border-radius: 999px; padding: .6rem 1rem; font: inherit; font-weight: 700; font-size: .9rem; background: var(--ink, #0f172a); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; opacity: .9; }
 .bgm-fab.on { background: #7c3aed; }
 @media (max-width: 760px) { .bgm-fab { bottom: 84px; } }
+/* Misión Avengers (historieta) */
+.cm-cover { background: linear-gradient(135deg, #fef3c7, #fde68a 40%, #fca5a5); border: 3px solid #111; box-shadow: 6px 6px 0 #111; }
+.cm-cover h3 { font-size: 1.6rem; margin: .3rem 0; text-transform: uppercase; letter-spacing: .02em; }
+.cm-cast { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.cm-chip { display: inline-flex; align-items: center; gap: .4rem; background: #fff; border: 2px solid #111; border-radius: 999px; padding: .2rem .7rem .2rem .2rem; font-weight: 700; font-size: .9rem; }
+.cm-av { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: #fff; font-size: 1.2rem; border: 2px solid #111; flex: none; }
+.cm-chip .cm-av { width: 1.9rem; height: 1.9rem; font-size: 1rem; }
+.cm-page { border: 3px solid #111; box-shadow: 6px 6px 0 #111; background: radial-gradient(#e5e7eb 1px, transparent 1.2px) 0 0 / 14px 14px, #fffdf5; }
+.cm-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.cm-score { font-weight: 700; }
+.cm-strip { display: grid; gap: .8rem; }
+.cm-row { display: flex; gap: .6rem; align-items: flex-start; max-width: 92%; }
+.cm-row.me { flex-direction: row-reverse; margin-left: auto; }
+.cm-bub { background: #fff; border: 2.5px solid #111; border-radius: 18px; padding: .6rem .85rem; box-shadow: 3px 3px 0 #111; position: relative; }
+.cm-row.me .cm-bub { background: #ccfbf1; }
+.cm-bub p { margin: .15rem 0; } .cm-bub .en { font-weight: 600; font-size: 1.05rem; } .cm-bub .es { color: var(--muted); font-size: .92rem; }
+.cm-who { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+.cm-choose { display: grid; gap: .5rem; padding: .8rem; border: 2.5px dashed #111; border-radius: 14px; background: #fff7ed; }
+.cm-choose .opt { text-align: left; }
+.cm-why { margin: -.2rem 0 .2rem .4rem; color: #b91c1c; font-size: .92rem; }
+.cm-end { text-align: center; border: 3px solid #111; box-shadow: 6px 6px 0 #111; margin-top: 1rem; background: #fef9c3; }
+.cm-stars { font-size: 2.4rem; letter-spacing: .2rem; }
+.cm-best { font-weight: 700; }
+.cm-legal { margin-top: .8rem; font-size: .8rem; }
+.cm-cover, .cm-page, .cm-end, .cm-chip, .cm-bub, .cm-choose { color: #111; }
+.cm-cover .note, .cm-cover .eyebrow, .cm-page .eyebrow, .cm-bub .es { color: #4b5563; }
+.cm-choose .opt { background: #fff; color: #111; }
+/* Escoge a tu tutor */
+.tt-dlg { position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,.55); display: grid; place-items: center; padding: 16px; }
+.tt-box { max-width: 640px; width: 100%; max-height: calc(100vh - 32px); overflow: auto; }
+.tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .7rem; margin: .8rem 0; }
+.tt-card { border: 2px solid var(--line); border-radius: 14px; padding: .7rem; display: grid; gap: .35rem; justify-items: start; background: var(--surface); }
+.tt-card.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.tt-face { font-size: 2rem; } .tt-card small { color: var(--muted); }
+.tt-open { margin-left: .5rem; }
+@media (max-width: 760px) { .tt-open { margin-left: 0; } }
+.tt-dlg[hidden] { display: none; }
+button.pill { border: 0; cursor: pointer; color: inherit; }
 
 /* Vocabulario */
 .words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: 2rem; }
@@ -903,6 +941,7 @@ details.lesson:not([open]) { gap: 0; }
     </nav>
     <div class="nav-right">
       <button class="btn small" id="installBtn" hidden>Instalar app</button>
+      <button class="pill" data-tt="open" title="Escoge a tu tutor">🗣️ Tutor</button>
       <a class="pill streak" id="navStreak" href="#progreso" title="Tu racha">🔥 0</a>
       <span class="pill" id="navPct">0% del curso</span>
       <a class="btn small" href="#cuenta" id="profileBtn">Iniciar sesión</a>
@@ -1067,7 +1106,8 @@ const TABS = [
   ["practica", "Práctica", "Elige la opción correcta y verás por qué cada opción es correcta o incorrecta. Después, ordena frases en inglés."],
   ["voz", "Escucha y habla", "Escucha frases y elige lo que oíste, repítelas en voz alta y responde preguntas reales."],
   ["lectura", "Lectura", "Un texto del nivel del módulo, con audio, traducción y preguntas de comprensión."],
-  ["examen", "Examen final", "Un examen por partes, como en un instituto: gramática, lectura, pupiletras, redacción y, desde el nivel Intermedio, una conversación con el tutor IA. Con más de 16 (de 20) desbloqueas el siguiente módulo."]
+  ["examen", "Examen final", "Un examen por partes, como en un instituto: gramática, lectura, pupiletras, redacción y, desde el nivel Intermedio, una conversación con el tutor IA. Con más de 16 (de 20) desbloqueas el siguiente módulo."],
+  ["mision", "🦸 Misión Avengers", "El juego final del módulo: una historieta con los Vengadores. En cada escena elige qué decir en inglés usando lo que aprendiste. ¡Gana hasta 3 estrellas!"]
 ];
 const DEMO = { q: "It's raining and I don't have one. I need ___ umbrella.", es: "Está lloviendo y no tengo uno. Necesito un paraguas.", o: [
   ["a", "A va delante de sonido consonante (a book). Umbrella empieza con sonido vocal."],
@@ -1115,20 +1155,63 @@ function cid(key) { return "c-" + key.replace(/:/g, "-"); }
 
 /* ---------- Audio ---------- */
 const stopBtn = document.getElementById("audioStop");
-const MALE_VOICE = /(\bmale\b|david|mark|guy|george|james|daniel|fred|tom\b|ryan|christopher|eric|roger|brian|andrew|matthew|aaron|arthur|liam|oliver|steffan|davis|tony|jason|ralph)/i;
-const FEMALE_VOICE = /(female|zira|aria|jenny|samantha|victoria|karen|moira|tessa|susan|hazel|libby|sonia|emma|ava|allison|michelle|natasha|serena|fiona|kate|linda|heather|sara|joanna|salli|kendra|kimberly|ivy|google us english)/i;
-function pickVoice(g) {
-  const all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-  const pref = all.filter(v => /^en(-|_)US/i.test(v.lang)).concat(all.filter(v => !/^en(-|_)US/i.test(v.lang)));
-  if (g === "m" || g === "f") {
-    const re = g === "m" ? MALE_VOICE : FEMALE_VOICE, other = g === "m" ? FEMALE_VOICE : MALE_VOICE;
-    const v = pref.find(x => re.test(x.name) && !(g === "m" && /female/i.test(x.name)));
-    if (v) return { voice: v, pitch: 1 };
-    // Sin voz del género: se usa una voz neutra con el tono ajustado.
-    const neutral = pref.find(x => !other.test(x.name)) || pref[0];
-    return { voice: neutral, pitch: g === "m" ? 0.72 : 1.15 };
+const MALE_VOICE = /(\bmale\b|david|mark|guy|george|james|daniel|fred|tom\b|ryan|christopher|eric|roger|brian|andrew|matthew|aaron|arthur|liam|oliver|steffan|davis|tony|jason|ralph|thomas|william|connor|mitchell|luke|elliot|noah|evan|reed|rishi|gordon|nathan|kai\b|duncan|jacob|ethan|derek|dustin|tim\b|adam|alfie|ollie|rocko|grandpa|eddy|reed)/i;
+const FEMALE_VOICE = /(female|zira|aria|jenny|samantha|victoria|karen|moira|tessa|susan|hazel|libby|sonia|emma|ava|allison|michelle|natasha|serena|fiona|kate|linda|heather|sara|joanna|salli|kendra|kimberly|ivy|ana\b|clara|jane|nancy|olivia|ashley|cora|amber|elizabeth|emily|molly|leah|maisie|abbie|bella|hollie|zoe|nicky|shelley|catherine|ellie|isla|kiara|veena|flo\b|sandy|grandma|google us english)/i;
+/* ---------- Escoge a tu tutor: las voces más naturales que tenga el equipo ----------
+   Se ordenan las voces en inglés del navegador: primero las naturales (Edge: «Natural»/«Online»,
+   Google, Siri/Enhanced/Premium en iPhone y Mac) y al final las robóticas. Se arman 3 tutoras y
+   3 tutores; si el equipo tiene pocas voces, se usan variaciones de tono de la mejor voz. */
+const TT_COUNTRY = { US: ["🇺🇸", "Estados Unidos"], GB: ["🇬🇧", "Reino Unido"], AU: ["🇦🇺", "Australia"], CA: ["🇨🇦", "Canadá"], IE: ["🇮🇪", "Irlanda"], NZ: ["🇳🇿", "Nueva Zelanda"], ZA: ["🇿🇦", "Sudáfrica"], IN: ["🇮🇳", "India"] };
+const TT_NAMES = { f: ["Emma", "Olivia", "Chloe"], m: ["Jake", "Oliver", "Liam"] };
+function vScore(v) {
+  const n = v.name; let s = 0;
+  if (/natural|neural|online|premium|enhanced|siri|wavenet/i.test(n)) s += 6;
+  if (/google/i.test(n)) s += 4;
+  if (!v.localService) s += 1;
+  if (/^en[-_]US/i.test(v.lang)) s += 2; else if (/^en[-_](GB|AU|CA|IE|NZ)/i.test(v.lang)) s += 1;
+  if (/espeak|robot|compact|novelty|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bahh|junior|princess|^fred$|^ralph$|^kathy$/i.test(n)) s -= 20;
+  if (/^microsoft (david|zira|mark|george|hazel|susan|james|catherine|linda|richard|sean|heera|ravi)\b/i.test(n) && !/natural|online/i.test(n)) s -= 3;
+  return s;
+}
+function vGender(v) { const n = v.name; if (/female/i.test(n)) return "f"; if (/\bmale\b/i.test(n)) return "m"; if (FEMALE_VOICE.test(n)) return "f"; if (MALE_VOICE.test(n)) return "m"; return null; }
+function vPerson(v) { const w = v.name.replace(/^(microsoft|google|apple)\s+/i, "").split(/[\s(\-–,]/)[0]; return /^[A-Z][a-z]{2,}$/.test(w) && !/^(English|United|States|Kingdom|Australia|India|Canada|Ireland|Default|Voice|Natural|Online)$/.test(w) ? w : null; }
+let TT_CACHE = null;
+try { speechSynthesis.addEventListener("voiceschanged", () => { TT_CACHE = null; if (typeof ttPaint === "function") ttPaint(); }); } catch (e) {}
+function tutorList() {
+  if (TT_CACHE && TT_CACHE.length) return TT_CACHE;
+  let all = [];
+  try { all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) {}
+  const seen = new Set(); all = all.filter(v => !seen.has(v.name) && seen.add(v.name)).map(v => ({ v, s: vScore(v), g: vGender(v) })).filter(x => x.s > -10).sort((a, b) => b.s - a.s);
+  if (!all.length) return (TT_CACHE = []);
+  // Si hay voces naturales, las robóticas no se ofrecen: se usan variaciones de las naturales.
+  if (all.some(x => x.s >= 5)) all = all.filter(x => x.s >= 0);
+  const out = [], used = new Set();
+  for (const g of ["f", "m"]) {
+    const mine = all.filter(x => x.g === g), unk = all.filter(x => !x.g);
+    const pool = mine.concat(unk.filter(x => !used.has(x.v.name)));
+    const VAR = [1, 1.06, 0.94];
+    for (let i = 0; i < 3; i++) {
+      let x = pool[i], pitch = 1, rate = 1;
+      if (!x) { x = mine[0] || pool[0] || all[0]; pitch = (x.g === g ? 1 : g === "m" ? 0.85 : 1.08) * VAR[i]; rate = [1, 0.97, 1.03][i]; if (Math.abs(pitch - 1) < 0.01) pitch = g === "m" ? 0.94 : 1.06; }
+      else if (!x.g) { used.add(x.v.name); pitch = g === "m" ? 0.85 : 1.08; }
+      const cc = (x.v.lang.split(/[-_]/)[1] || "US").toUpperCase(), c = TT_COUNTRY[cc] || ["🌎", "Nativo"];
+      let name = (x.g === g && pitch === 1 && vPerson(x.v)) || TT_NAMES[g][i];
+      if (out.some(t => t.name === name)) name = TT_NAMES[g][i];
+      out.push({ id: x.v.name + "|" + pitch.toFixed(2) + "|" + g, name, g, voice: x.v, pitch, rate, flag: c[0], country: c[1], natural: x.s >= 5 });
+    }
   }
-  return { voice: pref[0], pitch: 1 };
+  return (TT_CACHE = out);
+}
+function currentTutor() { const L = tutorList(); return L.find(t => t.id === S.tutor) || L.find(t => t.name === S.tutorName && t.g === S.tutorG) || L[0] || null; }
+function pickVoice(g, who) {
+  const L = tutorList(), cur = currentTutor();
+  if (!cur) return { voice: null, pitch: 1, rate: 1 };
+  if (g !== "m" && g !== "f") return cur;
+  if (!who && g === cur.g) return cur;
+  // Personajes (historieta, diálogos): cada uno con una voz de su género, distinta a la del tutor si se puede.
+  const pool = L.filter(t => t.g === g); if (!pool.length) return { voice: cur.voice, pitch: g === "m" ? 0.75 : 1.15, rate: 1 };
+  let h = 0; for (const ch of String(who || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return pool[h % pool.length];
 }
 function browserSay(text, slow, g) {
   try {
@@ -1138,12 +1221,40 @@ function browserSay(text, slow, g) {
     u.lang = "en-US"; u.rate = slow ? 0.7 : 0.95;
     const pick = pickVoice(g);
     if (pick.voice) u.voice = pick.voice;
-    u.pitch = pick.pitch;
+    u.pitch = pick.pitch; if (pick.voice) u.lang = pick.voice.lang; u.rate *= pick.rate || 1;
     u.onstart = () => { stopBtn.hidden = false; };
     u.onend = u.onerror = () => { stopBtn.hidden = true; };
     speechSynthesis.speak(u);
   } catch (e) {}
 }
+/* Ventana «Escoge a tu tutor» */
+function ttLabel() { const t = currentTutor(); return t ? `${t.g === "f" ? "👩‍🏫" : "👨‍🏫"} Tu tutor: ${t.name}` : "🗣️ Escoge a tu tutor"; }
+function ttPaint() {
+  document.querySelectorAll("[data-tt-label]").forEach(el => { el.textContent = ttLabel(); });
+  const box = document.getElementById("ttDlg"); if (!box || box.hidden) return;
+  const L = tutorList(), cur = currentTutor();
+  const card = t => `<div class="tt-card ${cur && t.id === cur.id ? "on" : ""}"><span class="tt-face">${t.g === "f" ? "👩‍🏫" : "👨‍🏫"}</span><b>${esc(t.name)}</b>
+    <small>${t.flag} ${esc(t.country)}${t.natural ? " · voz natural" : ""}</small>
+    <div class="row"><button class="btn small" data-tt="play" data-id="${esc(t.id)}">▶ Escuchar</button>${cur && t.id === cur.id ? '<span class="badge ok">Elegido</span>' : `<button class="btn small primary" data-tt="pick" data-id="${esc(t.id)}">Elegir</button>`}</div></div>`;
+  const anyNatural = L.some(t => t.natural);
+  box.innerHTML = `<div class="card tt-box" role="dialog" aria-modal="true" aria-label="Escoge a tu tutor">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🗣️ Escoge a tu tutor</h2><button class="linkbtn" data-tt="close" aria-label="Cerrar">✕</button></div>
+    <p class="note">Tu tutor lee las lecciones, las frases y las lecturas. Escucha a cada uno y elige el que más te guste.</p>
+    ${L.length ? `<h3 class="sub-h">Tutoras</h3><div class="tt-grid">${L.filter(t => t.g === "f").map(card).join("")}</div>
+      <h3 class="sub-h">Tutores</h3><div class="tt-grid">${L.filter(t => t.g === "m").map(card).join("")}</div>` : `<p>Tu navegador no tiene voces en inglés instaladas.</p>`}
+    ${anyNatural || !L.length ? "" : `<p class="note">💡 Tu navegador tiene pocas voces naturales. Para escuchar voces más naturales, abre Pasaporte English en <b>Microsoft Edge</b> (computadora) o en tu <b>celular</b>.</p>`}
+  </div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tt]"); if (!b) { const d = document.getElementById("ttDlg"); if (d && !d.hidden && e.target === d) d.hidden = true; return; }
+  const a = b.dataset.tt;
+  if (a === "open") { let d = document.getElementById("ttDlg"); if (!d) { d = document.createElement("div"); d.id = "ttDlg"; d.className = "tt-dlg"; document.body.appendChild(d); } d.hidden = false; TT_CACHE = null; ttPaint(); return; }
+  if (a === "close") { document.getElementById("ttDlg").hidden = true; return; }
+  const t = tutorList().find(x => x.id === b.dataset.id); if (!t) return;
+  if (a === "pick") { S.tutor = t.id; S.tutorName = t.name; S.tutorG = t.g; save(); ttPaint(); }
+  const prev = S.tutor; S.tutor = t.id; say(`Hi! I'm ${t.name}. I'll be your English tutor. Let's practice together!`); S.tutor = a === "pick" ? t.id : prev;
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { const d = document.getElementById("ttDlg"); if (d) d.hidden = true; } });
 function say(text, slow, g) {
   if (audioOff) return;
   if (TTS) {
@@ -1172,7 +1283,8 @@ function keysFor(m, tab) {
     practica: d.grammar.map((_, k) => `${m}:g:${k}`).concat(d.order.map((_, k) => `${m}:o:${k}`)),
     voz: d.listen.map((_, k) => `${m}:li:${k}`).concat(d.speak.p.map((_, k) => `${m}:sp:${k}`), d.speak.q.map((_, k) => `${m}:sq:${k}`)),
     lectura: d.read.qs.map((_, k) => `${m}:rd:${k}`).concat(...(d.readx || []).map((x, j) => x.qs.map((_, k) => `${m}:x${j}:${k}`))),
-    examen: []
+    examen: [],
+    mision: []
   };
   return tab ? map[tab] : Object.values(map).flat();
 }
@@ -2387,7 +2499,7 @@ function renderModule() {
       <p class="goal">${M.goal}</p>
       <ul class="chips" aria-label="Al terminar podrás">${M.cando.map(c => `<li>${c}</li>`).join("")}</ul>
       <div class="mprog"><div class="bar light"><i id="mBar"></i></div><span id="mPct"></span></div>
-      <button class="btn small tm-start" data-tm="open">⏱ Cronómetro: estudia 30 minutos con alarma</button>
+      <button class="btn small tm-start" data-tm="open">⏱ Cronómetro: estudia 30 minutos con alarma</button><button class="btn small tm-start tt-open" data-tt="open" data-tt-label>${ttLabel()}</button>
     </div></div>
     <div class="inner">
       ${!unlocked(m) ? lockBanner(m) : ""}
@@ -2400,6 +2512,7 @@ function renderModule() {
 function renderTabs() {
   const el = document.getElementById("tabs"); if (!el) return;
   el.innerHTML = TABS.map(([id, name]) => {
+    if (id === "mision") { const st = (S.mis || {})[view.m]; return `<button class="tab ${st ? "full" : ""}" role="tab" aria-selected="${view.tab === id}" data-act="tab" data-tab="${id}">${name}<span class="n">${st ? "⭐".repeat(st) : "🎮"}</span></button>`; }
     if (id === "examen") { const e = exOf(view.m); return `<button class="tab ${passed(view.m) ? "full" : ""}" role="tab" aria-selected="${view.tab === id}" data-act="tab" data-tab="${id}">${name}<span class="n">${e ? e.best + "/20" : "—"}</span></button>`; }
     const ks = keysFor(view.m, id); const d = doneOf(ks);
     return `<button class="tab ${d === ks.length ? "full" : ""}" role="tab" aria-selected="${view.tab === id}" data-act="tab" data-tab="${id}">${name}<span class="n">${d}/${ks.length}</span></button>`;
@@ -2496,11 +2609,98 @@ function renderPanel() {
       <p class="note" style="margin-bottom:1rem">Textos extra del nivel, como en las lecturas de un instituto: artículos, testimonios y cuentos. Ábrelos cuando termines la lectura principal.</p>
       <div class="readx">${d.readx.map((x, j) => readXHtml(m, j)).join("")}</div>` : ""}`;
   if (view.tab === "examen") html += examPanel(m);
+  if (view.tab === "mision") html += misPanel(m);
   const ti = TABS.findIndex(t => t[0] === view.tab);
   if (ti < TABS.length - 1) html += `<div class="next-step"><button class="btn primary" data-act="tab" data-tab="${TABS[ti + 1][0]}" data-scroll="1">Siguiente: ${TABS[ti + 1][1]} →</button></div>`;
   if (!unlocked(m)) html = `<div class="locked-wrap" inert>${html}</div>`;
   document.getElementById("panel").innerHTML = html;
 }
+
+/* ---------- Misión Avengers: historieta-juego al final de cada módulo ---------- */
+const HEROES = {
+  "Captain America": ["🛡️", "#1d4ed8", "m"], "Iron Man": ["🤖", "#b91c1c", "m"], "Thor": ["⚡", "#0284c7", "m"], "Hulk": ["💪", "#15803d", "m"],
+  "Black Widow": ["🕷️", "#111827", "f"], "Spider-Man": ["🕸️", "#dc2626", "m"], "Captain Marvel": ["⭐", "#b45309", "f"], "Doctor Strange": ["🌀", "#7c3aed", "m"],
+  "Hawkeye": ["🏹", "#6d28d9", "m"], "Nick Fury": ["🕶️", "#374151", "m"], "Shuri": ["💜", "#9333ea", "f"], "Pepper Potts": ["💼", "#db2777", "f"], "Waiter": ["🍽️", "#78716c", "m"]
+};
+let MIS = null, MIS_LOADING = false;
+const MG = {};
+function misLoad() {
+  if (MIS || MIS_LOADING) return; MIS_LOADING = true;
+  fetch("data/mision.json").then(r => r.json()).then(d => { MIS = d; if (view.tab === "mision") renderPanel(); })
+    .catch(() => { MIS_LOADING = false; const el = document.getElementById("misBox"); if (el) el.innerHTML = '<p class="err">No se pudo cargar la misión. Revisa tu conexión e inténtalo otra vez.</p>'; });
+}
+function misOrder(m, i, n) { const r = seeded(m * 97 + i * 13 + 5); const a = Array.from({ length: n }, (_, k) => k); for (let k = n - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function misNext(P, from) { let i = from; while (i < P.length && Array.isArray(P[i])) i++; return i; }
+function misBubble(who, en, es, me) {
+  const h = me ? ["🧑", "#0f766e"] : (HEROES[who] || ["💬", "#475569"]);
+  return `<div class="cm-row ${me ? "me" : ""}"><span class="cm-av" style="background:${h[1]}" aria-hidden="true">${h[0]}</span>
+    <div class="cm-bub"><b class="cm-who">${esc(me ? "Tú" : who)}</b><p class="en">${esc(en)} ${sayBtn(en, "", false, me ? "" : (HEROES[who] || [])[2])}</p><p class="es">${esc(es)}</p></div></div>`;
+}
+function misPanel(m) {
+  if (!MIS) { misLoad(); return `<div class="card" id="misBox"><p>Cargando la misión…</p></div>`; }
+  const M = MIS[m]; if (!M) return `<div class="card"><p>Esta misión estará disponible pronto.</p></div>`;
+  const g = MG[m], best = (S.mis || {})[m];
+  const cast = [...new Set(M.p.filter(Array.isArray).map(x => x[0]))];
+  const legal = `<p class="note cm-legal">Personajes de Marvel usados solo con fines educativos. Pasaporte English no está afiliado a Marvel ni a Disney.</p>`;
+  if (!g) return `<div class="card cm-cover"><span class="eyebrow">🦸 Misión final de ${esc(MN(m))}</span><h3>${esc(M.t)}</h3><p>${esc(M.es)}</p>
+    <div class="cm-cast">${cast.map(c => { const h = HEROES[c] || ["💬", "#475569"]; return `<span class="cm-chip"><span class="cm-av" style="background:${h[1]}">${h[0]}</span>${esc(c)}</span>`; }).join("")}</div>
+    <p class="note">Lee y escucha a cada personaje. Cuando te toque hablar, elige la frase correcta en inglés. Cada error te quita una estrella.</p>
+    ${best ? `<p class="cm-best">Tu mejor resultado: ${"⭐".repeat(best)}${"☆".repeat(3 - best)}</p>` : ""}
+    <div class="row"><button class="btn primary" data-act="mis-start" data-m="${m}">▶ ${best ? "Jugar otra vez" : "Empezar la misión"}</button></div></div>${legal}`;
+  const P = M.p; let html = "";
+  for (let i = 0; i < Math.min(g.step, P.length); i++) {
+    const x = P[i];
+    if (Array.isArray(x)) html += misBubble(x[0], x[1], x[2]);
+    else if (i < g.ans) html += misBubble("", x.o[x.a][0], x.es, true);
+    else {
+      const ord = misOrder(m, i, x.o.length), wrong = g.wrong[i] || [];
+      html += `<div class="cm-choose"><span class="eyebrow">🎯 Te toca: ¿qué respondes?</span>
+        ${ord.map(k => `<button class="opt ${wrong.includes(k) ? "wrong" : ""}" data-act="mis-pick" data-m="${m}" data-i="${i}" data-o="${k}" ${wrong.includes(k) ? "disabled" : ""}><span>${esc(x.o[k][0])}</span></button>${wrong.includes(k) ? `<p class="cm-why">✗ ${esc(x.o[k][1])}</p>` : ""}`).join("")}</div>`;
+    }
+  }
+  const total = P.filter(x => !Array.isArray(x)).length, done = g.step >= P.length && g.ans >= P.length;
+  const stars = Math.max(1, 3 - g.miss);
+  const head = `<div class="cm-top"><span class="eyebrow">🦸 ${esc(M.t)}</span><span class="cm-score">${"⭐".repeat(Math.max(0, 3 - g.miss))}${"☆".repeat(Math.min(3, g.miss))} · ${P.slice(0, g.ans).filter(x => !Array.isArray(x)).length}/${total} respuestas</span></div>`;
+  const end = done ? `<div class="card cm-end"><div class="cm-stars">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div><h3>¡Misión cumplida!</h3>
+    <p>${g.miss === 0 ? "Perfecto: no cometiste ningún error. ¡Eres un verdadero Vengador!" : `Cometiste ${g.miss} ${g.miss === 1 ? "error" : "errores"}. Juega otra vez para conseguir las 3 estrellas.`}</p>
+    <div class="row"><button class="btn primary" data-act="mis-start" data-m="${m}">🔁 Jugar otra vez</button></div></div>` : "";
+  return `<div class="card cm-page" id="misBox">${head}<div class="cm-strip">${html}</div></div>${end}${legal}`;
+}
+function misSpeak(items) {
+  if (audioOff || !("speechSynthesis" in window)) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  items.forEach(it => { try {
+    const u = new SpeechSynthesisUtterance(it.text); u.lang = "en-US";
+    const pick = pickVoice(it.g, it.who); if (pick.voice) { u.voice = pick.voice; u.lang = pick.voice.lang; } u.pitch = pick.pitch; u.rate = 0.95 * (pick.rate || 1);
+    u.onstart = () => { stopBtn.hidden = false; }; u.onend = u.onerror = () => { if (!speechSynthesis.pending) stopBtn.hidden = true; };
+    speechSynthesis.speak(u);
+  } catch (e) {} });
+}
+function misHeroItems(P, from, to) { return P.slice(from, to).filter(Array.isArray).map(x => ({ text: x[1], g: (HEROES[x[0]] || [])[2], who: x[0] })); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act='mis-start'], [data-act='mis-pick']"); if (!b || !MIS) return;
+  const m = +b.dataset.m, P = MIS[m].p;
+  if (b.dataset.act === "mis-start") {
+    const first = misNext(P, 0);
+    MG[m] = { step: first + 1, ans: first, miss: 0, wrong: {} };
+    renderPanel(); misSpeak(misHeroItems(P, 0, first));
+    const box = document.getElementById("misBox"); if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    markActive(); return;
+  }
+  const g = MG[m], i = +b.dataset.i, o = +b.dataset.o, x = P[i]; if (!g || i !== g.ans) return;
+  if (o === x.a) {
+    const nx = misNext(P, i + 1);
+    g.ans = nx; g.step = Math.min(P.length, nx + 1);
+    if (nx >= P.length) { g.ans = P.length; const stars = Math.max(1, 3 - g.miss); S.mis = S.mis || {}; if (!S.mis[m] || stars > S.mis[m]) S.mis[m] = stars; save(); renderTabs(); }
+    renderPanel();
+    misSpeak([{ text: x.o[x.a][0] }].concat(misHeroItems(P, i + 1, nx)));
+    const rows = document.querySelectorAll("#misBox .cm-row, #misBox .cm-choose"); const tgt = rows[Math.max(0, rows.length - 2)] || rows[rows.length - 1];
+    if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    g.wrong[i] = g.wrong[i] || []; if (!g.wrong[i].includes(o)) { g.wrong[i].push(o); g.miss++; }
+    renderPanel();
+  }
+});
 
 /* ---------- Grabación ---------- */
 function rec(key) {
