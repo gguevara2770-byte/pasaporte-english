@@ -409,7 +409,24 @@ html, body { overflow-x: clip; }
 .cm-row.me .cm-bub { background: #ccfbf1; }
 .cm-bub p { margin: .15rem 0; } .cm-bub .en { font-weight: 600; font-size: 1.05rem; } .cm-bub .es { color: var(--muted); font-size: .92rem; }
 .cm-who { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
-.cm-choose { display: grid; gap: .5rem; padding: .8rem; border: 2.5px dashed #111; border-radius: 14px; background: #fff7ed; }
+.cm-page .cm-strip { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; background: #111; padding: 10px; border-radius: 4px; }
+.cm-cap { grid-column: 1 / -1; background: #fde047; border: 3px solid #111; padding: .5rem .8rem; font-family: "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif; display: flex; flex-direction: column; color: #111; }
+.cm-cap b { text-transform: uppercase; font-size: 1.25rem; letter-spacing: .03em; } .cm-cap span { font-size: .9rem; }
+.cm-panel { position: relative; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border: 3px solid #111; padding: .6rem .6rem 0;
+  background: radial-gradient(circle, rgba(0,0,0,.16) 1.4px, transparent 1.6px) 0 0 / 9px 9px, repeating-conic-gradient(from 0deg at 50% 100%, color-mix(in srgb, var(--c) 30%, #fff) 0 6deg, color-mix(in srgb, var(--c) 14%, #fff) 6deg 12deg); }
+.cm-panel.me { background: radial-gradient(circle, rgba(0,0,0,.12) 1.4px, transparent 1.6px) 0 0 / 9px 9px, linear-gradient(160deg, #ccfbf1, #5eead4); }
+.cm-balloon { position: relative; z-index: 1; background: #fff; border: 2.5px solid #111; border-radius: 50% / 38%; padding: .9rem 1.1rem; text-align: center; color: #111; font-family: "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif; }
+.cm-balloon::after { content: ""; position: absolute; left: 46%; bottom: -16px; border: 9px solid transparent; border-top: 14px solid #111; }
+.cm-balloon::before { content: ""; position: absolute; left: calc(46% + 3px); bottom: -9px; border: 6px solid transparent; border-top: 10px solid #fff; z-index: 1; }
+.cm-balloon p { margin: .1rem 0; } .cm-balloon .en { font-weight: 700; font-size: 1.02rem; } .cm-balloon .es { color: #4b5563; font-size: .85rem; }
+.cm-fig { width: 130px; height: 140px; align-self: center; margin-top: .5rem; flex: none; }
+.cm-panel.me .cm-fig { align-self: flex-end; }
+.cm-fx { position: absolute; right: 6px; top: 44%; z-index: 2; transform: rotate(-12deg); font: 900 1.5rem/1 Impact, "Arial Black", sans-serif; color: #facc15; -webkit-text-stroke: 1.5px #111; text-shadow: 3px 3px 0 #dc2626; }
+.cm-choose { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .5rem; padding: .8rem; border: 3px solid #111; background: radial-gradient(circle, rgba(0,0,0,.1) 1.4px, transparent 1.6px) 0 0 / 9px 9px, #fff7ed; }
+.cm-choose > div:last-child { display: grid; gap: .5rem; }
+.cm-q { position: relative; } .cm-q .cm-fig { width: 90px; height: 100px; }
+.cm-qmark { position: absolute; right: -6px; top: -4px; font: 900 2rem/1 Impact, "Arial Black", sans-serif; color: #fff; -webkit-text-stroke: 1.5px #111; }
+@media (max-width: 560px) { .cm-choose { grid-template-columns: 1fr; } .cm-q { display: none; } .cm-panel { min-height: 250px; } }
 .cm-choose .opt { text-align: left; }
 .cm-why { margin: -.2rem 0 .2rem .4rem; color: #b91c1c; font-size: .92rem; }
 .cm-end { text-align: center; border: 3px solid #111; box-shadow: 6px 6px 0 #111; margin-top: 1rem; background: #fef9c3; }
@@ -419,14 +436,26 @@ html, body { overflow-x: clip; }
 .cm-cover, .cm-page, .cm-end, .cm-chip, .cm-bub, .cm-choose { color: #111; }
 .cm-cover .note, .cm-cover .eyebrow, .cm-page .eyebrow, .cm-bub .es { color: #4b5563; }
 .cm-choose .opt { background: #fff; color: #111; }
+/* Inglés para latinos */
+.lat-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.lat-tabs .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.lat-tabs small { opacity: .75; margin-left: .2rem; }
+.lat-q { max-width: 640px; display: grid; gap: .8rem; }
+.lat-jer { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; }
+.lat-card { display: grid; gap: .35rem; align-content: start; }
+.lat-card.heard { border-color: var(--ok); }
+.lat-en { font-size: 1.15rem; } .lat-ex { margin: 0; font-style: italic; }
+.lat-end { text-align: center; max-width: 520px; }
 /* Escoge a tu tutor */
 .tt-dlg { position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,.55); display: grid; place-items: center; padding: 16px; }
-.tt-box { max-width: 640px; width: 100%; max-height: calc(100vh - 32px); overflow: auto; }
+.tt-box { max-width: 820px; width: 100%; max-height: calc(100vh - 32px); overflow: auto; }
 .tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .7rem; margin: .8rem 0; }
 .tt-card { border: 2px solid var(--line); border-radius: 14px; padding: .7rem; display: grid; gap: .35rem; justify-items: start; background: var(--surface); }
 .tt-card.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .tt-face { font-size: 2rem; } .tt-card small { color: var(--muted); }
 .tt-open { margin-left: .5rem; }
+.tt-lat { display: inline-block; font-size: .72rem; font-weight: 700; background: #fef3c7; color: #92400e; border-radius: 999px; padding: .05rem .45rem; vertical-align: middle; }
+.tt-card .tt-d { color: var(--ink, inherit); opacity: .85; line-height: 1.35; }
 @media (max-width: 760px) { .tt-open { margin-left: 0; } }
 .tt-dlg[hidden] { display: none; }
 button.pill { border: 0; cursor: pointer; color: inherit; }
@@ -1062,6 +1091,7 @@ details.lesson:not([open]) { gap: 0; }
 <main id="perfil" hidden></main>
 <main id="nivel" hidden></main>
 <main id="viajes" hidden></main>
+<main id="latinos" hidden></main>
 <main id="admin" hidden></main>
 <main id="practicar" hidden></main>
 <main id="escenas" hidden></main>
@@ -1106,7 +1136,7 @@ const TABS = [
   ["practica", "Práctica", "Elige la opción correcta y verás por qué cada opción es correcta o incorrecta. Después, ordena frases en inglés."],
   ["voz", "Escucha y habla", "Escucha frases y elige lo que oíste, repítelas en voz alta y responde preguntas reales."],
   ["lectura", "Lectura", "Un texto del nivel del módulo, con audio, traducción y preguntas de comprensión."],
-  ["examen", "Examen final", "Un examen por partes, como en un instituto: gramática, lectura, pupiletras, redacción y, desde el nivel Intermedio, una conversación con el tutor IA. Con más de 16 (de 20) desbloqueas el siguiente módulo."],
+  ["examen", "Examen final", "Un examen por partes, como en un instituto: gramática, lectura, un video animado con preguntas, pupiletras, redacción y, desde el nivel Intermedio, una conversación con el tutor IA. Con más de 16 (de 20) desbloqueas el siguiente módulo."],
   ["mision", "🦸 Misión Avengers", "El juego final del módulo: una historieta con los Vengadores. En cada escena elige qué decir en inglés usando lo que aprendiste. ¡Gana hasta 3 estrellas!"]
 ];
 const DEMO = { q: "It's raining and I don't have one. I need ___ umbrella.", es: "Está lloviendo y no tengo uno. Necesito un paraguas.", o: [
@@ -1177,30 +1207,43 @@ function vGender(v) { const n = v.name; if (/female/i.test(n)) return "f"; if (/
 function vPerson(v) { const w = v.name.replace(/^(microsoft|google|apple)\s+/i, "").split(/[\s(\-–,]/)[0]; return /^[A-Z][a-z]{2,}$/.test(w) && !/^(English|United|States|Kingdom|Australia|India|Canada|Ireland|Default|Voice|Natural|Online)$/.test(w) ? w : null; }
 let TT_CACHE = null;
 try { speechSynthesis.addEventListener("voiceschanged", () => { TT_CACHE = null; if (typeof ttPaint === "function") ttPaint(); }); } catch (e) {}
+/* 8 tutores con personalidad propia: acento, velocidad y tono distintos. Sofía y Diego son latinos:
+   te saludan en español, hablan más despacio y te animan (ellos también aprendieron inglés). */
+const TT_PERSONAS = [
+  { name: "Emma", g: "f", face: "👩🏼‍🏫", loc: ["US"], rate: 1, pitch: 1, d: "Estadounidense. Habla claro, a velocidad normal." },
+  { name: "Olivia", g: "f", face: "👩🏻‍💼", loc: ["GB"], rate: 0.97, pitch: 1, d: "Británica, de Londres. Acento inglés elegante." },
+  { name: "Sofía", g: "f", face: "👩🏽", loc: ["US"], rate: 0.84, pitch: 1.05, latino: "🇲🇽", d: "Latina: mexicana que vive en Texas. Habla despacio y te saluda en español.", es: "¡Hola! Soy Sofía. Nací en México y vivo en Texas. Yo también aprendí inglés desde cero. ¡Tú puedes!" },
+  { name: "Chloe", g: "f", face: "👱‍♀️", loc: ["AU", "NZ", "IE", "CA"], rate: 1.12, pitch: 1.1, d: "Alegre y rápida. Para cuando ya entiendes más." },
+  { name: "Jake", g: "m", face: "👨🏻‍🏫", loc: ["US"], rate: 1, pitch: 1, d: "Estadounidense. Voz tranquila, a velocidad normal." },
+  { name: "Oliver", g: "m", face: "🧔🏻", loc: ["GB"], rate: 0.97, pitch: 1, d: "Británico. Acento inglés clásico." },
+  { name: "Diego", g: "m", face: "👨🏽", loc: ["US"], rate: 0.84, pitch: 0.95, latino: "🇵🇪", d: "Latino: peruano que vive en Miami. Habla despacio y te saluda en español.", es: "¡Hola, causa! Soy Diego, peruano, y vivo en Miami. ¡Vamos a aprender inglés juntos, al toque!" },
+  { name: "Liam", g: "m", face: "👨🏼‍🦰", loc: ["IE", "AU", "CA", "NZ"], rate: 1.1, pitch: 0.88, d: "Voz grave y rápida. Para entrenar el oído." }
+];
 function tutorList() {
   if (TT_CACHE && TT_CACHE.length) return TT_CACHE;
   let all = [];
   try { all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) {}
-  const seen = new Set(); all = all.filter(v => !seen.has(v.name) && seen.add(v.name)).map(v => ({ v, s: vScore(v), g: vGender(v) })).filter(x => x.s > -10).sort((a, b) => b.s - a.s);
+  const seen = new Set(); all = all.filter(v => !seen.has(v.name) && seen.add(v.name)).map(v => ({ v, s: vScore(v), g: vGender(v), cc: (v.lang.split(/[-_]/)[1] || "US").toUpperCase() })).filter(x => x.s > -10).sort((a, b) => b.s - a.s);
   if (!all.length) return (TT_CACHE = []);
   // Si hay voces naturales, las robóticas no se ofrecen: se usan variaciones de las naturales.
   if (all.some(x => x.s >= 5)) all = all.filter(x => x.s >= 0);
-  const out = [], used = new Set();
-  for (const g of ["f", "m"]) {
-    const mine = all.filter(x => x.g === g), unk = all.filter(x => !x.g);
-    const pool = mine.concat(unk.filter(x => !used.has(x.v.name)));
-    const VAR = [1, 1.06, 0.94];
-    for (let i = 0; i < 3; i++) {
-      let x = pool[i], pitch = 1, rate = 1;
-      if (!x) { x = mine[0] || pool[0] || all[0]; pitch = (x.g === g ? 1 : g === "m" ? 0.85 : 1.08) * VAR[i]; rate = [1, 0.97, 1.03][i]; if (Math.abs(pitch - 1) < 0.01) pitch = g === "m" ? 0.94 : 1.06; }
-      else if (!x.g) { used.add(x.v.name); pitch = g === "m" ? 0.85 : 1.08; }
-      const cc = (x.v.lang.split(/[-_]/)[1] || "US").toUpperCase(), c = TT_COUNTRY[cc] || ["🌎", "Nativo"];
-      let name = (x.g === g && pitch === 1 && vPerson(x.v)) || TT_NAMES[g][i];
-      if (out.some(t => t.name === name)) name = TT_NAMES[g][i];
-      out.push({ id: x.v.name + "|" + pitch.toFixed(2) + "|" + g, name, g, voice: x.v, pitch, rate, flag: c[0], country: c[1], natural: x.s >= 5 });
-    }
-  }
+  const used = new Map();
+  const out = TT_PERSONAS.map(p => {
+    const mine = all.filter(x => x.g === p.g), unk = all.filter(x => !x.g), cand = mine.length ? mine : unk.length ? unk : all;
+    // 1) voz libre con el acento del personaje, 2) cualquier voz libre de su género, 3) repetir la mejor con otro tono.
+    let x = cand.find(c => p.loc.includes(c.cc) && !used.has(c.v.name)) || cand.find(c => !used.has(c.v.name)) || cand.find(c => p.loc.includes(c.cc)) || cand[0];
+    const n = used.get(x.v.name) || 0; used.set(x.v.name, n + 1);
+    let pitch = p.pitch * (x.g && x.g !== p.g ? (p.g === "m" ? 0.82 : 1.15) : 1);
+    if (n > 0) pitch *= [1, 0.9, 1.1, 0.84][n % 4];
+    const c = TT_COUNTRY[x.cc] || ["🌎", "Nativo"];
+    return { id: p.name + "|" + p.g, name: p.name, g: p.g, face: p.face, d: p.d, es: p.es, latino: p.latino, voice: x.v, pitch: +pitch.toFixed(2), rate: p.rate, flag: c[0], country: c[1], natural: x.s >= 5 };
+  });
   return (TT_CACHE = out);
+}
+function spanishVoice() {
+  let L = []; try { L = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)); } catch (e) {}
+  const sc = v => (/natural|online|google|premium|enhanced/i.test(v.name) ? 6 : 0) + (/^es[-_](MX|US|419|PE|CO|AR|CL)/i.test(v.lang) ? 3 : 0);
+  return L.sort((a, b) => sc(b) - sc(a))[0] || null;
 }
 function currentTutor() { const L = tutorList(); return L.find(t => t.id === S.tutor) || L.find(t => t.name === S.tutorName && t.g === S.tutorG) || L[0] || null; }
 function pickVoice(g, who) {
@@ -1211,7 +1254,7 @@ function pickVoice(g, who) {
   // Personajes (historieta, diálogos): cada uno con una voz de su género, distinta a la del tutor si se puede.
   const pool = L.filter(t => t.g === g); if (!pool.length) return { voice: cur.voice, pitch: g === "m" ? 0.75 : 1.15, rate: 1 };
   let h = 0; for (const ch of String(who || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return pool[h % pool.length];
+  return Object.assign({}, pool[h % pool.length], { rate: 1 });
 }
 function browserSay(text, slow, g) {
   try {
@@ -1228,13 +1271,15 @@ function browserSay(text, slow, g) {
   } catch (e) {}
 }
 /* Ventana «Escoge a tu tutor» */
-function ttLabel() { const t = currentTutor(); return t ? `${t.g === "f" ? "👩‍🏫" : "👨‍🏫"} Tu tutor: ${t.name}` : "🗣️ Escoge a tu tutor"; }
+function ttLabel() { const t = currentTutor(); return t ? `${t.face} Tu tutor${t.g === "f" ? "a" : ""}: ${t.name}` : "🗣️ Escoge a tu tutor"; }
+function ttSpeed(r) { return r < 0.9 ? "🐢 despacio" : r > 1.05 ? "🐇 rápido" : "🚶 normal"; }
 function ttPaint() {
   document.querySelectorAll("[data-tt-label]").forEach(el => { el.textContent = ttLabel(); });
   const box = document.getElementById("ttDlg"); if (!box || box.hidden) return;
   const L = tutorList(), cur = currentTutor();
-  const card = t => `<div class="tt-card ${cur && t.id === cur.id ? "on" : ""}"><span class="tt-face">${t.g === "f" ? "👩‍🏫" : "👨‍🏫"}</span><b>${esc(t.name)}</b>
-    <small>${t.flag} ${esc(t.country)}${t.natural ? " · voz natural" : ""}</small>
+  const card = t => `<div class="tt-card ${cur && t.id === cur.id ? "on" : ""}"><span class="tt-face">${t.face}</span><b>${esc(t.name)} ${t.latino ? `<span class="tt-lat">${t.latino} Latin${t.g === "f" ? "a" : "o"}</span>` : ""}</b>
+    <small class="tt-d">${esc(t.d)}</small>
+    <small>Acento: ${t.flag} ${esc(t.country)} · ${ttSpeed(t.rate)}${t.natural ? " · voz natural" : ""}</small>
     <div class="row"><button class="btn small" data-tt="play" data-id="${esc(t.id)}">▶ Escuchar</button>${cur && t.id === cur.id ? '<span class="badge ok">Elegido</span>' : `<button class="btn small primary" data-tt="pick" data-id="${esc(t.id)}">Elegir</button>`}</div></div>`;
   const anyNatural = L.some(t => t.natural);
   box.innerHTML = `<div class="card tt-box" role="dialog" aria-modal="true" aria-label="Escoge a tu tutor">
@@ -1242,6 +1287,7 @@ function ttPaint() {
     <p class="note">Tu tutor lee las lecciones, las frases y las lecturas. Escucha a cada uno y elige el que más te guste.</p>
     ${L.length ? `<h3 class="sub-h">Tutoras</h3><div class="tt-grid">${L.filter(t => t.g === "f").map(card).join("")}</div>
       <h3 class="sub-h">Tutores</h3><div class="tt-grid">${L.filter(t => t.g === "m").map(card).join("")}</div>` : `<p>Tu navegador no tiene voces en inglés instaladas.</p>`}
+    ${L.length && anyNatural && new Set(L.map(t => t.voice.name)).size < L.length ? `<p class="note">💡 Este navegador trae pocas voces, así que algunos tutores comparten voz (con otro tono y velocidad). En <b>Microsoft Edge</b> cada tutor tiene su propia voz natural.</p>` : ""}
     ${anyNatural || !L.length ? "" : `<p class="note">💡 Tu navegador tiene pocas voces naturales. Para escuchar voces más naturales, abre Pasaporte English en <b>Microsoft Edge</b> (computadora) o en tu <b>celular</b>.</p>`}
   </div>`;
 }
@@ -1253,6 +1299,18 @@ document.addEventListener("click", e => {
   const t = tutorList().find(x => x.id === b.dataset.id); if (!t) return;
   if (a === "pick") { S.tutor = t.id; S.tutorName = t.name; S.tutorG = t.g; save(); ttPaint(); }
   const prev = S.tutor; S.tutor = t.id; say(`Hi! I'm ${t.name}. I'll be your English tutor. Let's practice together!`); S.tutor = a === "pick" ? t.id : prev;
+  // Los tutores latinos saludan primero en español con una voz latina, y luego en inglés.
+  const es = t.es && spanishVoice();
+  if (es && !audioOff) {
+    try {
+      speechSynthesis.cancel();
+      const u1 = new SpeechSynthesisUtterance(t.es); u1.voice = es; u1.lang = es.lang; u1.rate = 1; u1.pitch = t.g === "m" ? 0.95 : 1.05;
+      const u2 = new SpeechSynthesisUtterance(`And now in English: Hi! I'm ${t.name}. I'll be your English tutor. Let's practice together!`);
+      u2.voice = t.voice; u2.lang = t.voice.lang; u2.pitch = t.pitch; u2.rate = 0.95 * t.rate;
+      u1.onstart = () => { stopBtn.hidden = false; }; u2.onend = u2.onerror = () => { stopBtn.hidden = true; };
+      speechSynthesis.speak(u1); speechSynthesis.speak(u2);
+    } catch (err) {}
+  }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { const d = document.getElementById("ttDlg"); if (d) d.hidden = true; } });
 function say(text, slow, g) {
@@ -1406,19 +1464,15 @@ function lessonCard(m, j) {
   </details>`;
 }
 /* ---------- Música de fondo ----------
-   Música generada en el navegador (sin archivos ni derechos de autor). Dos estilos:
-   «alegre» (pop acústico con ritmo suave, melodía pegajosa y acordes de guitarra) y
-   «tranquila» (ambiental lenta). El botón 🎵 cambia entre alegre → tranquila → apagada.
+   Música generada en el navegador (sin archivos ni derechos de autor): pop acústico alegre
+   con ritmo suave, melodía pegajosa y acordes de guitarra. El botón 🎵 la prende o la apaga.
    Empieza al primer toque en la página (los navegadores no dejan sonar audio antes).
    Baja sola cuando suena una frase, grabas tu voz o escuchas tu grabación, y se calla en
    Karaoke y Escenas (que tienen su propio video). */
 const BGM = (() => {
   const KEY = "pe_bgm";
-  const ORDER = ["alegre", "tranquila", "off"];
-  const LABEL = { alegre: "Música: alegre", tranquila: "Música: tranquila", off: "Música: no" };
-  // Tranquila: Fmaj7 · Em7 · Dm7 · Cmaj7, acordes largos y campanitas.
-  const CALM = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]];
-  const BELLS = [72, 74, 76, 79, 81, 84];
+  const ORDER = ["alegre", "off"];
+  const LABEL = { alegre: "Música: sí", off: "Música: no" };
   // Alegre: C · G · Am · F (la progresión del pop), 108 pulsos por minuto, en corcheas.
   const HAPPY = [[60, 64, 67, 72], [59, 62, 67, 71], [60, 64, 69, 72], [60, 65, 69, 72]];
   const ROOTS = [48, 43, 45, 41];
@@ -1427,11 +1481,11 @@ const BGM = (() => {
   const MEL_B = [[79, 79, 81, 79, 76, null, 72, null], [74, 76, 74, 71, 67, null, null, null], [76, 76, 79, 76, 72, null, 69, null], [72, 74, 76, null, 74, null, 72, null]];
   const BPM = 108, STEP = 60 / BPM / 2;
   let ctx = null, master = null, out = null, delay = null, lp = null, noise = null, timer = null;
-  let style = "off", nextT = 0, step = 0, ci = 0, nextBell = 0, ducked = false;
+  let style = "off", nextT = 0, step = 0, ducked = false;
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
   const btn = () => document.getElementById("bgmFab");
   function saved() { let v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v === "on" || !v ? "alegre" : ORDER.includes(v) ? v : "alegre"; }
-  function paint(s) { const b = btn(); if (!b) return; s = s || style; b.classList.toggle("on", s !== "off"); b.setAttribute("aria-pressed", s !== "off" ? "true" : "false"); document.getElementById("bgmFabT").textContent = LABEL[s]; b.title = "Cambiar la música: alegre → tranquila → apagada"; }
+  function paint(s) { const b = btn(); if (!b) return; s = s || style; b.classList.toggle("on", s !== "off"); b.setAttribute("aria-pressed", s !== "off" ? "true" : "false"); document.getElementById("bgmFabT").textContent = LABEL[s]; b.title = s === "off" ? "Prender la música" : "Apagar la música"; }
   function setup() {
     if (ctx) return true;
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; }
@@ -1485,24 +1539,16 @@ const BGM = (() => {
     // Melodía: entra a partir de la segunda vuelta y alterna dos frases; descansa en la cuarta.
     if (cyc === 1 || cyc === 2) { const n = (cyc === 1 ? MEL_A : MEL_B)[bar][s]; if (n) { tone(hz(n), t, 0.38, 0.045, "triangle", 0.008, true); tone(hz(n) * 2, t, 0.2, 0.008, "sine", 0.005); } }
   }
-  function calmChord(t) {
-    const c = CALM[ci++ % CALM.length];
-    c.forEach(n => { tone(hz(n), t, 10.5, 0.018, "triangle", 2.2); tone(hz(n) * 1.003, t, 10.5, 0.012, "sine", 2.6); });
-    tone(hz(c[0] - 12), t, 9, 0.05, "sine", 1.2);
-  }
   function tick() {
     if (!ctx || style === "off") return;
     const now = ctx.currentTime;
     if (nextT < now) nextT = now + 0.1;
-    if (style === "alegre") { while (nextT < now + 0.6) { happyStep(nextT); nextT += STEP; step++; } }
-    else {
-      while (nextT < now + 2) { calmChord(nextT); nextT += 8; }
-      if (now >= nextBell) { const n = BELLS[Math.floor(Math.random() * BELLS.length)]; tone(hz(n), now + 0.05, 3, 0.03, "sine", 0.01, true); nextBell = now + 1.4 + Math.random() * 2.6; }
-    }
+    while (nextT < now + 0.6) { happyStep(nextT); nextT += STEP; step++; }
+
     const quiet = /^#(karaoke|escenas)/.test(location.hash) || (document.activeElement && document.activeElement.tagName === "IFRAME");
     let speaking = false; try { speaking = "speechSynthesis" in window && speechSynthesis.speaking; } catch (e) {}
     const low = ducked || speaking || (typeof recKey !== "undefined" && !!recKey) || (typeof AUD !== "undefined" && !!AUD.playing) || !document.getElementById("audioStop").hidden;
-    const vol = style === "alegre" ? 0.5 : 0.55;
+    const vol = 0.5;
     out.gain.setTargetAtTime(quiet ? 0.0001 : low ? vol * 0.15 : vol, now, 0.4);
   }
   function play(s) {
@@ -1512,9 +1558,8 @@ const BGM = (() => {
     if (s === "off") { if (ctx) { out.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3); setTimeout(() => { if (style === "off" && ctx) ctx.suspend(); }, 1500); } return; }
     if (!setup()) return;
     if (ctx.state === "suspended") ctx.resume();
-    lp.frequency.value = s === "alegre" ? 5200 : 2200;
-    delay.delayTime.value = s === "alegre" ? STEP * 3 : 0.42;
-    nextT = ctx.currentTime + 0.15; step = 0; nextBell = ctx.currentTime + 2;
+    lp.frequency.value = 5200; delay.delayTime.value = STEP * 3;
+    nextT = ctx.currentTime + 0.15; step = 0;
     out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(0.0001, ctx.currentTime);
     timer = setInterval(tick, 100); tick();
   }
@@ -2020,16 +2065,61 @@ function examQs(m) {
 // Intermedio y Avanzado: gramática 8 + lectura 3 + pupiletras 2 + redacción 3 + conversación con el tutor 4 = 20.
 function exPlan(m) {
   const adv = stageOf(m) > 0;
-  return adv ? { mc: 8, rd: 3, ws: 4, wsPts: 2, wr: 3, cv: 4 } : { mc: 10, rd: 4, ws: 6, wsPts: 3, wr: 3, cv: 0 };
+  return adv ? { mc: 5, rd: 3, ws: 7, wsPts: 2, wr: 3, cv: 4, vd: 3 } : { mc: 6, rd: 4, ws: 7, wsPts: 3, wr: 3, cv: 0, vd: 4 };
 }
 function exRnd(seed) { let x = seed % 2147483647 || 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
 function exParts(m) {
-  if (EX.m === m && EX.parts) return EX.parts;
+  if (EX.m === m && EX.parts && (EX.parts.vd || !ESC || EX.started)) return EX.parts;
   const pl = exPlan(m), d = DATA[m], all = examQs(m), own = all.filter(q => q.rep == null), rev = all.filter(q => q.rep != null);
   const mc = own.slice(0, pl.mc - 2).concat(rev.slice(0, 2)); while (mc.length < pl.mc && own[mc.length]) mc.push(own[mc.length]);
   const rq = d.read.qs, step = Math.max(1, Math.floor(rq.length / pl.rd));
   const rd = Array.from({ length: Math.min(pl.rd, rq.length) }, (_, i) => rq[(i * step + 1) % rq.length]);
-  return { mc, rd, ws: wsMake(m, pl.ws), pl };
+  const vd = exVideo(m, pl.vd);
+  const plan = vd ? pl : Object.assign({}, pl, { mc: pl.mc + pl.vd, vd: 0 });
+  if (!vd) { for (let k = 0; mc.length < plan.mc && k < all.length; k++) if (!mc.includes(all[k])) mc.push(all[k]); }
+  return { mc, rd, vd, ws: wsMake(m, pl.ws), pl: plan };
+}
+/* Video del examen: un video animado de YouTube con subtítulos en inglés y preguntas sobre lo que dicen. */
+const EX_TOONS = ["bob", "simpson", "ppg", "scooby", "dbz", "shrek", "toy", "intensamente", "minions"];
+function exVideo(m, n) {
+  if (!ESC || !n) return null;
+  const ids = EX_TOONS.filter(id => ESC.shows[id] && ESC.shows[id].scenes.length && (ESC.shows[id].videos || []).length);
+  if (!ids.length) return null;
+  const id = ids[(m * 5 + 3) % ids.length], show = ESC.shows[id], sc = show.scenes, rnd = exRnd(m * 977 + 31);
+  const others = Object.values(ESC.shows).flatMap(s => s.scenes).filter(s => !sc.includes(s));
+  const clean = w => w.replace(/[^A-Za-z']/g, "");
+  const mix = (good, bad) => { const o = [good].concat(bad).map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]); return { o, a: o.indexOf(good) }; };
+  const qs = [];
+  for (let i = 0; i < n; i++) {
+    const s = sc[i % sc.length], meaning = (i + Math.floor(i / sc.length)) % 2 === 1, at = `Minuto ${mmss(s.t)} · ${s.who}`;
+    if (!meaning) {
+      const words = s.en.split(" "), k = words.map((w, j) => [clean(w).length, j]).sort((a, b) => b[0] - a[0])[0][1], word = clean(words[k]);
+      const pool = [...new Set(others.flatMap(o => o.en.split(" ").map(clean)).filter(w => w.length >= 3 && w.toLowerCase() !== word.toLowerCase()))];
+      const near = pool.filter(w => Math.abs(w.length - word.length) <= 2), pickFrom = near.length >= 2 ? near : pool;
+      const bad = []; while (bad.length < 2 && pickFrom.length) { const w = pickFrom[Math.floor(rnd() * pickFrom.length)]; if (!bad.includes(w)) bad.push(w); }
+      const g = mix(word, bad), gap = words.map((w, j) => j === k ? w.replace(clean(w), "___") : w).join(" ");
+      qs.push({ q: `${at} dice: ${gap}`, o: g.o.map(w => [w, w === word ? "Es la palabra que se escucha en el video." : "No es lo que dice el personaje."]), a: g.a, es: `«${s.en}» = ${s.es}`, r: s.why, t: s.t });
+    } else {
+      const bad = []; const pool = others.map(o => o.es);
+      while (bad.length < 2) { const x = pool[Math.floor(rnd() * pool.length)]; if (x !== s.es && !bad.includes(x)) bad.push(x); }
+      const g = mix(s.es, bad);
+      qs.push({ q: `${at} dice: «${s.en}» ¿Qué significa?`, o: g.o.map(x => [x, x === s.es ? "Es la traducción correcta." : "Esto no es lo que dice."]), a: g.a, es: s.scene, r: s.why, t: s.t });
+    }
+  }
+  const end = Math.max(...sc.map(s => s.end || s.t + 10)) + 3;
+  return { id, show, v: show.videos[0], end, qs };
+}
+function exVideoHtml(V) {
+  const src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(V.v.id) + "?cc_load_policy=1&cc_lang_pref=en&hl=es&rel=0&playsinline=1&start=0&end=" + V.end;
+  return `<section class="vid" aria-label="Video del examen"><div class="vid-frame"><iframe src="${src}" title="${esc(V.show.name)}: ${esc(V.v.t)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="note">${V.show.emoji} <b>${esc(V.show.name)}</b> · ${esc(V.v.t)}. Los subtítulos en inglés se activan solos (si no aparecen, pulsa <b>CC</b>). Mira el video todas las veces que quieras y responde. Cada pregunta dice el minuto donde está la respuesta.</p>
+    <p class="vid-src">Video oficial de ${esc(V.show.canal || "YouTube")}, reproducido desde YouTube.</p></section>`;
+}
+function exVQ(q, i) {
+  const ch = (EX.vans || {})[i];
+  return `<article class="card q" id="exv-${i}"><div class="card-top"><span class="eyebrow">Video · pregunta ${i + 1}</span></div>
+    <p class="q-text">${q.q.includes("___") ? sentence(q.q, null) : esc(q.q)}</p>
+    <div class="opts stack">${q.o.map((o, j) => `<button class="opt ${ch === j ? "picked" : ""}" data-act="ex-vpick" data-i="${i}" data-o="${j}" aria-pressed="${ch === j}"><span class="key">${KEYS[j]}</span><span>${esc(o[0])}</span></button>`).join("")}</div></article>`;
 }
 /* Pupiletras */
 function wsMake(m, n) {
@@ -2037,12 +2127,14 @@ function wsMake(m, n) {
   let words = pool(m); for (let k = m - 1; k >= 0 && words.length < n + 2; k--) words = words.concat(pool(k));
   const rnd = exRnd(m * 131 + 7), pick = [];
   for (const w of words.map(w => [rnd(), w]).sort((a, b) => a[0] - b[0]).map(x => x[1])) if (pick.length < n && !pick.some(p => p[0] === w[0])) pick.push(w);
-  const N = Math.max(9, ...pick.map(p => p[0].length + 1)), g = Array.from({ length: N }, () => Array(N).fill(""));
-  const dirs = stageOf(m) > 0 ? [[0, 1], [1, 0], [1, 1], [-1, 1]] : [[0, 1], [1, 0]];
+  // Más difícil: cuadrícula grande, palabras en las 8 direcciones (también al revés y en diagonal)
+  // y letras de relleno que forman «trampas» con el comienzo de las palabras.
+  const st = stageOf(m), N = Math.max(st > 0 ? 14 : 12, ...pick.map(p => p[0].length + 2)), g = Array.from({ length: N }, () => Array(N).fill(""));
+  const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
   const placed = [];
   for (const [w, es] of pick) {
     let ok = false;
-    for (let t = 0; t < 300 && !ok; t++) {
+    for (let t = 0; t < 600 && !ok; t++) {
       const [dr, dc] = dirs[Math.floor(rnd() * dirs.length)], r0 = Math.floor(rnd() * N), c0 = Math.floor(rnd() * N);
       const r1 = r0 + dr * (w.length - 1), c1 = c0 + dc * (w.length - 1);
       if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
@@ -2052,7 +2144,20 @@ function wsMake(m, n) {
       placed.push({ w, es, r0, c0, r1, c1 }); ok = true;
     }
   }
-  const abc = "ABCDEFGHIJKLMNOPRSTUVWY";
+  // Trampas: pedazos del inicio de cada palabra (3–4 letras) escondidos en otras direcciones.
+  for (const p of placed) for (let k = 0; k < 2; k++) {
+    const frag = p.w.slice(0, Math.min(p.w.length - 1, 3 + k));
+    for (let t = 0; t < 80; t++) {
+      const [dr, dc] = dirs[Math.floor(rnd() * dirs.length)], r0 = Math.floor(rnd() * N), c0 = Math.floor(rnd() * N);
+      const r1 = r0 + dr * (frag.length - 1), c1 = c0 + dc * (frag.length - 1);
+      if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
+      let fits = true; for (let i = 0; i < frag.length; i++) if (g[r0 + dr * i][c0 + dc * i]) { fits = false; break; }
+      if (!fits) continue;
+      for (let i = 0; i < frag.length; i++) g[r0 + dr * i][c0 + dc * i] = frag[i];
+      break;
+    }
+  }
+  const abc = placed.map(p => p.w).join("") + "ABCDEFGHIJKLMNOPRSTUVWY";
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!g[r][c]) g[r][c] = abc[Math.floor(rnd() * abc.length)];
   return { N, g, words: placed };
 }
@@ -2063,7 +2168,7 @@ function wsHtml(P) {
     return `<button class="ws-c ${inW ? "f" : ""} ${sel ? "sel" : ""}" data-act="ex-ws" data-r="${r}" data-c="${c}" ${EX.done ? "disabled" : ""}>${ch}</button>`;
   }).join("")).join("");
   return `<div class="ws-wrap"><div class="ws-grid" style="grid-template-columns:repeat(${ws.N},1fr)">${cells}</div>
-    <div class="ws-list"><p class="note">Toca la <b>primera</b> y la <b>última</b> letra de cada palabra.${stageOf(view.m) > 0 ? " Las palabras pueden ir en horizontal, vertical o diagonal." : " Las palabras van en horizontal o vertical."}</p>
+    <div class="ws-list"><p class="note">Toca la <b>primera</b> y la <b>última</b> letra de cada palabra. Las palabras pueden ir en horizontal, vertical o diagonal, <b>y también al revés</b>. ¡Cuidado con las trampas: hay pedazos de palabras sueltos!</p>
     <ol>${ws.words.map((w, i) => `<li class="${f.includes(i) ? "ok" : ""}">${esc(w.es)} → <b>${f.includes(i) ? w.w : `(${w.w.length} letras)`}</b></li>`).join("")}</ol>
     <p class="note">Encontradas: ${f.length} de ${ws.words.length}</p></div></div>`;
 }
@@ -2118,16 +2223,17 @@ function cvPaint() { const el = document.getElementById("exCv"); if (el && view.
 setInterval(() => { const t = document.getElementById("cvTimer"); if (t && EX.cv && EX.cv.end) { const l = cvLeft(); t.textContent = "⏱ " + tmFmt(l); if (l === 0 && !EX.cv.timeUp) { EX.cv.timeUp = true; cvPaint(); } } }, 1000);
 
 function examPanel(m) {
-  if (EX.m !== m) Object.assign(EX, { m, ans: {}, rans: {}, found: [], wsSel: null, wr: { text: "" }, cv: {}, done: false, score: 0, started: false, parts: null });
+  if (EX.m !== m) Object.assign(EX, { m, ans: {}, rans: {}, vans: {}, found: [], wsSel: null, wr: { text: "" }, cv: {}, done: false, score: 0, started: false, parts: null });
   const P = EX.parts = exParts(m), pl = P.pl, e = exOf(m), W = exWr(m);
   const head = e ? `<p class="ex-status ${passed(m) ? "ok" : ""}">Tu mejor nota: ${e.best}/20 ${passed(m) ? "· Aprobado ✓" : "· Necesitas más de 16 para avanzar"}</p>` : "";
   if (!EX.started && !EX.done) return head + `<div class="card ex-intro"><span class="eyebrow">Examen final · ${MN(m)}</span><h3>Antes de empezar</h3>
     <ul class="lt-rules">
       <li><b>Parte 1 · Gramática y vocabulario:</b> ${pl.mc} preguntas (${pl.mc} pts).</li>
       <li><b>Parte 2 · Lectura:</b> un texto y ${pl.rd} preguntas (${pl.rd} pts).</li>
-      <li><b>Parte 3 · Pupiletras:</b> encuentra ${pl.ws} palabras del vocabulario (${pl.wsPts} pts).</li>
-      <li><b>Parte 4 · Redacción:</b> «${esc(W.t)}», mínimo ${W.min} palabras (3 pts).</li>
-      ${pl.cv ? `<li><b>Parte 5 · Conversación con el tutor IA:</b> 5 minutos sobre «${esc(exCv(m).t)}» (4 pts).</li>` : ""}
+      ${P.vd ? `<li><b>Parte 3 · Video:</b> mira un video animado con subtítulos en inglés y responde ${pl.vd} preguntas (${pl.vd} pts).</li>` : ""}
+      <li><b>Parte ${P.vd ? 4 : 3} · Pupiletras:</b> encuentra ${pl.ws} palabras del vocabulario (${pl.wsPts} pts).</li>
+      <li><b>Parte ${P.vd ? 5 : 4} · Redacción:</b> «${esc(W.t)}», mínimo ${W.min} palabras (3 pts).</li>
+      ${pl.cv ? `<li><b>Parte ${P.vd ? 6 : 5} · Conversación con el tutor IA:</b> 5 minutos sobre «${esc(exCv(m).t)}» (4 pts).</li>` : ""}
       <li>Necesitas <b>más de 16 de 20</b> para desbloquear el siguiente módulo. Puedes repetirlo y se guarda tu mejor nota.</li></ul>
     <button class="btn primary" data-act="ex-start">Empezar examen</button></div>`;
   if (EX.done) return head + exResultHtml(m);
@@ -2138,13 +2244,20 @@ function examPanel(m) {
     <h3 class="sub-h" style="margin-top:2rem">Parte 2 · Lectura <small>(${pl.rd} pts)</small></h3>
     <details class="card reading" open><summary><b>${esc(DATA[m].read.t)}</b></summary><p class="text">${esc(DATA[m].read.en)}</p></details>
     <div class="grid one">${P.rd.map((q, i) => exRQ(q, i)).join("")}</div>
-    <h3 class="sub-h" style="margin-top:2rem">Parte 3 · Pupiletras <small>(${pl.wsPts} pts)</small></h3>
+    ${P.vd ? `<h3 class="sub-h" style="margin-top:2rem">Parte 3 · Video <small>(${pl.vd} pts)</small></h3>
+    ${exVideoHtml(P.vd)}
+    <div class="grid one">${P.vd.qs.map((q, i) => exVQ(q, i)).join("")}</div>` : ""}
+    <h3 class="sub-h" style="margin-top:2rem">Parte ${P.vd ? 4 : 3} · Pupiletras <small>(${pl.wsPts} pts)</small></h3>
     <div class="card" id="exWs">${wsHtml(P)}</div>
-    <h3 class="sub-h" style="margin-top:2rem">Parte 4 · Redacción <small>(3 pts)</small></h3>
+    <h3 class="sub-h" style="margin-top:2rem">Parte ${P.vd ? 5 : 4} · Redacción <small>(3 pts)</small></h3>
     <div class="card ex-wr"><b>${esc(W.t)}</b><p>${esc(W.p)}</p><p class="note">Mínimo ${W.min} palabras. ${ACC.token ? "La IA corregirá tu texto." : "Se revisa automáticamente (inicia sesión para que lo corrija la IA)."}</p>
       <textarea id="exWrText" rows="7" maxlength="2000" placeholder="Write your text here…">${esc(EX.wr.text || "")}</textarea><p class="note" id="exWrCount">${(EX.wr.text || "").trim().split(/\s+/).filter(Boolean).length} palabras</p></div>
-    ${pl.cv ? `<h3 class="sub-h" style="margin-top:2rem">Parte 5 · Conversación con el tutor IA <small>(4 pts)</small></h3><div class="card" id="exCv">${cvHtml(m)}</div>` : ""}
-    <div class="card ex-submit"><span id="exCount">Gramática ${nMc}/${pl.mc} · Lectura ${nRd}/${pl.rd}</span><button class="btn primary" data-act="ex-submit">${EX.grading ? "Corrigiendo…" : "Entregar examen"}</button></div>`;
+    ${pl.cv ? `<h3 class="sub-h" style="margin-top:2rem">Parte ${P.vd ? 6 : 5} · Conversación con el tutor IA <small>(4 pts)</small></h3><div class="card" id="exCv">${cvHtml(m)}</div>` : ""}
+    <div class="card ex-submit"><span id="exCount">${exCountTxt(P)}</span><button class="btn primary" data-act="ex-submit">${EX.grading ? "Corrigiendo…" : "Entregar examen"}</button></div>`;
+}
+function exCountTxt(P) {
+  const n = (arr, st) => arr.filter((_, i) => (st || {})[i] != null).length;
+  return `Gramática ${n(P.mc, EX.ans)}/${P.pl.mc} · Lectura ${n(P.rd, EX.rans)}/${P.pl.rd}` + (P.vd ? ` · Video ${n(P.vd.qs, EX.vans)}/${P.pl.vd}` : "");
 }
 function exQ(q, i) {
   const ch = EX.ans[i];
@@ -2171,7 +2284,7 @@ function exResultHtml(m) {
   return `<div class="card ex-result ${ok ? "pass" : "fail"}">
       <span class="eyebrow">Resultado del examen · ${MN(m)}</span>
       <div class="ex-score">${EX.score}<small>/20</small></div>
-      <ul class="ex-break">${row("Gramática y vocabulario", R.mc, P.pl.mc)}${row("Lectura", R.rd, P.pl.rd)}${row("Pupiletras", R.ws, P.pl.wsPts)}${row("Redacción", R.wr, 3)}${P.pl.cv ? row("Conversación", R.cv, 4) : ""}</ul>
+      <ul class="ex-break">${row("Gramática y vocabulario", R.mc, P.pl.mc)}${row("Lectura", R.rd, P.pl.rd)}${P.vd ? row("Video", R.vd || 0, P.pl.vd) : ""}${row("Pupiletras", R.ws, P.pl.wsPts)}${row("Redacción", R.wr, 3)}${P.pl.cv ? row("Conversación", R.cv, 4) : ""}</ul>
       <p class="verdict ${ok ? "ok" : "no"}">${ok ? (m < LAST ? `¡Aprobaste! Desbloqueaste ${MN(m + 1)}.${stageOf(m + 1) !== stageOf(m) ? " ¡Subiste al nivel " + STAGES[stageOf(m + 1)].n + "!" : ""}` : "¡Aprobaste el último examen! Terminaste el nivel Avanzado.") : "Todavía no. Necesitas más de 16 (17 o más). Revisa tus errores y vuelve a intentarlo."}</p>
       <div class="row">${ok && m < LAST ? `<a class="btn primary" href="#modulo-${m + 2}">Ir a ${MN(m + 1)} →</a>` : ""}<button class="btn ${ok ? "" : "primary"}" data-act="ex-retry">Volver a dar el examen</button></div>
     </div>
@@ -2181,7 +2294,9 @@ function exResultHtml(m) {
     <h3 class="sub-h" style="margin-top:2rem">Revisa la gramática</h3>
     <div class="grid one">${P.mc.map((q, i) => exReview(q, i, EX.ans[i])).join("")}</div>
     <h3 class="sub-h" style="margin-top:2rem">Revisa la lectura</h3>
-    <div class="grid one">${P.rd.map((q, i) => exReview(q, i, EX.rans[i])).join("")}</div>`;
+    <div class="grid one">${P.rd.map((q, i) => exReview(q, i, EX.rans[i])).join("")}</div>
+    ${P.vd ? `<h3 class="sub-h" style="margin-top:2rem">Revisa el video</h3>
+    <div class="grid one">${P.vd.qs.map((q, i) => exReview(q, i, (EX.vans || {})[i])).join("")}</div>` : ""}`;
 }
 async function exGradeWriting(m) {
   const text = (EX.wr.text || "").trim(), W = exWr(m), h = wrHeuristic(m, text);
@@ -2204,7 +2319,13 @@ document.addEventListener("click", async e => {
   const m = view.m, a = b.dataset.act;
   if (!unlocked(m)) return;
   const P = EX.parts;
-  const updCount = () => { const c = document.getElementById("exCount"); if (c) c.textContent = `Gramática ${P.mc.filter((_, i) => EX.ans[i] != null).length}/${P.pl.mc} · Lectura ${P.rd.filter((_, i) => EX.rans[i] != null).length}/${P.pl.rd}`; };
+  const updCount = () => { const c = document.getElementById("exCount"); if (c) c.textContent = exCountTxt(P); };
+  if (a === "ex-vpick") {
+    const i = +b.dataset.i; EX.vans = EX.vans || {}; EX.vans[i] = +b.dataset.o;
+    const card = document.getElementById("exv-" + i);
+    if (card) { const t = document.createElement("div"); t.innerHTML = exVQ(P.vd.qs[i], i); card.replaceWith(t.firstElementChild); }
+    updCount(); return;
+  }
   if (a === "ex-start") { EX.started = true; renderPanel(); document.getElementById("tabs").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (a === "ex-pick" || a === "ex-rpick") {
     const i = +b.dataset.i, store = a === "ex-pick" ? EX.ans : EX.rans; store[i] = +b.dataset.o;
@@ -2245,7 +2366,8 @@ document.addEventListener("click", async e => {
     Object.assign(EX.cv, { score: sc, why, busy: false }); cvPaint(); return;
   }
   if (a === "ex-submit") {
-    const missing = P.mc.length - P.mc.filter((_, i) => EX.ans[i] != null).length + P.rd.length - P.rd.filter((_, i) => EX.rans[i] != null).length;
+    const vq = P.vd ? P.vd.qs : [], vans = EX.vans || {};
+    const missing = P.mc.length - P.mc.filter((_, i) => EX.ans[i] != null).length + P.rd.length - P.rd.filter((_, i) => EX.rans[i] != null).length + vq.length - vq.filter((_, i) => vans[i] != null).length;
     if (missing && !confirm(`Te faltan ${missing} preguntas por responder. ¿Entregar de todas formas?`)) return;
     if (P.pl.cv && EX.cv.score == null && !confirm("Todavía no terminas la conversación (vale 4 puntos). ¿Entregar de todas formas?")) return;
     EX.grading = true; b.textContent = "Corrigiendo…"; b.disabled = true;
@@ -2253,8 +2375,9 @@ document.addEventListener("click", async e => {
     const mc = P.mc.reduce((t, q, i) => t + (EX.ans[i] === q.a ? 1 : 0), 0), rd = P.rd.reduce((t, q, i) => t + (EX.rans[i] === q.a ? 1 : 0), 0);
     const ws = P.ws.words.length ? Math.round(EX.found.length / P.ws.words.length * P.pl.wsPts * 2) / 2 : P.pl.wsPts;
     const cv = P.pl.cv ? (EX.cv.score || 0) : 0, wr = EX.wr.score || 0;
-    const score = Math.round(mc + rd + ws + wr + cv);
-    EX.res = { mc, rd, ws, wr, cv }; EX.score = score; EX.done = true; EX.grading = false;
+    const vd = vq.reduce((t, q, i) => t + (vans[i] === q.a ? 1 : 0), 0);
+    const score = Math.round(mc + rd + vd + ws + wr + cv);
+    EX.res = { mc, rd, vd, ws, wr, cv }; EX.score = score; EX.done = true; EX.grading = false;
     S.ex = S.ex || {}; const prev = S.ex[m];
     S.ex[m] = { best: Math.max(prev ? prev.best : 0, score), last: score, date: Date.now(), tries: (prev && prev.tries || 0) + 1 };
     save(); renderTabs(); renderPanel(); renderProgram();
@@ -2631,10 +2754,34 @@ function misLoad() {
 }
 function misOrder(m, i, n) { const r = seeded(m * 97 + i * 13 + 5); const a = Array.from({ length: n }, (_, k) => k); for (let k = n - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 function misNext(P, from) { let i = from; while (i < P.length && Array.isArray(P[i])) i++; return i; }
-function misBubble(who, en, es, me) {
-  const h = me ? ["🧑", "#0f766e"] : (HEROES[who] || ["💬", "#475569"]);
-  return `<div class="cm-row ${me ? "me" : ""}"><span class="cm-av" style="background:${h[1]}" aria-hidden="true">${h[0]}</span>
-    <div class="cm-bub"><b class="cm-who">${esc(me ? "Tú" : who)}</b><p class="en">${esc(en)} ${sayBtn(en, "", false, me ? "" : (HEROES[who] || [])[2])}</p><p class="es">${esc(es)}</p></div></div>`;
+/* Viñetas de historieta: cada frase es un cuadro con fondo de puntos, líneas de acción, un personaje
+   dibujado (dibujo propio y sencillo, no copiado de los cómics) y su globo de diálogo. */
+const CM_NOMASK = { "Nick Fury": 1, "Pepper Potts": 1, "Waiter": 1, "Shuri": 1 };
+const CM_FX = ["POW!", "WHAM!", "ZAP!", "BOOM!", "KRAK!", "WOW!"];
+function cmHash(s) { let n = 7; for (const c of s) n = (n * 31 + c.charCodeAt(0)) % 9973; return n; }
+function cmFigure(who, me) {
+  const h = me ? ["🙂", "#0f766e", "m"] : (HEROES[who] || ["💬", "#475569", "m"]), col = h[1], f = h[2] === "f", n = cmHash(who || "tu");
+  const skin = ["#f1c7a3", "#e0a87c", "#c68a5e", "#8d5a3b", "#f5d6bc"][n % 5], hair = ["#1f2937", "#7c2d12", "#a16207", "#111827", "#b45309"][(n >> 2) % 5];
+  const mask = !me && !CM_NOMASK[who];
+  return `<svg class="cm-fig" viewBox="0 0 120 130" aria-hidden="true">
+    <path d="M10 130 Q14 88 60 84 Q106 88 110 130 Z" fill="${col}" stroke="#111" stroke-width="3"/>
+    <path d="M42 86 L60 104 L78 86" fill="none" stroke="#111" stroke-width="3" opacity=".55"/>
+    <circle cx="60" cy="113" r="12" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="60" y="118" font-size="13" text-anchor="middle">${h[0]}</text>
+    <rect x="52" y="70" width="16" height="16" fill="${skin}" stroke="#111" stroke-width="3"/>
+    ${f ? `<path d="M30 52 Q28 92 44 94 L76 94 Q92 92 90 52 Z" fill="${hair}" stroke="#111" stroke-width="3"/>` : ""}
+    <ellipse cx="60" cy="48" rx="26" ry="29" fill="${skin}" stroke="#111" stroke-width="3"/>
+    ${mask ? `<path d="M34 34 Q60 24 86 34 L86 50 Q60 44 34 50 Z" fill="${col}" stroke="#111" stroke-width="2.5"/>` : `<path d="M34 40 Q36 16 60 17 Q86 16 86 40 Q74 28 60 30 Q44 28 34 40 Z" fill="${hair}" stroke="#111" stroke-width="2.5"/>`}
+    <ellipse cx="50" cy="${mask ? 42 : 45}" rx="4.5" ry="${mask ? 3 : 4}" fill="${mask ? "#fff" : "#111"}" stroke="#111" stroke-width="1.5"/>
+    <ellipse cx="70" cy="${mask ? 42 : 45}" rx="4.5" ry="${mask ? 3 : 4}" fill="${mask ? "#fff" : "#111"}" stroke="#111" stroke-width="1.5"/>
+    <path d="M50 61 Q60 ${f ? 68 : 66} 70 61" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+}
+function misBubble(who, en, es, me, k) {
+  const h = me ? ["🙂", "#0f766e"] : (HEROES[who] || ["💬", "#475569"]), n = cmHash((who || "tu") + en);
+  const fx = !me && k > 0 && n % 4 === 0 ? `<span class="cm-fx">${CM_FX[n % CM_FX.length]}</span>` : "";
+  return `<div class="cm-panel ${me ? "me" : ""}" style="--c:${h[1]}">${fx}
+    <div class="cm-balloon"><b class="cm-who">${esc(me ? "Tú" : who)}</b><p class="en">${esc(en)} ${sayBtn(en, "", false, me ? "" : (HEROES[who] || [])[2])}</p><p class="es">${esc(es)}</p></div>
+    ${cmFigure(who, me)}</div>`;
 }
 function misPanel(m) {
   if (!MIS) { misLoad(); return `<div class="card" id="misBox"><p>Cargando la misión…</p></div>`; }
@@ -2647,15 +2794,15 @@ function misPanel(m) {
     <p class="note">Lee y escucha a cada personaje. Cuando te toque hablar, elige la frase correcta en inglés. Cada error te quita una estrella.</p>
     ${best ? `<p class="cm-best">Tu mejor resultado: ${"⭐".repeat(best)}${"☆".repeat(3 - best)}</p>` : ""}
     <div class="row"><button class="btn primary" data-act="mis-start" data-m="${m}">▶ ${best ? "Jugar otra vez" : "Empezar la misión"}</button></div></div>${legal}`;
-  const P = M.p; let html = "";
+  const P = M.p; let html = `<div class="cm-cap cm-title"><b>${esc(M.t)}</b><span>${esc(M.es)}</span></div>`;
   for (let i = 0; i < Math.min(g.step, P.length); i++) {
     const x = P[i];
-    if (Array.isArray(x)) html += misBubble(x[0], x[1], x[2]);
-    else if (i < g.ans) html += misBubble("", x.o[x.a][0], x.es, true);
+    if (Array.isArray(x)) html += misBubble(x[0], x[1], x[2], false, i);
+    else if (i < g.ans) html += misBubble("", x.o[x.a][0], x.es, true, i);
     else {
       const ord = misOrder(m, i, x.o.length), wrong = g.wrong[i] || [];
-      html += `<div class="cm-choose"><span class="eyebrow">🎯 Te toca: ¿qué respondes?</span>
-        ${ord.map(k => `<button class="opt ${wrong.includes(k) ? "wrong" : ""}" data-act="mis-pick" data-m="${m}" data-i="${i}" data-o="${k}" ${wrong.includes(k) ? "disabled" : ""}><span>${esc(x.o[k][0])}</span></button>${wrong.includes(k) ? `<p class="cm-why">✗ ${esc(x.o[k][1])}</p>` : ""}`).join("")}</div>`;
+      html += `<div class="cm-choose"><div class="cm-q">${cmFigure("", true)}<span class="cm-qmark">?</span></div><div><span class="eyebrow">🎯 Te toca: ¿qué respondes?</span>
+        ${ord.map(k => `<button class="opt ${wrong.includes(k) ? "wrong" : ""}" data-act="mis-pick" data-m="${m}" data-i="${i}" data-o="${k}" ${wrong.includes(k) ? "disabled" : ""}><span>${esc(x.o[k][0])}</span></button>${wrong.includes(k) ? `<p class="cm-why">✗ ${esc(x.o[k][1])}</p>` : ""}`).join("")}</div></div>`;
     }
   }
   const total = P.filter(x => !Array.isArray(x)).length, done = g.step >= P.length && g.ans >= P.length;
@@ -4277,6 +4424,7 @@ function hubItems() {
   const kaT = KSONGS ? KSONGS.groups.reduce((n, g) => n + g.songs.length, 0) : 20;
   return [
     { href: "#repaso", ico: "🧠", t: "Mis errores", d: "Repasa las preguntas que fallaste, justo antes de olvidarlas.", done: Math.max(0, Object.keys(S.err || {}).length - rvDue().length), total: Object.keys(S.err || {}).length || 1, unit: `pendientes hoy: ${rvDue().length}`, cls: "hub-new" },
+    { href: "#latinos", ico: "🌎", t: "Inglés para latinos", d: "Sonidos difíciles, errores típicos del español y jerga peruana en inglés.", done: latDone(), total: LAT_TOTAL, unit: "retos superados", cls: "hub-new" },
     { href: "#escenas", ico: "🎬", t: "Escenas de películas y caricaturas", d: "Lee la escena y ordena lo que dijo el personaje en inglés.", done: escDone(), total: escTotal(), unit: "escenas", cls: "hub-new" },
     { href: "#tutor", ico: "💬", t: "Conversa con el tutor IA", d: "Fútbol, música, viajes o tu trabajo. Te corrige y te traduce.", done: Math.min(tu, 20), total: 20, unit: "conversaciones (meta: 20)" },
     { href: "#viajes", ico: "✈️", t: "Inglés para viajar", d: "Escucha las frases del aeropuerto, el hotel y el restaurante.", done: Math.min(Object.keys(S.vi || {}).length, viT), total: viT, unit: "frases escuchadas" },
@@ -4462,11 +4610,148 @@ document.addEventListener("click", e => {
   renderEscenas();
 });
 
+/* ---------- Inglés para latinos ----------
+   Tres retos pensados para hispanohablantes: los sonidos que el español no tiene (pares mínimos),
+   los errores que salen de traducir palabra por palabra (falsos amigos) y la jerga peruana en inglés. */
+const latEl = document.getElementById("latinos");
+const LAT_SON = [
+  ["ship", "sheep", "La «i» corta (ship) es relajada y breve; la «ii» larga (sheep) se estira con una sonrisa."],
+  ["live", "leave", "live = vivir (i corta). leave = irse (ii larga). ¡Cambia el significado!"],
+  ["sit", "seat", "sit = sentarse (i corta). seat = asiento (ii larga)."],
+  ["full", "fool", "full tiene una «u» corta y relajada; fool la estira: «fuul»."],
+  ["very", "berry", "La v inglesa se hace con los dientes de arriba sobre el labio de abajo. La b junta los dos labios."],
+  ["vote", "boat", "vote: dientes sobre el labio (v). boat: labios juntos (b)."],
+  ["think", "sink", "th: saca un poquito la lengua entre los dientes y sopla. La s no saca la lengua."],
+  ["three", "tree", "three empieza con la lengua entre los dientes (th); tree con la lengua detrás de los dientes (t)."],
+  ["thank", "tank", "thank (gracias) lleva th; tank (tanque) lleva t."],
+  ["cat", "cut", "cat: abre la boca como para decir «a» y «e» a la vez. cut: una «a» corta y cerrada."],
+  ["man", "men", "man se abre más (casi «mæn»); men es una «e» normal."],
+  ["hat", "hot", "hat: «a» abierta con sonrisa. hot: «a» redonda y profunda en inglés americano."],
+  ["chair", "share", "ch = «ch» española (chair). sh = como pedir silencio: «shhh» (share)."],
+  ["watch", "wash", "watch termina en «ch»; wash termina en «sh» (shhh)."],
+  ["yellow", "jello", "yellow empieza suave como «ie»; jello con «dy», más fuerte."],
+  ["pool", "pull", "pool se estira («puul»); pull es corta («pul»)."]
+];
+const LAT_ERR = [
+  ["Tengo 25 años.", "I am 25 years old.", "I have 25 years.", "La edad se dice con to be: I am … years old."],
+  ["Mi hermana está embarazada.", "My sister is pregnant.", "My sister is embarrassed.", "Falso amigo: embarrassed = avergonzada. Embarazada = pregnant."],
+  ["Actualmente vivo en Lima.", "Currently, I live in Lima.", "Actually, I live in Lima.", "Falso amigo: actually = en realidad. Actualmente = currently / nowadays."],
+  ["Estoy de acuerdo.", "I agree.", "I am agree.", "Agree ya es un verbo: I agree (sin am)."],
+  ["Es importante.", "It is important.", "Is important.", "En inglés el sujeto es obligatorio: it is."],
+  ["La gente es amable.", "People are nice.", "The people is nice.", "People es plural (are) y en frases generales no lleva the."],
+  ["Mi carpeta está en la mesa.", "My folder is on the table.", "My carpet is on the table.", "Falso amigo: carpet = alfombra. Carpeta = folder."],
+  ["Él tiene miedo.", "He is afraid.", "He has fear.", "Miedo, hambre, frío y sed van con to be: afraid, hungry, cold, thirsty."],
+  ["Ella no tiene hambre.", "She isn't hungry.", "She doesn't have hunger.", "Tener hambre = to be hungry."],
+  ["Llegué a Lima ayer.", "I arrived in Lima yesterday.", "I arrived to Lima yesterday.", "Arrive in (ciudad o país) / arrive at (lugar concreto). Nunca arrive to."],
+  ["Depende de ti.", "It depends on you.", "It depends of you.", "Depend lleva on, no of."],
+  ["Fui a la librería a comprar un libro.", "I went to the bookstore to buy a book.", "I went to the library to buy a book.", "Falso amigo: library = biblioteca. Librería = bookstore."],
+  ["Explícame.", "Explain it to me.", "Explain me.", "Explain + algo + to me. «Explain me» es un error muy típico."],
+  ["Tengo una casa grande.", "I have a big house.", "I have a house big.", "El adjetivo va antes del sustantivo: a big house."],
+  ["Él trabaja en un banco.", "He works at a bank.", "He work at a bank.", "Con he/she/it el verbo lleva -s: he works."],
+  ["Mis padres son de Cusco.", "My parents are from Cusco.", "My fathers are from Cusco.", "Padres (papá y mamá) = parents. Fathers = varios papás."],
+  ["Ella es muy sensible.", "She is very sensitive.", "She is very sensible.", "Falso amigo: sensible = sensato. Sensible (que se emociona) = sensitive."],
+  ["Me gusta la música.", "I like music.", "I like the music.", "Cuando hablas en general, sin the: I like music, I love dogs."],
+  ["¿Cuántos años tienes?", "How old are you?", "How many years do you have?", "La edad se pregunta con How old are you?"],
+  ["Hice mi tarea.", "I did my homework.", "I made my homework.", "Homework va con do, no con make."],
+  ["Asistí a la reunión.", "I attended the meeting.", "I assisted the meeting.", "Falso amigo: assist = ayudar. Asistir a = attend."],
+  ["Ayer me quedé en casa.", "Yesterday I stayed at home.", "Yesterday I stood at home.", "Quedarse = stay. Stand/stood = estar de pie."]
+];
+const LAT_JER = [
+  ["¿Qué fue, causa?", "What's up, dude?", "What's up, dude? Long time no see!", "Saludo informal entre amigos."],
+  ["Mi pata / mi causa", "my buddy / my bro", "Carlos is my buddy from school.", "En Inglaterra dicen mate."],
+  ["¡Qué bacán! / ¡Chévere!", "That's awesome! / That's cool!", "Your new phone is awesome!", "Cool y awesome son lo más usado."],
+  ["Chamba", "job / gig", "I got a new job! I start on Monday.", "Gig = trabajito por un día (por ejemplo, tocar en un concierto)."],
+  ["Mi jato", "my place", "Let's hang out at my place tonight.", "«Let's hang out» = vamos a juntarnos."],
+  ["Jama", "food / grub", "I'm starving. Let's get some grub.", "Grub es muy informal."],
+  ["Al toque", "right away / in a sec", "Wait for me, I'll be there in a sec.", "In a sec = en un segundo."],
+  ["Estoy misio", "I'm broke", "I can't go out this weekend, I'm broke.", "Broke = sin plata."],
+  ["¡Qué roche!", "How embarrassing! / So cringe!", "I fell in front of everyone. How embarrassing!", "Cringe lo usan mucho los jóvenes."],
+  ["¡Qué palta!", "That's awkward.", "I called her by the wrong name. That was awkward.", "Awkward = incómodo, que da palta."],
+  ["Me palteé", "I freaked out", "I freaked out during the job interview.", "Freak out = ponerse nervioso o asustarse."],
+  ["¡Qué piña!", "Tough luck! / Bad luck!", "You missed the bus by one minute? Tough luck!", "También: That sucks! (más informal)."],
+  ["Chibolo", "kid", "When I was a kid, I played soccer every day.", "Kid = niño, de manera informal."],
+  ["Tranqui", "chill / take it easy", "Take it easy, everything is fine.", "Chill también es «relajado»: He's very chill."],
+  ["Ya fue", "forget it / whatever", "Forget it, it's not a big deal.", "Not a big deal = no es para tanto."],
+  ["Hacer chancha", "chip in", "Let's all chip in for the pizza.", "Chip in = poner cada uno un poco de plata."],
+  ["Me tiró arroz", "she blew me off", "She blew me off again. She didn't come.", "Blow off = dejar plantado."],
+  ["Un tono", "a party", "There's a party at Ana's place tonight.", "Party es fiesta en general."],
+  ["Florear", "to sweet-talk", "Stop sweet-talking me! I know what you want.", "Sweet-talk = hablar bonito para convencer."],
+  ["Pituco", "posh / fancy", "We had dinner at a fancy restaurant.", "Posh se usa más en Inglaterra."],
+  ["Hablar huevadas", "to talk nonsense / to goof around", "We were just goofing around, don't worry.", "Goof around = hacer el tonto, vacilar."],
+  ["Está buenazo", "It's so good! / It's amazing!", "This ceviche is amazing!", "Amazing sirve para comida, lugares y personas."]
+];
+const LAT_TOTAL = LAT_SON.length + LAT_ERR.length + LAT_JER.length;
+const LTN = { tab: "son", q: null, n: 0, ok: 0, done: false, pick: null };
+function latS() { S.lat = S.lat || { son: {}, err: {}, jer: {} }; return S.lat; }
+function latDone() { const L = S.lat || {}; return Object.keys(L.son || {}).length + Object.keys(L.err || {}).length + Object.keys(L.jer || {}).length; }
+function latNewQ() {
+  const pool = LTN.tab === "son" ? LAT_SON : LAT_ERR, i = Math.floor(Math.random() * pool.length);
+  LTN.q = { i, k: Math.random() < 0.5 ? 0 : 1, flip: Math.random() < 0.5 }; LTN.pick = null;
+  if (LTN.tab === "son") setTimeout(() => say(LAT_SON[i][LTN.q.k], true), 250);
+}
+function renderLatinos() {
+  if (!latEl) return;
+  const L = latS(), tabs = [["son", "🗣️ Sonidos difíciles", LAT_SON.length, Object.keys(L.son).length], ["err", "⚠️ Errores típicos", LAT_ERR.length, Object.keys(L.err).length], ["jer", "🇵🇪 Jerga peruana en inglés", LAT_JER.length, Object.keys(L.jer).length]];
+  let body = "";
+  if (LTN.tab === "jer") {
+    body = `<p class="goal">¿Cómo dirías en inglés lo que dices con tus patas? Toca ▶ para escuchar cada frase. Así hablan los nativos en la calle, no en los libros.</p>
+      <div class="lat-jer">${LAT_JER.map((j, i) => `<article class="card lat-card ${L.jer[i] ? "heard" : ""}"><span class="eyebrow">🇵🇪 ${esc(j[0])}</span><b class="lat-en">${esc(j[1])}</b>
+        <p class="lat-ex">${esc(j[2])} <button class="btn small" data-lat="jer" data-i="${i}">▶ Escuchar</button></p><p class="note">${esc(j[3])}</p></article>`).join("")}</div>
+      <p class="note">¿Te gusta el humor peruano? Busca <a href="${ytLink("Hablando Huevadas")}" target="_blank" rel="noopener">Hablando Huevadas en YouTube ↗</a> y practica: cada vez que escuches una jerga de esta lista, dila en inglés en voz alta.</p>`;
+  } else if (LTN.done) {
+    body = `<div class="card lat-end"><div class="cm-stars">${LTN.ok >= 9 ? "🏆" : LTN.ok >= 7 ? "🎉" : "💪"}</div><h3>${LTN.ok} de 10 correctas</h3>
+      <p>${LTN.ok >= 9 ? "¡Excelente! Tu oído ya distingue estos sonidos." : LTN.ok >= 7 ? "¡Muy bien! Repite una vez más para afinar el oído." : "Estos sonidos no existen en español, por eso cuestan. Repite y mejorarás rápido."}</p>
+      <button class="btn primary" data-lat="again">🔁 Otra ronda</button></div>`;
+  } else {
+    if (!LTN.q) latNewQ();
+    const q = LTN.q, son = LTN.tab === "son", it = son ? LAT_SON[q.i] : LAT_ERR[q.i];
+    const opts = son ? [it[0], it[1]] : (q.flip ? [it[2], it[1]] : [it[1], it[2]]), right = son ? it[q.k] : it[1];
+    const answered = LTN.pick != null;
+    body = `<p class="goal">${son ? "Escucha la palabra y elige cuál dijo tu tutor. Estos sonidos no existen en español: ¡entrena tu oído!" : "Elige cómo se dice bien en inglés. Son los errores que cometemos al traducir palabra por palabra."}</p>
+      <article class="card lat-q"><span class="eyebrow">Pregunta ${LTN.n + 1} de 10 · ${LTN.ok} correctas</span>
+        ${son ? `<div class="row"><button class="btn primary" data-lat="hear">🔊 Escuchar otra vez</button><button class="btn small" data-lat="slow">🐢 Más despacio</button></div>` : `<p class="q-text">Quieres decir: <b>«${esc(it[0])}»</b></p>`}
+        <div class="opts stack">${opts.map(o => `<button class="opt ${answered && o === right ? "right" : ""} ${answered && o === LTN.pick && o !== right ? "wrong" : ""}" data-lat="pick" data-o="${esc(o)}" ${answered ? "disabled" : ""}><span>${esc(o)}</span></button>`).join("")}</div>
+        ${answered ? `<p class="verdict ${LTN.pick === right ? "ok" : "no"}">${LTN.pick === right ? "¡Correcto!" : `Era: <b>${esc(right)}</b>`}</p>
+          <p class="rule"><strong>${son ? "Truco" : "Por qué"}:</strong> ${esc(it[son ? 2 : 3])}</p>
+          <div class="row">${son ? `<button class="btn small" data-lat="pair" data-a="${esc(it[0])}" data-b="${esc(it[1])}">🔊 Escuchar las dos</button>` : `<button class="btn small" data-lat="say" data-t="${esc(it[1])}">🔊 Escuchar la correcta</button>`}<button class="btn primary" data-lat="next">${LTN.n >= 9 ? "Ver resultado" : "Siguiente →"}</button></div>` : ""}
+      </article>`;
+  }
+  latEl.innerHTML = `<div class="mhead"><div class="inner">
+      <nav class="crumbs"><a href="#practicar">Practicar</a> / Inglés para latinos</nav>
+      <h1>🌎 Inglés para latinos</h1>
+      <p class="goal">Lo que más nos cuesta a los hispanohablantes, practicado a nuestra manera.</p>
+    </div></div>
+    <div class="inner tutor-body">
+      <div class="lat-tabs">${tabs.map(t => `<button class="chip ${LTN.tab === t[0] ? "on" : ""}" data-lat="tab" data-t="${t[0]}">${t[1]} <small>${t[3]}/${t[2]}</small></button>`).join("")}</div>
+      ${body}
+    </div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-lat]"); if (!b) return;
+  const a = b.dataset.lat, L = latS();
+  if (a === "tab") { Object.assign(LTN, { tab: b.dataset.t, q: null, n: 0, ok: 0, done: false, pick: null }); }
+  else if (a === "again") { Object.assign(LTN, { q: null, n: 0, ok: 0, done: false, pick: null }); }
+  else if (a === "hear" || a === "slow") { say(LAT_SON[LTN.q.i][LTN.q.k], a === "slow"); return; }
+  else if (a === "say") { say(b.dataset.t); return; }
+  else if (a === "pair") { say(b.dataset.a + ". " + b.dataset.b + ".", true); return; }
+  else if (a === "jer") { const j = LAT_JER[+b.dataset.i]; say(j[2]); if (!L.jer[b.dataset.i]) { L.jer[b.dataset.i] = 1; save(); b.closest(".lat-card").classList.add("heard"); } return; }
+  else if (a === "pick") {
+    if (LTN.pick != null) return;
+    const son = LTN.tab === "son", it = son ? LAT_SON[LTN.q.i] : LAT_ERR[LTN.q.i], right = son ? it[LTN.q.k] : it[1];
+    LTN.pick = b.dataset.o;
+    if (LTN.pick === right) { LTN.ok++; (son ? L.son : L.err)[LTN.q.i] = 1; save(); }
+    if (!son) say(it[1]);
+    markActive();
+  }
+  else if (a === "next") { LTN.n++; if (LTN.n >= 10) LTN.done = true; else latNewQ(); }
+  renderLatinos();
+});
+
 /* ---------- Rutas ---------- */
 const landEl = document.getElementById("landing");
 const profEl = document.getElementById("perfil");
 const viEl = document.getElementById("viajes");
-const VIEWS = { progreso: prgEl, repaso: rvEl, landing: landEl, module: modEl, tutor: tutorEl, karaoke: kaEl, perfil: profEl, nivel: lvEl, viajes: viEl, admin: adEl, practicar: pcEl, escenas: scEl };
+const VIEWS = { progreso: prgEl, repaso: rvEl, landing: landEl, module: modEl, tutor: tutorEl, karaoke: kaEl, perfil: profEl, nivel: lvEl, viajes: viEl, admin: adEl, practicar: pcEl, escenas: scEl, latinos: latEl };
 function showView(name) {
   Object.entries(VIEWS).forEach(([k, el]) => { el.hidden = k !== name; });
   document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.v.split(" ").includes(name)));
@@ -4488,6 +4773,7 @@ function route() {
   else if (h === "#viajes") { view.m = null; showView("viajes"); renderViajes(); window.scrollTo(0, 0); }
   else if (h === "#practicar" || h === "#premium") { view.m = null; showView("practicar"); renderPracticar(); window.scrollTo(0, 0); }
   else if (h === "#escenas") { view.m = null; showView("escenas"); renderEscenas(); window.scrollTo(0, 0); }
+  else if (h === "#latinos") { view.m = null; showView("latinos"); renderLatinos(); window.scrollTo(0, 0); }
   else if (h === "#admin") { view.m = null; showView("admin"); if (AD.key && !AD.users) adminLoad(); else renderAdmin(); window.scrollTo(0, 0); }
   else if (h === "#progreso") { view.m = null; showView("progreso"); renderProgreso(); window.scrollTo(0, 0); }
   else if (h === "#repaso") { view.m = null; showView("repaso"); renderRepaso(); window.scrollTo(0, 0); }
