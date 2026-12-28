@@ -1,6 +1,6 @@
 // Service worker de Pasaporte English: guarda la app para que funcione sin conexión.
 // Cambia CACHE (por ejemplo a "pasaporte-v5") cada vez que publiques cambios.
-const CACHE = "pasaporte-v30";
+const CACHE = "pasaporte-v31";
 const ASSETS = [
   "./",
   "index.html",

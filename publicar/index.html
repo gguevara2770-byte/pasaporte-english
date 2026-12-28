@@ -1294,31 +1294,44 @@ function lessonCard(m, j) {
   </details>`;
 }
 /* ---------- Música de fondo ----------
-   Música ambiental suave generada en el navegador (sin archivos ni derechos de autor):
-   acordes lentos, un bajo tranquilo y notas de campanita al azar. Empieza al primer toque
-   en la página (los navegadores no dejan sonar audio antes) y se puede apagar con el botón 🎵.
+   Música generada en el navegador (sin archivos ni derechos de autor). Dos estilos:
+   «alegre» (pop acústico con ritmo suave, melodía pegajosa y acordes de guitarra) y
+   «tranquila» (ambiental lenta). El botón 🎵 cambia entre alegre → tranquila → apagada.
+   Empieza al primer toque en la página (los navegadores no dejan sonar audio antes).
    Baja sola cuando suena una frase, grabas tu voz o escuchas tu grabación, y se calla en
    Karaoke y Escenas (que tienen su propio video). */
 const BGM = (() => {
   const KEY = "pe_bgm";
-  const CHORDS = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]]; // Fmaj7 · Em7 · Dm7 · Cmaj7
+  const ORDER = ["alegre", "tranquila", "off"];
+  const LABEL = { alegre: "Música: alegre", tranquila: "Música: tranquila", off: "Música: no" };
+  // Tranquila: Fmaj7 · Em7 · Dm7 · Cmaj7, acordes largos y campanitas.
+  const CALM = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]];
   const BELLS = [72, 74, 76, 79, 81, 84];
-  const VOL = 0.55, CH_LEN = 8;
-  let ctx = null, master = null, out = null, delay = null, on = false, timer = null, nextT = 0, ci = 0, nextBell = 0, ducked = false;
+  // Alegre: C · G · Am · F (la progresión del pop), 108 pulsos por minuto, en corcheas.
+  const HAPPY = [[60, 64, 67, 72], [59, 62, 67, 71], [60, 64, 69, 72], [60, 65, 69, 72]];
+  const ROOTS = [48, 43, 45, 41];
+  const STRUM = [0, 2, 1, 2, 3, 2, 1, 2];
+  const MEL_A = [[76, null, 79, null, 81, 79, 76, null], [74, null, 79, null, 77, 76, 74, null], [72, null, 76, null, 79, 76, 72, 74], [77, null, 76, null, 74, null, 72, null]];
+  const MEL_B = [[79, 79, 81, 79, 76, null, 72, null], [74, 76, 74, 71, 67, null, null, null], [76, 76, 79, 76, 72, null, 69, null], [72, 74, 76, null, 74, null, 72, null]];
+  const BPM = 108, STEP = 60 / BPM / 2;
+  let ctx = null, master = null, out = null, delay = null, lp = null, noise = null, timer = null;
+  let style = "off", nextT = 0, step = 0, ci = 0, nextBell = 0, ducked = false;
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
   const btn = () => document.getElementById("bgmFab");
-  function wanted() { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } }
-  function paint() { const b = btn(); if (!b) return; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); document.getElementById("bgmFabT").textContent = on ? "Música: sí" : "Música: no"; b.title = on ? "Apagar la música de fondo" : "Encender la música de fondo"; }
+  function saved() { let v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v === "on" || !v ? "alegre" : ORDER.includes(v) ? v : "alegre"; }
+  function paint(s) { const b = btn(); if (!b) return; s = s || style; b.classList.toggle("on", s !== "off"); b.setAttribute("aria-pressed", s !== "off" ? "true" : "false"); document.getElementById("bgmFabT").textContent = LABEL[s]; b.title = "Cambiar la música: alegre → tranquila → apagada"; }
   function setup() {
     if (ctx) return true;
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; }
     out = ctx.createGain(); out.gain.value = 0;
-    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; lp.Q.value = 0.3;
+    lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; lp.Q.value = 0.3;
     master = ctx.createGain(); master.gain.value = 1;
     delay = ctx.createDelay(2); delay.delayTime.value = 0.42;
-    const fb = ctx.createGain(); fb.gain.value = 0.35; const wet = ctx.createGain(); wet.gain.value = 0.35;
+    const fb = ctx.createGain(); fb.gain.value = 0.3; const wet = ctx.createGain(); wet.gain.value = 0.3;
     delay.connect(fb).connect(delay); delay.connect(wet).connect(master);
     master.connect(lp).connect(out).connect(ctx.destination);
+    const len = Math.floor(ctx.sampleRate * 0.2); noise = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     return true;
   }
   function tone(freq, t, dur, vol, type, att, toDelay) {
@@ -1328,48 +1341,87 @@ const BGM = (() => {
     o.connect(g); g.connect(master); if (toDelay) g.connect(delay);
     o.start(t); o.stop(t + dur + 0.05);
   }
-  function chord(t) {
-    const c = CHORDS[ci++ % CHORDS.length];
-    c.forEach(n => { tone(hz(n), t, CH_LEN + 2.5, 0.018, "triangle", 2.2); tone(hz(n) * 1.003, t, CH_LEN + 2.5, 0.012, "sine", 2.6); });
-    tone(hz(c[0] - 12), t, CH_LEN + 1, 0.05, "sine", 1.2);
+  function kick(t) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.14);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(g).connect(master); o.start(t); o.stop(t + 0.25);
+  }
+  function shaker(t, vol) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; f.type = "highpass"; f.frequency.value = 6500;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + 0.08);
+  }
+  function clap(t) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = 0.8;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + 0.15);
+  }
+  function happyStep(t) {
+    const bar = Math.floor(step / 8) % 4, s = step % 8, cyc = Math.floor(step / 32) % 4, c = HAPPY[bar];
+    // Guitarra: arpegio en corcheas, con un acorde completo al inicio de cada compás.
+    if (s === 0) c.forEach(n => tone(hz(n), t + Math.random() * 0.02, 1.2, 0.022, "triangle", 0.01));
+    else tone(hz(c[STRUM[s]]), t, 0.45, 0.04, "triangle", 0.005);
+    // Bajo saltarín.
+    if (s === 0 || s === 3 || s === 4 || s === 6) tone(hz(ROOTS[bar] + (s === 6 ? 7 : 0)), t, 0.35, 0.09, "sine", 0.01);
+    // Ritmo: bombo en 1 y 3, palmas en 2 y 4, shaker en cada corchea.
+    if (s === 0 || s === 4) kick(t);
+    if (cyc > 0 && (s === 2 || s === 6)) clap(t);
+    shaker(t, s % 2 ? 0.018 : 0.01);
+    // Melodía: entra a partir de la segunda vuelta y alterna dos frases; descansa en la cuarta.
+    if (cyc === 1 || cyc === 2) { const n = (cyc === 1 ? MEL_A : MEL_B)[bar][s]; if (n) { tone(hz(n), t, 0.38, 0.045, "triangle", 0.008, true); tone(hz(n) * 2, t, 0.2, 0.008, "sine", 0.005); } }
+  }
+  function calmChord(t) {
+    const c = CALM[ci++ % CALM.length];
+    c.forEach(n => { tone(hz(n), t, 10.5, 0.018, "triangle", 2.2); tone(hz(n) * 1.003, t, 10.5, 0.012, "sine", 2.6); });
+    tone(hz(c[0] - 12), t, 9, 0.05, "sine", 1.2);
   }
   function tick() {
-    if (!ctx || !on) return;
+    if (!ctx || style === "off") return;
     const now = ctx.currentTime;
     if (nextT < now) nextT = now + 0.1;
-    while (nextT < now + 2) { chord(nextT); nextT += CH_LEN; }
-    if (now >= nextBell) { const n = BELLS[Math.floor(Math.random() * BELLS.length)]; tone(hz(n), now + 0.05, 3, 0.03, "sine", 0.01, true); nextBell = now + 1.4 + Math.random() * 2.6; }
-    // Bajar el volumen mientras suenan frases, grabas o escuchas tu grabación; silencio en Karaoke y Escenas.
+    if (style === "alegre") { while (nextT < now + 0.6) { happyStep(nextT); nextT += STEP; step++; } }
+    else {
+      while (nextT < now + 2) { calmChord(nextT); nextT += 8; }
+      if (now >= nextBell) { const n = BELLS[Math.floor(Math.random() * BELLS.length)]; tone(hz(n), now + 0.05, 3, 0.03, "sine", 0.01, true); nextBell = now + 1.4 + Math.random() * 2.6; }
+    }
     const quiet = /^#(karaoke|escenas)/.test(location.hash) || (document.activeElement && document.activeElement.tagName === "IFRAME");
     let speaking = false; try { speaking = "speechSynthesis" in window && speechSynthesis.speaking; } catch (e) {}
     const low = ducked || speaking || (typeof recKey !== "undefined" && !!recKey) || (typeof AUD !== "undefined" && !!AUD.playing) || !document.getElementById("audioStop").hidden;
-    const target = quiet ? 0.0001 : low ? VOL * 0.15 : VOL;
-    out.gain.setTargetAtTime(target, now, 0.4);
+    const vol = style === "alegre" ? 0.5 : 0.55;
+    out.gain.setTargetAtTime(quiet ? 0.0001 : low ? vol * 0.15 : vol, now, 0.4);
   }
-  function start() {
+  function play(s) {
+    style = s; paint();
+    try { localStorage.setItem(KEY, s); } catch (e) {}
+    clearInterval(timer);
+    if (s === "off") { if (ctx) { out.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3); setTimeout(() => { if (style === "off" && ctx) ctx.suspend(); }, 1500); } return; }
     if (!setup()) return;
-    on = true; paint();
     if (ctx.state === "suspended") ctx.resume();
-    nextT = ctx.currentTime + 0.1; nextBell = ctx.currentTime + 2;
+    lp.frequency.value = s === "alegre" ? 5200 : 2200;
+    delay.delayTime.value = s === "alegre" ? STEP * 3 : 0.42;
+    nextT = ctx.currentTime + 0.15; step = 0; nextBell = ctx.currentTime + 2;
     out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(0.0001, ctx.currentTime);
-    clearInterval(timer); timer = setInterval(tick, 250); tick();
+    timer = setInterval(tick, 100); tick();
   }
-  function stop() {
-    on = false; paint(); clearInterval(timer);
-    if (ctx) { out.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3); setTimeout(() => { if (!on && ctx) ctx.suspend(); }, 1500); }
-  }
-  function toggle() { if (on) { stop(); try { localStorage.setItem(KEY, "off"); } catch (e) {} } else { try { localStorage.setItem(KEY, "on"); } catch (e) {} start(); } }
-  document.addEventListener("visibilitychange", () => { if (!ctx || !on) return; if (document.hidden) ctx.suspend(); else { ctx.resume(); nextT = 0; } });
+  function cycle() { play(ORDER[(ORDER.indexOf(style) + 1) % ORDER.length]); }
+  document.addEventListener("visibilitychange", () => { if (!ctx || style === "off") return; if (document.hidden) ctx.suspend(); else { ctx.resume(); nextT = 0; } });
   // Primer toque en la página: si no la apagaste antes, empieza la música.
   const first = e => {
     ["pointerdown", "keydown"].forEach(ev => window.removeEventListener(ev, first, true));
     if (e && e.target && e.target.closest && e.target.closest("#bgmFab")) return;
-    if (wanted()) start();
+    const s = saved(); if (s !== "off") play(s);
   };
   ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, first, true));
-  document.addEventListener("click", e => { if (e.target.closest("#bgmFab")) toggle(); });
-  setTimeout(paint, 0);
-  return { toggle, duck(v) { ducked = !!v; }, get on() { return on; } };
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#bgmFab")) return;
+    // Si aún no sonaba nada, el primer clic enciende el estilo guardado; después va cambiando.
+    if (style === "off" && !ctx) { const s = saved(); play(s === "off" ? "alegre" : s); } else cycle();
+  });
+  setTimeout(() => paint(saved()), 0);
+  return { cycle, duck(v) { ducked = !!v; }, get style() { return style; } };
 })();
 /* ---------- Cronómetro de estudio ---------- */
 const TM = { open: false, pick: 30, ctx: null, beepT: null };
