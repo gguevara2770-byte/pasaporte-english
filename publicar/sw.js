@@ -1,6 +1,6 @@
 // Service worker de Pasaporte English: guarda la app para que funcione sin conexión.
 // Cambia CACHE (por ejemplo a "pasaporte-v5") cada vez que publiques cambios.
-const CACHE = "pasaporte-v29";
+const CACHE = "pasaporte-v30";
 const ASSETS = [
   "./",
   "index.html",
@@ -36,6 +36,9 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.pathname.includes("/api/")) return;
   const sameOrigin = url.origin === self.location.origin;
+  // Consultas a otros sitios (traductor, diccionario…): siempre a la red. Antes se guardaban
+  // ignorando la palabra buscada y el diccionario mostraba la traducción de otra palabra.
+  if (!sameOrigin && url.search && url.hostname !== "fonts.googleapis.com") return;
 
   // La página y los datos: primero internet (para ver siempre lo último); sin conexión, la copia guardada.
   if (req.mode === "navigate" || (sameOrigin && /\.(html|json)$/.test(url.pathname))) {

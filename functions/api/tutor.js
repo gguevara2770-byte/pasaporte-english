@@ -44,6 +44,17 @@ Check grammar, spelling, punctuation, word choice and whether the sentence fulfi
 Fill the JSON like this: reply = one short encouraging sentence in simple English; reply_es = its Spanish translation; feedback.ok = true only if the sentence is correct, natural and fulfills the task; feedback.corrected = the corrected sentence (identical to the student's if it is already correct); feedback.why_es = in Spanish, at most 3 short sentences explaining each mistake and the rule (or what they did well); ideas = exactly 2 other natural sentences for the same task, each with its Spanish translation.`;
     return { system, messages: [{ role: "user", content: "Student sentence: " + text }], correction: true };
   }
+  if (body.mode === "respuesta") {
+    // Respuesta del alumno (hablada o escrita) a una pregunta de «Responde en voz alta».
+    const text = String(body.text ?? "").trim().slice(0, 1000), question = String(body.question ?? "").slice(0, 200), model = String(body.model ?? "").slice(0, 400);
+    if (!text) throw new InvalidRequest("text");
+    const spoken = body.spoken === true;
+    const system = `You are a warm, precise English teacher for Spanish speakers from Peru. Student level: ${level}. The student answered this conversation question: "${question}". Example of a good answer (only a reference, the student talks about their own life): "${model}".
+${spoken ? "The answer was SPOKEN and transcribed by speech recognition, so it has no punctuation or capital letters and may contain recognition errors: do NOT count missing punctuation or capitalization as mistakes, and if a word is clearly a recognition error, just fix it silently." : "The answer was WRITTEN by the student."}
+Check grammar, word choice, prepositions (for example: work at/for a company, in a city), verb tenses and whether the answer really answers the question. Be encouraging but honest; ignore tiny style preferences.
+Fill the JSON like this: reply = one short encouraging sentence in simple English; reply_es = its Spanish translation; feedback.ok = true only if the answer is grammatically correct, natural and answers the question; feedback.corrected = the student's full answer corrected, with proper punctuation, keeping the student's own ideas and personal information; feedback.why_es = in Spanish, at most 4 short sentences explaining the main mistakes and the rule behind each one (or what they did well); ideas = exactly 2 extra natural sentences the student could add to make the answer longer and richer, each with its Spanish translation.`;
+    return { system: system + '\n\nReply with ONLY a JSON object: {"reply": "...", "reply_es": "...", "feedback": {"ok": true, "corrected": "...", "why_es": "..."}, "ideas": [{"en": "...", "es": "..."}, {"en": "...", "es": "..."}]}', messages: [{ role: "user", content: "Student answer: " + text }], correction: true };
+  }
   if (body.mode === "redaccion") {
     const text = String(body.text ?? "").trim().slice(0, 1500), task = String(body.task ?? "").slice(0, 300), topic = String(body.topic ?? "").slice(0, 160), min = Number(body.min) || 40;
     if (!text) throw new InvalidRequest("text");
@@ -187,7 +198,7 @@ async function handler(req) {
   const who = await userFromToken(s, body.token);
   if (!who) return reply(401, { error: "login" });
   const premium = false;   // todos tienen el mismo acceso
-  const isOpen = !["corregir", "redaccion", "evaluar"].includes(body.mode) && (!Array.isArray(body.history) || body.history.length === 0);
+  const isOpen = !["corregir", "respuesta", "redaccion", "evaluar"].includes(body.mode) && (!Array.isArray(body.history) || body.history.length === 0);
   let qKey = null, q = null;
   if (!premium) {
     qKey = "q/" + who.key.slice(2) + "/" + new Date().toISOString().slice(0, 10);
